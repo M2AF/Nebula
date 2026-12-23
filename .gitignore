@@ -1,0 +1,60 @@
+# Only app source, tests, assets and docs belong in git. See AGENTS.md "Folder organization".
+
+# Dependencies and build output
+node_modules/
+dist/
+.package-stage/
+*.pyc
+__pycache__/
+
+# Test and validation leftovers (evidence goes to %TEMP%/nebula-checks and is deleted after use)
+output/
+runs/
+evals/results/
+*.log
+
+# Agent working files (coordination boards, plans, pasted attachments, local tool settings)
+.claude/
+.codex/
+.codex-attachments/
+HANDOFF.md
+HANDOFF_LOG.md
+HANDOFF_ARCHIVE.md
+HANDOFF_LOG.legacy.md
+HANDOFF_LEASES.json
+taskboard.md
+plan.md
+*IMPROVEMENT PLAN*.md
+*IMPROVEMENT_PLAN*.md
+CODEX-VERSION-REDESIGN.md
+
+# Secrets and signing material (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+keystore.properties
+local.properties
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+native/desktop-audio/bin/
+
+# FilmCraft web build, fetched by `npm run fetch:filmcraft` (pinned checksum)
+native/margin-video/filmcraft_web.js
+native/margin-video/filmcraft_web_bg.wasm
+native/margin-video/audio-worklet.js
+native/margin-video/snippets/
+native/margin-video/licenses/
+native/margin-video/filmcraft.json
+native/margin-word/wordcraft_web.js
+native/margin-word/wordcraft_web_bg.wasm
+native/margin-word/snippets/
+native/margin-word/licenses/
+native/margin-word/wordcraft.json

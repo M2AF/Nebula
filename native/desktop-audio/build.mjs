@@ -1,0 +1,13 @@
+import {mkdir,readFile,copyFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+const dir=fileURLToPath(new URL('./',import.meta.url));
+await mkdir(join(dir,'bin'),{recursive:true});
+const compiler=join(process.env.WINDIR||'C:/Windows','Microsoft.NET/Framework64/v4.0.30319/csc.exe');
+const metadata=JSON.parse(await readFile(join(dir,'vendor/Everything-SDK.json'),'utf8'));
+const bytes=await readFile(join(dir,'vendor/Everything64.dll'));if(createHash('sha256').update(bytes).digest('hex')!==metadata.dllSha256)throw Error('Everything SDK DLL hash differs from the pinned manifest.');
+for(const file of ['Everything64.dll','Everything-SDK-LICENSE.txt'])await copyFile(join(dir,'vendor',file),join(dir,'bin',file));
+const result=spawnSync(compiler,['/nologo','/optimize+','/platform:x64','/target:exe','/reference:System.Web.Extensions.dll','/reference:Microsoft.CSharp.dll','/out:'+join(dir,'bin/NebulaAudio.exe'),join(dir,'Audio.cs'),join(dir,'Everything.cs')],{stdio:'inherit',windowsHide:true});
+if(result.error||result.status!==0)throw result.error||Error('Audio helper compilation failed.');

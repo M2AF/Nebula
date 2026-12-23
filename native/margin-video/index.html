@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Videoshoot</title>
+<link rel="stylesheet" href="margin-video.css">
+<style id="theme"></style>
+<script type="module" src="margin-video.js"></script>
+</head>
+<body>
+<header class="mv-header">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><strong><span class="m">Margin </span><span class="v">Videoshoot</span></strong></div>
+  <div class="mv-file"><span id="doc-name">Untitled project</span><span id="dirty-dot" class="dirty-dot" title="Unsaved changes" hidden></span><span id="job" class="job" role="status" aria-live="polite"></span></div>
+  <div class="actions">
+    <button id="new" type="button" data-icon="plus" title="New project" aria-label="New project" disabled><span class="label">New</span></button>
+    <button id="open" type="button" data-icon="folder" title="Open a project (.fcproj)" aria-label="Open project" disabled><span class="label">Open</span></button>
+    <button id="import" type="button" data-icon="film" title="Import video, audio or images" aria-label="Import media" disabled><span class="label">Import</span></button>
+    <button id="save" type="button" data-icon="save" title="Save project (Ctrl+S)" aria-label="Save project" disabled><span class="label">Save</span></button>
+    <button id="export" class="primary" type="button" data-icon="download" title="Export the active sequence as MP4" aria-label="Export MP4" disabled><span class="label">Export</span></button>
+    <button id="mv-minimize" class="icon host-button" type="button" data-icon="minimize" title="Minimize Margin Videoshoot (keep running)" aria-label="Minimize Margin Videoshoot" hidden></button>
+    <button id="mv-expand" class="icon host-button" type="button" data-icon="expand" title="Expand Margin Videoshoot" aria-label="Expand Margin Videoshoot" hidden></button>
+    <button id="mv-close" class="icon host-button" type="button" data-icon="close" title="Close Margin Videoshoot" aria-label="Close Margin Videoshoot" hidden></button>
+  </div>
+</header>
+<div class="mv-stage">
+  <canvas id="filmcraft_canvas" data-host="page"></canvas>
+  <div id="loading" class="loading" role="status">Loading the video editor…</div>
+</div>
+<input id="media-input" type="file" multiple hidden accept="video/*,audio/*,image/*,.mov,.mkv,.mxf,.mts,.m2ts,.webm,.avi,.wav,.aif,.aiff,.flac,.srt,.vtt">
+</body>
+</html>

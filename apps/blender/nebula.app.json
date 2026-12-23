@@ -1,0 +1,33 @@
+{
+  "sdk": 2,
+  "id": "nebula-blender",
+  "name": "Blender Studio",
+  "version": "0.1.1",
+  "description": "Connect Blender to the Nebula workspace.",
+  "publisher": "Nebula",
+  "ui": {
+    "entry": "web/index.html"
+  },
+  "files": [
+    "web",
+    "service",
+    "python",
+    "skills",
+    "LICENSES.md"
+  ],
+  "permissions": {
+    "projectFiles": "user-granted"
+  },
+  "native": {
+    "adapter": "blender",
+    "entry": "service/blender-service.mjs",
+    "protocol": 1
+  },
+  "agent": {
+    "backend": "native",
+    "service": "blender"
+  },
+  "skill": {
+    "entry": "skills/blender-studio/SKILL.md"
+  }
+}

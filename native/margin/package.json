@@ -1,0 +1,8 @@
+{
+  "name": "margin-markdown",
+  "version": "1.0.0",
+  "description": "A simple offline Markdown reader and editor with a live preview",
+  "author": "Margin",
+  "private": true,
+  "main": "main.cjs"
+}

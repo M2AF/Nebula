@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Margin Markdown</title>
+<style>
+  html, body, iframe { margin: 0; padding: 0; width: 100%; height: 100%; border: 0; background: #090c14; overflow: hidden; display: block; }
+</style>
+</head>
+<body>
+<iframe id="frame" src="nebula-margin://app/index.html" sandbox="allow-scripts allow-same-origin allow-modals allow-popups"></iframe>
+<script>
+  const api = window.marginStandalone;
+  const frame = document.getElementById('frame');
+  const origin = 'nebula-margin://app';
+  const send = data => frame.contentWindow?.postMessage({ nebulaMargin: true, ...data }, origin);
+  let activeDocId = null;
+  let openSeq = 0;
+
+  window.addEventListener('message', async event => {
+    if (event.source !== frame.contentWindow || event.origin !== origin || !event.data?.margin) return;
+    const data = event.data;
+    if (data.type === 'ready') {
+      send({ type: 'theme', css: await api.theme() });
+      send({ type: 'expanded', value: true });
+      send({ type: 'standalone-drag', enabled: true });
+      await api.ready();
+    } else if (data.type === 'window-drag') {
+      api.windowDrag(data.phase);
+    } else if (data.type === 'active') {
+      activeDocId = data.id || null;
+      document.title = (data.name || 'Untitled') + ' — Margin Markdown';
+    } else if (data.type === 'link' && data.href) {
+      if (/^https?:\/\//i.test(data.href)) void api.openExternal(data.href);
+      else {
+        try {
+          const doc = await api.openLink({ target: data.href, baseId: activeDocId });
+          if (doc) send({ type: 'open', id: String(++openSeq), document: doc });
+        } catch {}
+      }
+    } else if (data.type === 'navigate' && data.url) {
+      void api.openExternal(data.url);
+    } else if (data.type === 'request' && data.id) {
+      try {
+        let value = null;
+        if (data.action === 'pick') value = await api.pick();
+        else if (data.action === 'save-file') value = await api.save({ id: data.docId, text: data.text });
+        else if (data.action === 'save' || data.action === 'save-as') value = await api.saveAs({ name: data.name, text: data.text });
+        else if (data.action === 'open-link') value = await api.openLink({ target: data.target, baseId: data.baseId || activeDocId });
+        else if (data.action === 'spelling') value = { ok: true, suggestions: [] };
+        send({ type: 'reply', id: data.id, value });
+      } catch (error) {
+        send({ type: 'reply', id: data.id, error: String(error?.message || error).replace(/^Error invoking remote method '[^']+': (Error: )?/, '') });
+      }
+    }
+  });
+
+  api.onOpenDoc(doc => send({ type: 'open', id: String(++openSeq), document: doc }));
+</script>
+</body>
+</html>

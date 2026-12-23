@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Margin E-Books</title>
+<style>
+  html, body, iframe { margin: 0; padding: 0; width: 100%; height: 100%; border: 0; background: #090c14; overflow: hidden; display: block; }
+</style>
+</head>
+<body>
+<iframe id="frame" src="nebula-ebooks://app/index.html" sandbox="allow-scripts allow-same-origin allow-modals"></iframe>
+<script>
+  const api = window.ebooksStandalone;
+  const frame = document.getElementById('frame');
+  const origin = 'nebula-ebooks://app';
+  const send = data => frame.contentWindow?.postMessage({ nebulaEbooks: true, ...data }, origin);
+  const clean = error => String(error?.message || error).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
+
+  const actions = {
+    'open-dialog': () => api.openDialog(),
+    'open-book': data => api.openBook(data.book),
+    library: () => api.library(),
+    peek: data => api.peek(data.book),
+    folder: () => api.folder(),
+    'choose-folder': () => api.chooseFolder(),
+    update: data => api.update({ id: data.book, patch: data.patch }),
+    remove: data => api.remove(data.book),
+    voice: () => api.voice(),
+    speak: data => api.speak({ text: String(data.text || '').slice(0, 2000), voice: data.voice, speed: data.speed }),
+    'voice-settings': () => api.voiceSettings()
+  };
+
+  window.addEventListener('message', async event => {
+    if (event.source !== frame.contentWindow || event.origin !== origin || !event.data?.marginEbooks) return;
+    const data = event.data;
+    if (data.type === 'ready') {
+      send({ type: 'theme', css: await api.theme() });
+      send({ type: 'standalone-drag', enabled: true });
+      await api.ready();
+    } else if (data.type === 'window-drag') {
+      api.windowDrag(data.phase);
+    } else if (data.type === 'request' && typeof data.id === 'string') {
+      try {
+        const action = actions[data.action];
+        if (!action) throw Error('Unknown Margin E-Books action.');
+        send({ type: 'reply', id: data.id, value: await action(data) });
+      } catch (error) {
+        send({ type: 'reply', id: data.id, error: clean(error) });
+      }
+    }
+  });
+
+  api.onOpenBook(book => {
+    send({ type: 'open', book });
+  });
+
+  window.addEventListener('beforeunload', () => {
+    send({ type: 'persist' });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,4112 @@
+[
+ {
+  "id": "text.insert",
+  "label": "Type Text",
+  "menu": "Editing",
+  "params": "{\"text\": string, \"raw\"?: bool, \"paragraphs\"?: bool} (paragraphs: each line a paragraph, one undo step, at most 10000 lines)"
+ },
+ {
+  "id": "text.newParagraph",
+  "label": "New Paragraph",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.lineBreak",
+  "label": "Line Break",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.pageBreak",
+  "label": "Page Break",
+  "menu": "Insert › Pages",
+  "params": "{}"
+ },
+ {
+  "id": "text.columnBreak",
+  "label": "Column Break",
+  "menu": "Layout › Breaks",
+  "params": "{}"
+ },
+ {
+  "id": "text.tab",
+  "label": "Tab",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.backTab",
+  "label": "Shift+Tab",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.insertTab",
+  "label": "Tab Character",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.backspace",
+  "label": "Backspace",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.delete",
+  "label": "Delete",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.deleteWordBack",
+  "label": "Delete Previous Word",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.deleteSentenceBack",
+  "label": "Delete Previous Sentence",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.deleteWordForward",
+  "label": "Delete Next Word",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.nbsp",
+  "label": "Nonbreaking Space",
+  "menu": "Insert › Symbols",
+  "params": "{}"
+ },
+ {
+  "id": "text.nbHyphen",
+  "label": "Nonbreaking Hyphen",
+  "menu": "Insert › Symbols",
+  "params": "{}"
+ },
+ {
+  "id": "text.optionalHyphen",
+  "label": "Optional Hyphen",
+  "menu": "Insert › Symbols",
+  "params": "{}"
+ },
+ {
+  "id": "text.toggleUnicode",
+  "label": "Toggle Unicode Character",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "text.typeCode",
+  "label": "Type Character Code",
+  "menu": "Editing",
+  "params": "{\"code\": string (decimal digits as typed on the keypad, e.g. \"0233\"), \"ansi\"?: 874 | 1250–1258 (the leading-0 code page, default 1252), \"oem\"?: 437 | 737 | 850 | 852 | 857 | 866 (default from the locale)}"
+ },
+ {
+  "id": "text.emDash",
+  "label": "Em Dash",
+  "menu": "Insert › Symbols",
+  "params": "{}"
+ },
+ {
+  "id": "text.copyright",
+  "label": "Copyright Sign",
+  "menu": "Insert › Symbols",
+  "params": "{}"
+ },
+ {
+  "id": "text.registered",
+  "label": "Registered Sign",
+  "menu": "Insert › Symbols",
+  "params": "{}"
+ },
+ {
+  "id": "text.trademark",
+  "label": "Trademark Sign",
+  "menu": "Insert › Symbols",
+  "params": "{}"
+ },
+ {
+  "id": "text.ellipsis",
+  "label": "Ellipsis",
+  "menu": "Insert › Symbols",
+  "params": "{}"
+ },
+ {
+  "id": "caret.left",
+  "label": "Left",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.right",
+  "label": "Right",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.up",
+  "label": "Up",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.down",
+  "label": "Down",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.wordLeft",
+  "label": "Word Left",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.wordRight",
+  "label": "Word Right",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.home",
+  "label": "Line Start",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.end",
+  "label": "Line End",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.paraUp",
+  "label": "Paragraph Up",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.paraDown",
+  "label": "Paragraph Down",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.docStart",
+  "label": "Document Start",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.docEnd",
+  "label": "Document End",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.pageUp",
+  "label": "Page Up",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.pageDown",
+  "label": "Page Down",
+  "menu": "Navigation",
+  "params": "{\"extend\"?: bool}"
+ },
+ {
+  "id": "caret.set",
+  "label": "Set Caret",
+  "menu": "Navigation",
+  "params": "{\"pos\": Pos, \"extend\"?: bool} | {\"page\": n, \"x\": pt, \"y\": pt}"
+ },
+ {
+  "id": "select.all",
+  "label": "Select All",
+  "menu": "Home › Editing › Select",
+  "params": "{\"whole\"?: bool (default true: select the whole story; false: grow through the cell, row and table first)}"
+ },
+ {
+  "id": "select.range",
+  "label": "Select Range",
+  "menu": "Navigation",
+  "params": "{\"anchor\": Pos, \"focus\": Pos}"
+ },
+ {
+  "id": "select.word",
+  "label": "Select Word",
+  "menu": "Navigation",
+  "params": "{}"
+ },
+ {
+  "id": "select.sentence",
+  "label": "Select Sentence",
+  "menu": "Navigation",
+  "params": "{}"
+ },
+ {
+  "id": "select.paragraph",
+  "label": "Select Paragraph",
+  "menu": "Navigation",
+  "params": "{}"
+ },
+ {
+  "id": "select.dragUnit",
+  "label": "Extend Selection by Units",
+  "menu": "Navigation",
+  "params": "{\"unit\": \"word|sentence|line|paragraph|document\", \"start\": Pos, \"end\": Pos, \"pos\": Pos}"
+ },
+ {
+  "id": "select.line",
+  "label": "Select Line",
+  "menu": "Navigation",
+  "params": "{\"pos\"?: Pos}"
+ },
+ {
+  "id": "select.text",
+  "label": "Select Text",
+  "menu": "Navigation",
+  "params": "{\"text\": string, \"occurrence\"?: n}"
+ },
+ {
+  "id": "select.collapse",
+  "label": "Collapse Selection",
+  "menu": "Navigation",
+  "params": "{\"end\"?: bool (default false: collapse to the start; true: to the end)}"
+ },
+ {
+  "id": "select.column",
+  "label": "Column Selection",
+  "menu": "Editing › Selection",
+  "params": "{\"anchor\": Pos, \"focus\": Pos} | {\"from\": {\"page\": n, \"x\": pt, \"y\": pt}, \"to\": {\"page\": n, \"x\": pt, \"y\": pt}, \"story\"?: StoryRef} | {\"on\"?: bool} (no corners: toggle column selection mode, where the arrow keys extend the block)"
+ },
+ {
+  "id": "edit.undo",
+  "label": "Undo",
+  "menu": "Quick Access Toolbar",
+  "params": "{}"
+ },
+ {
+  "id": "edit.undoTo",
+  "label": "Undo Actions",
+  "menu": "Quick Access Toolbar",
+  "params": "{\"count\": n (1 = the newest step, like edit.undo; n undoes the newest n steps at once; at most the undo depth)}"
+ },
+ {
+  "id": "edit.undoHistory",
+  "label": "Undo History",
+  "menu": "Quick Access Toolbar",
+  "params": "{}"
+ },
+ {
+  "id": "edit.redo",
+  "label": "Redo",
+  "menu": "Quick Access Toolbar",
+  "params": "{}"
+ },
+ {
+  "id": "edit.cut",
+  "label": "Cut",
+  "menu": "Home › Clipboard",
+  "params": "{}"
+ },
+ {
+  "id": "edit.copy",
+  "label": "Copy",
+  "menu": "Home › Clipboard",
+  "params": "{}"
+ },
+ {
+  "id": "edit.spike",
+  "label": "Spike",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "edit.insertSpike",
+  "label": "Insert Spike",
+  "menu": "Editing",
+  "params": "{}"
+ },
+ {
+  "id": "edit.paste",
+  "label": "Paste",
+  "menu": "Home › Clipboard",
+  "params": "{\"text\"?: string, \"html\"?: string, \"rtf\"?: string, \"privateClipboard\"?: bool}"
+ },
+ {
+  "id": "edit.pasteNestedTable",
+  "label": "Paste as Nested Table",
+  "menu": "Home › Clipboard › Paste",
+  "params": "{\"text\"?: string, \"html\"?: string, \"rtf\"?: string, \"privateClipboard\"?: bool} (a copied table with the caret in a table cell nests in that cell; Paste instead inserts its rows or overwrites the cells from the caret's)"
+ },
+ {
+  "id": "edit.pasteText",
+  "label": "Paste: Keep Text Only",
+  "menu": "Home › Clipboard › Paste",
+  "params": "{\"text\"?: string}"
+ },
+ {
+  "id": "edit.pasteMerge",
+  "label": "Paste: Merge Formatting",
+  "menu": "Home › Clipboard › Paste",
+  "params": "{\"text\"?: string, \"html\"?: string, \"rtf\"?: string, \"privateClipboard\"?: bool}"
+ },
+ {
+  "id": "edit.clipboardPane",
+  "label": "Clipboard Pane",
+  "menu": "Home › Clipboard",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "edit.clipboardItems",
+  "label": "Clipboard Items",
+  "menu": "Home › Clipboard › Clipboard Pane",
+  "params": "{}"
+ },
+ {
+  "id": "edit.pasteClipboardItem",
+  "label": "Paste Clipboard Item",
+  "menu": "Home › Clipboard › Clipboard Pane",
+  "params": "{\"index\": n (0 = newest)}"
+ },
+ {
+  "id": "edit.pasteAllClipboard",
+  "label": "Paste All",
+  "menu": "Home › Clipboard › Clipboard Pane",
+  "params": "{}"
+ },
+ {
+  "id": "edit.deleteClipboardItem",
+  "label": "Delete Clipboard Item",
+  "menu": "Home › Clipboard › Clipboard Pane",
+  "params": "{\"index\": n (0 = newest)}"
+ },
+ {
+  "id": "edit.clearClipboard",
+  "label": "Clear All",
+  "menu": "Home › Clipboard › Clipboard Pane",
+  "params": "{}"
+ },
+ {
+  "id": "edit.find",
+  "label": "Find",
+  "menu": "Home › Editing",
+  "params": "{\"text\": string, \"matchCase\"?: bool, \"wholeWord\"?: bool, \"matchPrefix\"?: bool, \"matchSuffix\"?: bool, \"ignorePunct\"?: bool, \"ignoreSpace\"?: bool, \"wildcards\"?: bool, \"special\"?: bool (^p ^t ^# … codes, default true), \"regex\"?: bool}"
+ },
+ {
+  "id": "edit.advancedFind",
+  "label": "Advanced Find",
+  "menu": "Home › Editing › Find",
+  "params": "{\"text\"?: string, …options of edit.find, \"in\"?: \"main|selection\", \"highlight\"?: bool}"
+ },
+ {
+  "id": "edit.findNext",
+  "label": "Find Next",
+  "menu": "Home › Editing › Find",
+  "params": "{\"text\"?: string, \"matchCase\"?: bool, \"wholeWord\"?: bool, \"regex\"?: bool}"
+ },
+ {
+  "id": "edit.findPrevious",
+  "label": "Find Previous",
+  "menu": "Home › Editing › Find",
+  "params": "{\"text\"?: string, \"matchCase\"?: bool, \"wholeWord\"?: bool, \"regex\"?: bool}"
+ },
+ {
+  "id": "edit.replace",
+  "label": "Replace",
+  "menu": "Home › Editing",
+  "params": "{\"text\": string, \"with\": string, …options of edit.replaceAll} — Word's Replace button: replaces the match only when it is already selected, then selects the next one. The first call on a caret replaces nothing; call again to replace the selected match, or use edit.replaceAll for every match. Returns {\"replaced\": 0 | 1, \"remaining\": n, \"selected\": {start, end} | null}"
+ },
+ {
+  "id": "edit.findReplace",
+  "label": "Find and Replace",
+  "menu": "Home › Editing",
+  "params": "{\"tab\"?: \"find|replace|goto\" (default replace)}"
+ },
+ {
+  "id": "edit.replaceAll",
+  "label": "Replace All",
+  "menu": "Home › Editing › Replace",
+  "params": "{\"text\": string, \"with\": string (^p ^t ^& ^c …; \\\\1 with wildcards; with regex also $1 ${n} ${name} $0 $$ \\\\1 \\\\n (paragraph mark) \\\\t), …options of edit.find} (with AutoFormat's smart quotes on, a \" or ' typed in `with` goes in curly by the character before it, as typing does, except with regex or special: false (taken as written); ^034 and ^039 stay straight; a match that already reads so, curled the same kind, is left and not counted); replaces in the main text, headers, footers, footnotes, endnotes and text boxes, wherever the caret is"
+ },
+ {
+  "id": "edit.goto",
+  "label": "Go To",
+  "menu": "Home › Editing › Find",
+  "params": "{\"page\"?: n, \"pageBy\"?: int (pages forward, negative back, from the caret's page), \"bookmark\"?: string (selects its text), \"paragraph\"?: n}; none opens Find and Replace on its Go To tab"
+ },
+ {
+  "id": "edit.goBack",
+  "label": "Go Back",
+  "menu": "Navigation",
+  "params": "{}"
+ },
+ {
+  "id": "edit.formatPainter",
+  "label": "Format Painter",
+  "menu": "Home › Clipboard",
+  "params": "{\"sticky\"?: bool}"
+ },
+ {
+  "id": "edit.copyFormat",
+  "label": "Copy Formatting",
+  "menu": "Home › Clipboard",
+  "params": "{}"
+ },
+ {
+  "id": "edit.pasteFormat",
+  "label": "Paste Formatting",
+  "menu": "Home › Clipboard",
+  "params": "{}"
+ },
+ {
+  "id": "edit.pasteSpecial",
+  "label": "Paste Special",
+  "menu": "Home › Clipboard › Paste",
+  "params": "{\"as\"?: \"formatted\"|\"rtf\"|\"html\"|\"picture\"|\"text\", \"text\"?: string, \"html\"?: string, \"rtf\"?: string, \"picture\"?: base64, \"privateClipboard\"?: bool}"
+ },
+ {
+  "id": "format.bold",
+  "label": "Bold",
+  "menu": "Home › Font",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "format.italic",
+  "label": "Italic",
+  "menu": "Home › Font",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "format.underline",
+  "label": "Underline",
+  "menu": "Home › Font",
+  "params": "{\"value\"?: bool, \"style\"?: \"single|double|thick|dotted|dash|dotDash|dotDotDash|wave|words\"}"
+ },
+ {
+  "id": "format.doubleUnderline",
+  "label": "Double Underline",
+  "menu": "Home › Font › Underline",
+  "params": "{}"
+ },
+ {
+  "id": "format.wordUnderline",
+  "label": "Underline Words Only",
+  "menu": "Home › Font › Underline",
+  "params": "{}"
+ },
+ {
+  "id": "format.strikethrough",
+  "label": "Strikethrough",
+  "menu": "Home › Font",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "format.border",
+  "label": "Character Border",
+  "menu": "Home › Font",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "format.doubleStrikethrough",
+  "label": "Double Strikethrough",
+  "menu": "Home › Font › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.subscript",
+  "label": "Subscript",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.superscript",
+  "label": "Superscript",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.allCaps",
+  "label": "All Caps",
+  "menu": "Home › Font › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.smallCaps",
+  "label": "Small Caps",
+  "menu": "Home › Font › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.hidden",
+  "label": "Hidden",
+  "menu": "Home › Font › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.outline",
+  "label": "Outline",
+  "menu": "Home › Font › Text Effects",
+  "params": "{}"
+ },
+ {
+  "id": "format.shadow",
+  "label": "Shadow",
+  "menu": "Home › Font › Text Effects",
+  "params": "{}"
+ },
+ {
+  "id": "format.emboss",
+  "label": "Emboss",
+  "menu": "Home › Font › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.engrave",
+  "label": "Engrave",
+  "menu": "Home › Font › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.font",
+  "label": "Font",
+  "menu": "Home › Font",
+  "params": "{\"name\"?: string, \"eastAsia\"?: string}"
+ },
+ {
+  "id": "format.size",
+  "label": "Font Size",
+  "menu": "Home › Font",
+  "params": "{\"size\": number}"
+ },
+ {
+  "id": "format.growFont",
+  "label": "Increase Font Size",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.shrinkFont",
+  "label": "Decrease Font Size",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.growFont1",
+  "label": "Grow Font 1 Point",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.shrinkFont1",
+  "label": "Shrink Font 1 Point",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.color",
+  "label": "Font Color",
+  "menu": "Home › Font",
+  "params": "{\"color\": \"RRGGBB\" | \"auto\"}"
+ },
+ {
+  "id": "format.underlineColor",
+  "label": "Underline Color",
+  "menu": "Home › Font › Underline",
+  "params": "{\"color\": \"RRGGBB\" | \"auto\"} (the underline's own colour; \"auto\" follows the text colour)"
+ },
+ {
+  "id": "format.highlight",
+  "label": "Text Highlight Color",
+  "menu": "Home › Font",
+  "params": "{\"color\"?: \"yellow|brightGreen|turquoise|pink|blue|red|darkBlue|teal|green|violet|darkRed|darkYellow|gray50|gray25|black|none\"} (explicit colour sets it; omitted toggles the last chosen colour, initially yellow)"
+ },
+ {
+  "id": "format.shading",
+  "label": "Character Shading",
+  "menu": "Home › Font",
+  "params": "{\"color\": \"RRGGBB\" | null}"
+ },
+ {
+  "id": "format.changeCase",
+  "label": "Change Case",
+  "menu": "Home › Font",
+  "params": "{\"mode\"?: \"sentence|lower|upper|title|toggle\"}"
+ },
+ {
+  "id": "format.clear",
+  "label": "Clear All Formatting",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.resetChar",
+  "label": "Reset Character Formatting",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.spacing",
+  "label": "Character Spacing",
+  "menu": "Home › Font › Font › Advanced",
+  "params": "{\"points\": number}"
+ },
+ {
+  "id": "format.scale",
+  "label": "Character Scale",
+  "menu": "Home › Font › Font › Advanced",
+  "params": "{\"percent\": number}"
+ },
+ {
+  "id": "format.position",
+  "label": "Character Position",
+  "menu": "Home › Font › Font › Advanced",
+  "params": "{\"points\": number}"
+ },
+ {
+  "id": "format.emphasisMark",
+  "label": "Emphasis Mark",
+  "menu": "Home › Font › Font",
+  "params": "{\"mark\"?: \"none\" | \"dot\" | \"comma\" | \"circle\" | \"underDot\"}"
+ },
+ {
+  "id": "format.charStyle",
+  "label": "Apply Character Style",
+  "menu": "Home › Styles",
+  "params": "{\"style\": string}"
+ },
+ {
+  "id": "format.set",
+  "label": "Set Character Formatting",
+  "menu": "Home › Font › Font",
+  "params": "{\"props\": CharProps}"
+ },
+ {
+  "id": "format.fontDialog",
+  "label": "Font Dialog",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "format.enclose",
+  "label": "Enclose Characters",
+  "menu": "Home › Font",
+  "params": "{\"shape\": \"circle|square|triangle|diamond\" | null, \"style\"?: \"shrink|enlarge\", \"text\"?: string}"
+ },
+ {
+  "id": "format.state",
+  "label": "Formatting at Selection",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "font.add",
+  "label": "Add Font…",
+  "menu": "Home › Font",
+  "params": "{\"path\"?: string, \"data\"?: base64, \"name\"?: string (file name for \"data\")} — a TTF, OTF, TTC, WOFF or WOFF2 file; none: pick a file"
+ },
+ {
+  "id": "font.list",
+  "label": "Added Fonts",
+  "menu": "Home › Font",
+  "params": "{\"all\"?: bool (also every available family)}"
+ },
+ {
+  "id": "font.remove",
+  "label": "Remove Added Font",
+  "menu": "Home › Font",
+  "params": "{\"family\": string}"
+ },
+ {
+  "id": "font.loadSystem",
+  "label": "Load System Installed Fonts…",
+  "menu": "Home › Font",
+  "params": "{}"
+ },
+ {
+  "id": "font.missing",
+  "label": "Missing Fonts",
+  "menu": "Status Bar",
+  "params": "{} → {\"missing\": [{\"font\": string, \"shownAs\": [string] (the families drawn instead), \"metricCompatible\": bool (its substitute measures like the font), \"download\"?: {\"name\": string, \"publisher\": string, \"url\": string, \"restricted\": bool (the publisher limits who may use it: check its licence terms)} (its publisher's download page, when it offers the font at no charge)}]} — the text the current view shows"
+ },
+ {
+  "id": "format.phonetic",
+  "label": "Phonetic Guide",
+  "menu": "Home › Font",
+  "params": "{\"ruby\"?: string | null, \"align\"?: \"center|distributeLetter|distributeSpace|left|right|rightVertical\", \"size\"?: number, \"offset\"?: number}"
+ },
+ {
+  "id": "para.alignLeft",
+  "label": "Align Left",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.alignCenter",
+  "label": "Center",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.alignRight",
+  "label": "Align Right",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.justify",
+  "label": "Justify",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.distribute",
+  "label": "Distributed",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.align",
+  "label": "Alignment",
+  "menu": "Home › Paragraph",
+  "params": "{\"value\": \"left|center|right|justify|distribute (as seen on the page) | start|end (reading direction)\"}"
+ },
+ {
+  "id": "para.rtl",
+  "label": "Right-to-Left Text Direction",
+  "menu": "Home › Paragraph",
+  "params": "{\"value\"?: bool (false = left to right)}"
+ },
+ {
+  "id": "para.ltr",
+  "label": "Left-to-Right Text Direction",
+  "menu": "Home › Paragraph",
+  "params": "{\"value\"?: bool (false = right to left)}"
+ },
+ {
+  "id": "para.indent",
+  "label": "Increase Indent",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.outdent",
+  "label": "Decrease Indent",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.hangingIndent",
+  "label": "Hanging Indent",
+  "menu": "Home › Paragraph › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.removeHanging",
+  "label": "Reduce Hanging Indent",
+  "menu": "Home › Paragraph › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.indents",
+  "label": "Indents",
+  "menu": "Layout › Paragraph",
+  "params": "{\"left\"?: pt, \"right\"?: pt, \"firstLine\"?: pt (negative = hanging)}"
+ },
+ {
+  "id": "para.lineSpacing",
+  "label": "Line and Paragraph Spacing",
+  "menu": "Home › Paragraph",
+  "params": "{\"value\": number (multiple) } | {\"atLeast\": pt} | {\"exactly\": pt}"
+ },
+ {
+  "id": "para.single",
+  "label": "Single Spacing",
+  "menu": "Home › Paragraph › Line Spacing",
+  "params": "{}"
+ },
+ {
+  "id": "para.double",
+  "label": "Double Spacing",
+  "menu": "Home › Paragraph › Line Spacing",
+  "params": "{}"
+ },
+ {
+  "id": "para.oneAndHalf",
+  "label": "1.5 Line Spacing",
+  "menu": "Home › Paragraph › Line Spacing",
+  "params": "{}"
+ },
+ {
+  "id": "para.spacing",
+  "label": "Paragraph Spacing",
+  "menu": "Layout › Paragraph",
+  "params": "{\"before\"?: pt, \"after\"?: pt, \"beforeAuto\"?: bool, \"afterAuto\"?: bool (automatic, HTML-style spacing: 14 pt)}"
+ },
+ {
+  "id": "para.addSpaceBefore",
+  "label": "Add Space Before Paragraph",
+  "menu": "Home › Paragraph › Line Spacing",
+  "params": "{}"
+ },
+ {
+  "id": "para.removeSpaceAfter",
+  "label": "Remove Space After Paragraph",
+  "menu": "Home › Paragraph › Line Spacing",
+  "params": "{}"
+ },
+ {
+  "id": "para.reset",
+  "label": "Reset Paragraph Formatting",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.style",
+  "label": "Apply Style",
+  "menu": "Home › Styles",
+  "params": "{\"style\": string (name or id)}"
+ },
+ {
+  "id": "para.normal",
+  "label": "Normal Style",
+  "menu": "Home › Styles",
+  "params": "{}"
+ },
+ {
+  "id": "para.heading1",
+  "label": "Heading 1",
+  "menu": "Home › Styles",
+  "params": "{}"
+ },
+ {
+  "id": "para.heading2",
+  "label": "Heading 2",
+  "menu": "Home › Styles",
+  "params": "{}"
+ },
+ {
+  "id": "para.heading3",
+  "label": "Heading 3",
+  "menu": "Home › Styles",
+  "params": "{}"
+ },
+ {
+  "id": "para.bullets",
+  "label": "Bullets",
+  "menu": "Home › Paragraph",
+  "params": "{\"kind\"?: \"bullet\" | single char, \"off\"?: bool}"
+ },
+ {
+  "id": "para.numbering",
+  "label": "Numbering",
+  "menu": "Home › Paragraph",
+  "params": "{\"kind\"?: \"numbered|numberedParen|outline|upperLetter|lowerLetter|lowerLetterDot|lowerRoman\", \"off\"?: bool}"
+ },
+ {
+  "id": "para.multilevel",
+  "label": "Multilevel List",
+  "menu": "Home › Paragraph",
+  "params": "{\"kind\"?: \"legal|outline\"}"
+ },
+ {
+  "id": "para.listLevel",
+  "label": "Change List Level",
+  "menu": "Home › Paragraph › Bullets",
+  "params": "{\"level\": 0-8}"
+ },
+ {
+  "id": "para.restartNumbering",
+  "label": "Restart at 1",
+  "menu": "Home › Paragraph › Numbering",
+  "params": "{}"
+ },
+ {
+  "id": "para.moveUp",
+  "label": "Move Paragraph Up",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.moveDown",
+  "label": "Move Paragraph Down",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.promote",
+  "label": "Promote",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.demote",
+  "label": "Demote",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.shading",
+  "label": "Shading",
+  "menu": "Home › Paragraph",
+  "params": "{\"color\": \"RRGGBB\" | null, \"paragraph\"?: bool} (text selected inside one paragraph is shaded itself, as in Word; otherwise in a table the selected cells are shaded; `paragraph: true` shades the paragraphs instead, as Borders and Shading › Apply to: Paragraph)"
+ },
+ {
+  "id": "para.borders",
+  "label": "Borders",
+  "menu": "Home › Paragraph",
+  "params": "{\"kind\": \"bottom|top|left|right|none|all|outside|inside|horizontalLine\", \"width\"?: pt, \"color\"?: \"RRGGBB\", \"style\"?: \"single|double|dotted|dashed|thick|triple|dotDash|wave\", \"sides\"?: Sides} where Sides = {\"top\"|\"left\"|\"bottom\"|\"right\"|\"between\": {\"style\"?, \"width\"?: pt, \"color\"?: \"RRGGBB\"} | null}: exactly these sides (others off), instead of `kind` (with whole table cells selected, `kind` borders the cells as a block instead of their paragraphs)"
+ },
+ {
+  "id": "para.sort",
+  "label": "Sort",
+  "menu": "Home › Paragraph",
+  "params": "{\"descending\"?: bool}"
+ },
+ {
+  "id": "para.keepNext",
+  "label": "Keep with Next",
+  "menu": "Home › Paragraph › Line and Page Breaks",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "para.keepLines",
+  "label": "Keep Lines Together",
+  "menu": "Home › Paragraph › Line and Page Breaks",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "para.pageBreakBefore",
+  "label": "Page Break Before",
+  "menu": "Home › Paragraph › Line and Page Breaks",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "para.widowControl",
+  "label": "Widow/Orphan Control",
+  "menu": "Home › Paragraph › Line and Page Breaks",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "para.asianTypography",
+  "label": "Asian Typography",
+  "menu": "Home › Paragraph › Asian Typography",
+  "params": "{\"kinsoku\"?: bool (East Asian line-breaking rules), \"wordWrap\"?: bool (false: Latin words may break at any character), \"overflowPunct\"?: bool (hanging punctuation), \"topLinePunct\"?: bool (compress punctuation at the start of a line), \"autoSpaceDE\"?: bool (space between Asian and Latin text), \"autoSpaceDN\"?: bool (space between Asian text and numbers)} — flags left out stay as they are; returns the flags at the caret"
+ },
+ {
+  "id": "para.tabs",
+  "label": "Tabs",
+  "menu": "Home › Paragraph › Paragraph",
+  "params": "{\"tabs\"?: [TabStop] (replace the direct stops), \"set\"?: [TabStop], \"clear\"?: [pt], \"clearAll\"?: bool, \"default\"?: pt} where TabStop = {\"pos\": pt, \"align\"?: \"left|center|right|decimal|bar\", \"leader\"?: \"none|dot|hyphen|underscore|middleDot\"}"
+ },
+ {
+  "id": "para.outlineLevel",
+  "label": "Outline Level",
+  "menu": "Home › Paragraph › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "para.set",
+  "label": "Set Paragraph Formatting",
+  "menu": "Home › Paragraph › Paragraph",
+  "params": "{\"props\": ParaProps, \"onPage\"?: {\"align\"?: \"left|center|right|justify|distribute\", \"left\"?: pt, \"right\"?: pt} (alignment and indents as seen on the page: each paragraph's own direction, after `props`, says which edge is its start)}"
+ },
+ {
+  "id": "para.dialog",
+  "label": "Paragraph Settings",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "styles.create",
+  "label": "Create a Style",
+  "menu": "Home › Styles",
+  "params": "{\"name\": string, \"basedOn\"?: string, \"fromSelection\"?: bool}"
+ },
+ {
+  "id": "styles.modify",
+  "label": "Modify Style",
+  "menu": "Home › Styles",
+  "params": "{\"style\": string, \"chr\"?: CharProps, \"para\"?: ParaProps, \"name\"?: string, \"next\"?: string}"
+ },
+ {
+  "id": "styles.updateToMatch",
+  "label": "Update Style to Match Selection",
+  "menu": "Home › Styles",
+  "params": "{\"style\"?: string}"
+ },
+ {
+  "id": "styles.delete",
+  "label": "Delete Style",
+  "menu": "Home › Styles",
+  "params": "{\"style\": string (name or id; custom styles only)}"
+ },
+ {
+  "id": "styles.manage",
+  "label": "Manage Styles",
+  "menu": "Home › Styles",
+  "params": "{\"sort\"?: \"recommended|alphabetical\"} → [{id, name, type: \"paragraph|character|linked|table\", builtIn, inGallery, hidden, basedOn, priority, format}]"
+ },
+ {
+  "id": "styles.setVisibility",
+  "label": "Show or Hide Style",
+  "menu": "Home › Styles",
+  "params": "{\"style\": string, \"gallery\"?: bool (Styles gallery, w:qFormat), \"hidden\"?: bool (hidden from style lists, w:semiHidden)}"
+ },
+ {
+  "id": "styles.list",
+  "label": "Styles",
+  "menu": "Home › Styles",
+  "params": "{}"
+ },
+ {
+  "id": "styles.pane",
+  "label": "Styles Pane",
+  "menu": "Home › Styles",
+  "params": "{}"
+ },
+ {
+  "id": "styles.apply",
+  "label": "Apply Styles",
+  "menu": "Home › Styles",
+  "params": "{\"style\"?: string (name or id)}"
+ },
+ {
+  "id": "styles.addToGallery",
+  "label": "Add to Style Gallery",
+  "menu": "Home › Styles",
+  "params": "{\"style\": string (name or id), \"value\"?: bool (default true)}"
+ },
+ {
+  "id": "para.convertBreaks",
+  "label": "Convert Line Breaks to Paragraphs",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\"}"
+ },
+ {
+  "id": "para.blankBetween",
+  "label": "Insert Blank Paragraphs Between",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\", \"after\"?: bool (also after the last paragraph)}"
+ },
+ {
+  "id": "para.separateParagraphs",
+  "label": "Separate Paragraphs",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\"}"
+ },
+ {
+  "id": "para.removeBlank",
+  "label": "Delete Blank Paragraphs",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\"}"
+ },
+ {
+  "id": "para.trimLeadingSpaces",
+  "label": "Remove Leading Spaces",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\"}"
+ },
+ {
+  "id": "para.removeExtraSpaces",
+  "label": "Remove Extra Spaces",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\"}"
+ },
+ {
+  "id": "para.spacesToIndent",
+  "label": "Convert Spaces to Indentation",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\"}"
+ },
+ {
+  "id": "para.indentToSpaces",
+  "label": "Convert Indents to Spaces",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\"}"
+ },
+ {
+  "id": "para.removeLineBreaks",
+  "label": "Remove Line Breaks",
+  "menu": "Home › Paragraph › Paragraph Tools",
+  "params": "{\"scope\"?: \"selection|all\"}"
+ },
+ {
+  "id": "list.define",
+  "label": "Define New Multilevel List",
+  "menu": "Home › Paragraph › Multilevel List",
+  "params": "{\"levels\": [{\"format\"?: \"decimal|lowerLetter|upperLetter|lowerRoman|upperRoman|decimalZero|ordinal|bullet|none\", \"text\"?: \"%1.%2.\" (%n = level n's number; the bullet character for bullet), \"start\"?: n, \"restartAfter\"?: 0-8 (0 = never; omit = the level above), \"style\"?: paragraph style linked to the level | null, \"align\"?: \"left|center|right\", \"alignedAt\"?: pt, \"indentAt\"?: pt, \"follow\"?: \"tab|space|nothing\", \"tabAt\"?: pt | null, \"font\"?: string | null, \"bold\"?: bool, \"italic\"?: bool, \"color\"?: \"RRGGBB\" | null, \"legal\"?: bool}, …] (index = level, up to 9; fields left out keep the base list's), \"num\"?: non-negative 32-bit JSON integer list id to change in place (default: a new list), \"apply\"?: bool (default true: number the selected paragraphs), \"name\"?: string}"
+ },
+ {
+  "id": "list.get",
+  "label": "List Definition",
+  "menu": "Home › Paragraph › Multilevel List",
+  "params": "{\"num\"?: non-negative 32-bit JSON integer list id (default: the caret's list)} → {\"num\", \"levels\": [as list.define]}"
+ },
+ {
+  "id": "list.multilevelPreset",
+  "label": "Multilevel List Library",
+  "menu": "Home › Paragraph › Multilevel List",
+  "params": "{\"preset\": \"headings\" (1 / 1.1 / 1.1.1) | \"article\" (Article I. / Section 1.01 / (a)) | \"outlineHeadings\" (I. / A. / 1.) | \"chapter\" (Chapter 1, lower levels unnumbered)} — a new list whose nine levels are linked to Heading 1–9: every paragraph in those styles is numbered, selected paragraphs already in a Heading style keep it, and any other selected paragraph becomes Heading 1 (the first level)"
+ },
+ {
+  "id": "styles.inspector",
+  "label": "Style Inspector",
+  "menu": "Home › Styles",
+  "params": "{\"value\"?: bool (show/hide the pane)}"
+ },
+ {
+  "id": "styles.inspect",
+  "label": "Inspect Styles at Selection",
+  "menu": "Home › Styles › Style Inspector",
+  "params": "{}"
+ },
+ {
+  "id": "styles.inspectorClear",
+  "label": "Clear Formatting Level",
+  "menu": "Home › Styles › Style Inspector",
+  "params": "{\"level\": \"paragraphStyle|paragraphFormatting|characterStyle|characterFormatting\"}"
+ },
+ {
+  "id": "view.marks",
+  "label": "Show/Hide ¶",
+  "menu": "Home › Paragraph",
+  "params": "{}"
+ },
+ {
+  "id": "view.printLayout",
+  "label": "Print Layout",
+  "menu": "View › Views",
+  "params": "{}"
+ },
+ {
+  "id": "view.webLayout",
+  "label": "Web Layout",
+  "menu": "View › Views",
+  "params": "{}"
+ },
+ {
+  "id": "view.draft",
+  "label": "Draft",
+  "menu": "View › Views",
+  "params": "{}"
+ },
+ {
+  "id": "view.outline",
+  "label": "Outline",
+  "menu": "View › Views",
+  "params": "{}"
+ },
+ {
+  "id": "view.readMode",
+  "label": "Read Mode",
+  "menu": "View › Views",
+  "params": "{}"
+ },
+ {
+  "id": "view.readColumnWidth",
+  "label": "Reading Column Width",
+  "menu": "Reading › Layout",
+  "params": "{\"value\": \"auto\" | \"narrow\" | \"medium\" | \"wide\" | \"page\"}"
+ },
+ {
+  "id": "view.readTextSize",
+  "label": "Reading Text Size",
+  "menu": "Reading › Layout",
+  "params": "{\"value\": percent (75–150)}"
+ },
+ {
+  "id": "view.readLineSpacing",
+  "label": "Reading Line Spacing",
+  "menu": "Reading › Layout",
+  "params": "{\"value\": \"document\" | 1.0 | 1.25 | 1.5 | 2.0}"
+ },
+ {
+  "id": "view.readPageColor",
+  "label": "Reading Page Color",
+  "menu": "Reading › Layout",
+  "params": "{\"value\": \"none\" | \"sepia\" | \"inverse\"}"
+ },
+ {
+  "id": "view.paperColor",
+  "label": "Screen Paper Color",
+  "menu": "View › Display",
+  "params": "{\"value\": \"document\" | \"green\" | \"cream\" | \"gray\"}"
+ },
+ {
+  "id": "view.textSmoothing",
+  "label": "Screen Text Smoothing",
+  "menu": "View › Display",
+  "params": "{\"value\": \"system\" | \"grayscale\" | \"subpixel\"}"
+ },
+ {
+  "id": "view.hideWhiteSpace",
+  "label": "Hide White Space",
+  "menu": "View › Show",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.focus",
+  "label": "Focus",
+  "menu": "View › Immersive",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.fullScreenView",
+  "label": "Full Screen View",
+  "menu": "View › Immersive",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.ruler",
+  "label": "Ruler",
+  "menu": "View › Show",
+  "params": "{}"
+ },
+ {
+  "id": "view.gridlines",
+  "label": "Gridlines",
+  "menu": "View › Show",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "table.viewGridlines",
+  "label": "View Gridlines",
+  "menu": "Table Layout › Table",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.navigationPane",
+  "label": "Navigation Pane",
+  "menu": "View › Show",
+  "params": "{}"
+ },
+ {
+  "id": "view.zoom",
+  "label": "Zoom",
+  "menu": "View › Zoom",
+  "params": "{\"value\": percent (10-500) | \"pageWidth\" | \"onePage\" | \"multiplePages\"}"
+ },
+ {
+  "id": "view.zoom100",
+  "label": "100%",
+  "menu": "View › Zoom",
+  "params": "{}"
+ },
+ {
+  "id": "view.zoomIn",
+  "label": "Zoom In",
+  "menu": "View › Zoom",
+  "params": "{}"
+ },
+ {
+  "id": "view.zoomOut",
+  "label": "Zoom Out",
+  "menu": "View › Zoom",
+  "params": "{}"
+ },
+ {
+  "id": "view.onePage",
+  "label": "One Page",
+  "menu": "View › Zoom",
+  "params": "{}"
+ },
+ {
+  "id": "view.multiplePages",
+  "label": "Multiple Pages",
+  "menu": "View › Zoom",
+  "params": "{}"
+ },
+ {
+  "id": "view.pageWidth",
+  "label": "Page Width",
+  "menu": "View › Zoom",
+  "params": "{}"
+ },
+ {
+  "id": "view.darkMode",
+  "label": "Switch Modes",
+  "menu": "View › Dark Mode",
+  "params": "{}"
+ },
+ {
+  "id": "view.interfaceTheme",
+  "label": "Interface Theme",
+  "menu": "View › Dark Mode",
+  "params": "{\"value\"?: \"light\" | \"dark\" | \"system\"; without it, toggles light and dark}"
+ },
+ {
+  "id": "view.stylesPane",
+  "label": "Styles Pane",
+  "menu": "Home › Styles",
+  "params": "{}"
+ },
+ {
+  "id": "view.stylesPaneDock",
+  "label": "Styles Pane Position",
+  "menu": "Home › Styles",
+  "params": "{\"dock\"?: \"left\" | \"right\" | \"float\"}"
+ },
+ {
+  "id": "view.commentsPane",
+  "label": "Comments Pane",
+  "menu": "Review › Comments",
+  "params": "{}"
+ },
+ {
+  "id": "view.accessibilityPane",
+  "label": "Accessibility Pane",
+  "menu": "Review › Accessibility",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.altTextPane",
+  "label": "Alt Text Pane",
+  "menu": "Review › Accessibility",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.formatShapePane",
+  "label": "Format Shape Pane",
+  "menu": "Shape Format › Shape Styles",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.newWindow",
+  "label": "New Window",
+  "menu": "View › Window",
+  "params": "{}"
+ },
+ {
+  "id": "view.switchWindows",
+  "label": "Switch Windows",
+  "menu": "View › Window",
+  "params": "{\"id\"?: n (make this open document the active one), \"window\"?: n (make this open window the active one)} → {\"documents\": [{\"id\", \"title\", \"path\", \"dirty\", \"active\"}]} in the order they were opened"
+ },
+ {
+  "id": "view.split",
+  "label": "Split",
+  "menu": "View › Window",
+  "params": "{}"
+ },
+ {
+  "id": "view.arrangeAll",
+  "label": "Arrange All",
+  "menu": "View › Window",
+  "params": "{}"
+ },
+ {
+  "id": "view.sideBySide",
+  "label": "View Side by Side",
+  "menu": "View › Window",
+  "params": "{\"value\"?: bool, \"window\"?: id of the other window (optional when one other window is open)}"
+ },
+ {
+  "id": "view.syncScroll",
+  "label": "Synchronous Scrolling",
+  "menu": "View › Window",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.fullScreen",
+  "label": "Full Screen",
+  "menu": "View › Window",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.state",
+  "label": "View State",
+  "menu": "View",
+  "params": "{}"
+ },
+ {
+  "id": "view.numeral",
+  "label": "Numerals",
+  "menu": "File › Options › Advanced",
+  "params": "{\"value\"?: \"arabic|hindi|context|system\"}"
+ },
+ {
+  "id": "view.markdownSource",
+  "label": "Markdown Source",
+  "menu": "View › Views",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "view.markdownSourceText",
+  "label": "Markdown Source Text",
+  "menu": "View › Views",
+  "params": "{\"text\"?: string (up to 2 MB), \"caret\"?: integer >= 0}"
+ },
+ {
+  "id": "outline.promoteToHeading1",
+  "label": "Promote to Heading 1",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.promote",
+  "label": "Promote",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.demote",
+  "label": "Demote",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.demoteToBody",
+  "label": "Demote to Body Text",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.level",
+  "label": "Outline Level",
+  "menu": "Outlining › Outline Tools",
+  "params": "{\"level\": 1-9 | \"body\"}"
+ },
+ {
+  "id": "outline.moveUp",
+  "label": "Move Up",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.moveDown",
+  "label": "Move Down",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.expand",
+  "label": "Expand",
+  "menu": "Outlining › Outline Tools",
+  "params": "{\"block\"?: body paragraph index (default: the selection)}"
+ },
+ {
+  "id": "outline.collapse",
+  "label": "Collapse",
+  "menu": "Outlining › Outline Tools",
+  "params": "{\"block\"?: body paragraph index (default: the selection)}"
+ },
+ {
+  "id": "outline.toggle",
+  "label": "Expand or Collapse Heading",
+  "menu": "Outlining › Outline Tools",
+  "params": "{\"block\"?: body paragraph index (default: the selection)}"
+ },
+ {
+  "id": "outline.selectSubtree",
+  "label": "Select Heading and Content",
+  "menu": "Outlining › Outline Tools",
+  "params": "{\"block\"?: body paragraph index (default: the selection)}"
+ },
+ {
+  "id": "outline.showLevel",
+  "label": "Show Level",
+  "menu": "Outlining › Outline Tools",
+  "params": "{\"level\": 1-9 | \"all\"}"
+ },
+ {
+  "id": "outline.showLevel1",
+  "label": "Show Level 1",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showLevel2",
+  "label": "Show Level 2",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showLevel3",
+  "label": "Show Level 3",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showLevel4",
+  "label": "Show Level 4",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showLevel5",
+  "label": "Show Level 5",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showLevel6",
+  "label": "Show Level 6",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showLevel7",
+  "label": "Show Level 7",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showLevel8",
+  "label": "Show Level 8",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showLevel9",
+  "label": "Show Level 9",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.showAll",
+  "label": "Show All Levels",
+  "menu": "Outlining › Outline Tools",
+  "params": "{}"
+ },
+ {
+  "id": "outline.firstLineOnly",
+  "label": "Show First Line Only",
+  "menu": "Outlining › Outline Tools",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "outline.showFormatting",
+  "label": "Show Text Formatting",
+  "menu": "Outlining › Outline Tools",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "outline.close",
+  "label": "Close Outline View",
+  "menu": "Outlining › Close",
+  "params": "{}"
+ },
+ {
+  "id": "outline.state",
+  "label": "Outline State",
+  "menu": "Outlining",
+  "params": "{}"
+ },
+ {
+  "id": "insert.pageBreak",
+  "label": "Page Break",
+  "menu": "Insert › Pages",
+  "params": "{}"
+ },
+ {
+  "id": "insert.blankPage",
+  "label": "Blank Page",
+  "menu": "Insert › Pages",
+  "params": "{}"
+ },
+ {
+  "id": "insert.coverPage",
+  "label": "Cover Page",
+  "menu": "Insert › Pages",
+  "params": "{\"title\"?: string, \"subtitle\"?: string, \"author\"?: string}"
+ },
+ {
+  "id": "insert.table",
+  "label": "Table",
+  "menu": "Insert › Tables",
+  "params": "{\"rows\": n, \"cols\": n, \"style\"?: string}"
+ },
+ {
+  "id": "insert.picture",
+  "label": "Pictures",
+  "menu": "Insert › Illustrations",
+  "params": "{\"path\"?: string, \"data\"?: base64, \"width\"?: pt, \"alt\"?: string}"
+ },
+ {
+  "id": "insert.icon",
+  "label": "Icons",
+  "menu": "Insert › Illustrations",
+  "params": "{\"id\"?: string (omit to list the library), \"color\"?: \"RRGGBB\", \"size\"?: pt, \"query\"?: string, \"category\"?: string}"
+ },
+ {
+  "id": "insert.shape",
+  "label": "Shapes",
+  "menu": "Insert › Illustrations",
+  "params": "{\"kind\": \"rectangle|roundedRectangle|ellipse|triangle|diamond|line|arrow|star|heart|straightConnector|elbowConnector|curvedConnector\", \"width\"?: pt, \"height\"?: pt, \"fill\"?: \"RRGGBB\", \"stroke\"?: \"RRGGBB\", \"arrow\"?: \"none\"|\"start\"|\"end\"|\"both\" (lines and connectors; glue a connector's ends with shape.connect)}"
+ },
+ {
+  "id": "insert.textBox",
+  "label": "Text Box",
+  "menu": "Insert › Text",
+  "params": "{\"text\"?: string, \"width\"?: pt, \"height\"?: pt}"
+ },
+ {
+  "id": "insert.link",
+  "label": "Link",
+  "menu": "Insert › Links",
+  "params": "{\"url\": string} | {\"bookmark\": name} | {\"heading\": block (see link.targets)} | {\"top\": true}, \"text\"?: string (Place in This Document: a bookmark, a heading or the top of the document); for every target, the result has a \"warning\" when a selection keeps its own text instead of \"text\""
+ },
+ {
+  "id": "link.targets",
+  "label": "Link",
+  "menu": "Insert › Links",
+  "params": "{}"
+ },
+ {
+  "id": "insert.removeLink",
+  "label": "Remove Hyperlink",
+  "menu": "Insert › Links",
+  "params": "{}"
+ },
+ {
+  "id": "insert.bookmark",
+  "label": "Bookmark",
+  "menu": "Insert › Links",
+  "params": "{\"name\": string}"
+ },
+ {
+  "id": "insert.deleteBookmark",
+  "label": "Delete Bookmark",
+  "menu": "Insert › Links",
+  "params": "{\"name\": string}"
+ },
+ {
+  "id": "insert.header",
+  "label": "Header",
+  "menu": "Insert › Header & Footer",
+  "params": "{\"text\"?: string, \"preset\"?: \"blank|blankThree|title\"}"
+ },
+ {
+  "id": "insert.footer",
+  "label": "Footer",
+  "menu": "Insert › Header & Footer",
+  "params": "{\"text\"?: string, \"preset\"?: \"blank|blankThree|pageNumber\"}"
+ },
+ {
+  "id": "insert.pageNumber",
+  "label": "Page Number",
+  "menu": "Insert › Header & Footer",
+  "params": "{\"position\"?: \"top|bottom|current\", \"align\"?: \"left|center|right\", \"format\"?: \"x of y\"}"
+ },
+ {
+  "id": "insert.editHeader",
+  "label": "Edit Header",
+  "menu": "Insert › Header & Footer › Header",
+  "params": "{\"page\"?: number (0-based: the header that page shows, created if it has none)}"
+ },
+ {
+  "id": "insert.editFooter",
+  "label": "Edit Footer",
+  "menu": "Insert › Header & Footer › Footer",
+  "params": "{\"page\"?: number (0-based: the footer that page shows, created if it has none)}"
+ },
+ {
+  "id": "insert.createHeader",
+  "label": "Header",
+  "menu": "Insert › Header & Footer",
+  "params": "{\"page\"?: number (0-based; default: the caret's section)} — the header that page shows, created if it has none, with the caret in it"
+ },
+ {
+  "id": "insert.createFooter",
+  "label": "Footer",
+  "menu": "Insert › Header & Footer",
+  "params": "{\"page\"?: number (0-based; default: the caret's section)} — the footer that page shows, created if it has none, with the caret in it"
+ },
+ {
+  "id": "insert.closeHeader",
+  "label": "Close Header and Footer",
+  "menu": "Header & Footer",
+  "params": "{}"
+ },
+ {
+  "id": "insert.removeEmptyHeaders",
+  "label": "Close Header and Footer",
+  "menu": "Header & Footer",
+  "params": "{}"
+ },
+ {
+  "id": "insert.removeHeader",
+  "label": "Remove Header",
+  "menu": "Insert › Header & Footer › Header",
+  "params": "{}"
+ },
+ {
+  "id": "insert.removeFooter",
+  "label": "Remove Footer",
+  "menu": "Insert › Header & Footer › Footer",
+  "params": "{}"
+ },
+ {
+  "id": "insert.dateTime",
+  "label": "Date & Time",
+  "menu": "Insert › Text",
+  "params": "{\"format\"?: \"M/d/yyyy\", \"update\"?: bool, \"language\"?: \"en-US|pt-BR\"}"
+ },
+ {
+  "id": "insert.symbol",
+  "label": "Symbol",
+  "menu": "Insert › Symbols",
+  "params": "{\"char\": string, \"font\"?: family (the symbol's own font)}"
+ },
+ {
+  "id": "insert.field",
+  "label": "Field",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{\"instr\": string, \"result\"?: string}"
+ },
+ {
+  "id": "insert.dateField",
+  "label": "Insert Date Field",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "insert.timeField",
+  "label": "Insert Time Field",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "insert.pageField",
+  "label": "Insert Page Field",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "insert.dropCap",
+  "label": "Drop Cap",
+  "menu": "Insert › Text",
+  "params": "{\"position\"?: \"none\"|\"dropped\"|\"margin\" (default dropped), \"lines\"?: 1..10 (default 3; 0 = none), \"distance\"?: pt from the text (0..1584, default 0), \"font\"?: family (omit for the text's font), \"keep\"?: bool (true: each selected paragraph that has a drop cap keeps its own lines, distance and font unless given here)}"
+ },
+ {
+  "id": "insert.horizontalLine",
+  "label": "Horizontal Line",
+  "menu": "Home › Paragraph › Borders",
+  "params": "{}"
+ },
+ {
+  "id": "insert.textFromFile",
+  "label": "Text from File",
+  "menu": "Insert › Text › Object",
+  "params": "{\"path\": string}"
+ },
+ {
+  "id": "insert.equation",
+  "label": "Equation",
+  "menu": "Insert › Symbols",
+  "params": "{\"linear\"?: string, \"latex\"?: string, \"builtin\"?: \"pythagoras|area|quadratic|binomial|expansion|euler|derivative|taylor|gaussian|fourier|trig1|trig2|normal|bayes\", \"display\"?: bool, \"edit\"?: bool (default true)}"
+ },
+ {
+  "id": "equation.edit",
+  "label": "Edit Equation",
+  "menu": "Equation",
+  "params": "{\"pos\"?: {\"path\": [[node, child]…], \"off\": n}}"
+ },
+ {
+  "id": "equation.exit",
+  "label": "Leave Equation",
+  "menu": "Equation",
+  "params": "{\"before\"?: bool}"
+ },
+ {
+  "id": "equation.type",
+  "label": "Type in Equation",
+  "menu": "Equation",
+  "params": "{\"text\": string}"
+ },
+ {
+  "id": "equation.insertStructure",
+  "label": "Insert Structure",
+  "menu": "Equation › Structures",
+  "params": "{\"id\"?: string (see equation.gallery), \"linear\"?: string, \"latex\"?: string}"
+ },
+ {
+  "id": "equation.insertSymbol",
+  "label": "Insert Symbol",
+  "menu": "Equation › Symbols",
+  "params": "{\"char\": string}"
+ },
+ {
+  "id": "equation.move",
+  "label": "Move in Equation",
+  "menu": "Equation",
+  "params": "{\"dir\": \"left|right|up|down|home|end|next|prev\"}"
+ },
+ {
+  "id": "equation.backspace",
+  "label": "Delete Back in Equation",
+  "menu": "Equation",
+  "params": "{}"
+ },
+ {
+  "id": "equation.delete",
+  "label": "Delete in Equation",
+  "menu": "Equation",
+  "params": "{}"
+ },
+ {
+  "id": "equation.deleteSurrounding",
+  "label": "Delete Around Caret in Equation",
+  "menu": "Equation",
+  "params": "{\"before\": n, \"after\": n}"
+ },
+ {
+  "id": "equation.enter",
+  "label": "Enter in Equation",
+  "menu": "Equation",
+  "params": "{}"
+ },
+ {
+  "id": "equation.convert",
+  "label": "Convert",
+  "menu": "Equation › Conversions",
+  "params": "{\"to\": \"professional|linear\", \"all\"?: bool}"
+ },
+ {
+  "id": "equation.inputFormat",
+  "label": "Input Format",
+  "menu": "Equation › Conversions",
+  "params": "{\"format\": \"unicode|latex\"}"
+ },
+ {
+  "id": "equation.normalText",
+  "label": "Normal Text",
+  "menu": "Equation › Tools",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "equation.display",
+  "label": "Change to Display",
+  "menu": "Equation",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "equation.justify",
+  "label": "Justification",
+  "menu": "Equation",
+  "params": "{\"jc\": \"centerGroup|center|left|right\"}"
+ },
+ {
+  "id": "equation.number",
+  "label": "Equation Number",
+  "menu": "Equation",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "equation.set",
+  "label": "Set Equation",
+  "menu": "Equation",
+  "params": "{\"linear\"?: string, \"latex\"?: string}"
+ },
+ {
+  "id": "equation.get",
+  "label": "Equation Info",
+  "menu": "Equation",
+  "params": "{}"
+ },
+ {
+  "id": "equation.gallery",
+  "label": "Equation Gallery",
+  "menu": "Equation › Structures",
+  "params": "{}"
+ },
+ {
+  "id": "equation.structureActions",
+  "label": "Structure Actions",
+  "menu": "Equation",
+  "params": "{}"
+ },
+ {
+  "id": "equation.structure",
+  "label": "Change Structure",
+  "menu": "Equation",
+  "params": "{\"action\": string (see equation.structureActions), \"level\"?: n}"
+ },
+ {
+  "id": "layout.margins",
+  "label": "Margins",
+  "menu": "Layout › Page Setup",
+  "params": "{\"preset\"?: \"normal|narrow|moderate|wide|mirrored|office2003\", \"top\"?: pt, \"bottom\"?: pt, \"left\"?: pt, \"right\"?: pt, \"gutter\"?: pt, \"mirror\"?: bool}"
+ },
+ {
+  "id": "layout.orientation",
+  "label": "Orientation",
+  "menu": "Layout › Page Setup",
+  "params": "{\"value\": \"portrait|landscape\"}"
+ },
+ {
+  "id": "layout.size",
+  "label": "Size",
+  "menu": "Layout › Page Setup",
+  "params": "{\"name\"?: \"Letter|Legal|A4|…\", \"width\"?: pt, \"height\"?: pt} (each side clamped to 7.2–1584 pt, 0.1–22 in; the section keeps its orientation)"
+ },
+ {
+  "id": "layout.columns",
+  "label": "Columns",
+  "menu": "Layout › Page Setup",
+  "params": "{\"count\": 1-12, \"space\"?: pt, \"separator\"?: bool, \"preset\"?: \"left|right\", \"widths\"?: [[width pt, space after pt], …] (unequal columns; sets the count), \"apply\"?: \"section|document|forward|selection\"} (default: selection when text is selected in the main text — section breaks around it — else section)"
+ },
+ {
+  "id": "layout.break",
+  "label": "Breaks",
+  "menu": "Layout › Page Setup",
+  "params": "{\"kind\": \"page|column|textWrapping|nextPage|continuous|evenPage|oddPage\"}"
+ },
+ {
+  "id": "layout.lineNumbers",
+  "label": "Line Numbers",
+  "menu": "Layout › Page Setup",
+  "params": "{\"value\"?: \"none|continuous|restartPage|restartSection\", \"start\"?: 1-32767, \"countBy\"?: 1-100, \"distance\"?: pt (0 = auto)}"
+ },
+ {
+  "id": "layout.hyphenation",
+  "label": "Hyphenation",
+  "menu": "Layout › Page Setup",
+  "params": "{\"value\"?: bool (automatic; toggles when nothing is given), \"zone\"?: pt, \"caps\"?: bool (hyphenate words in capitals), \"limit\"?: n (consecutive hyphens, 0 = no limit)}"
+ },
+ {
+  "id": "layout.manualHyphenation",
+  "label": "Manual Hyphenation",
+  "menu": "Layout › Page Setup › Hyphenation",
+  "params": "{\"from\"?: Pos (default: the caret)} → the next word at a line end that could be hyphenated: {\"word\", \"pos\", \"points\": [char index], \"suggest\": char index} or {\"done\": true}"
+ },
+ {
+  "id": "layout.fitOnePage",
+  "label": "Fit One Page",
+  "menu": "Layout › Page Setup",
+  "params": "{\"maxDeltaPt\"?: pt (default: 2.0), \"stepPt\"?: pt (default: the built-in discrete candidate table; when given, up to 20 fine steps), \"adjustSpacing\"?: bool (default: true)}"
+ },
+ {
+  "id": "layout.pageSetup",
+  "label": "Page Setup",
+  "menu": "Layout › Page Setup",
+  "params": "{\"section\"?: SectionProps} (replaces the whole section, headers and footers included; checked like Size, Margins, Columns, Line Numbers, Footnotes and Page Borders: non-finite numbers and margins that leave no room for text are refused; negative marginTop/marginBottom are kept as exact margins and counted by their magnitude while negative marginLeft/marginRight clamp to 0; page sides 7.2–1584 pt, 1–12 columns with 0–300 pt gaps, header/footer/gutter 0–1584 pt, page border width 0.25–6 pt and distance 0–31 pt, note start 1–32767, line numbers start 1–32767, countBy 1–100, distance 0–1584 pt are clamped)"
+ },
+ {
+  "id": "layout.verticalAlign",
+  "label": "Vertical Alignment",
+  "menu": "Layout › Page Setup › Layout",
+  "params": "{\"value\": \"top|center|justify|bottom\"} (also both|justified; anything else is top). Justified shares each page's spare room between its paragraphs and tables"
+ },
+ {
+  "id": "layout.sectionRtl",
+  "label": "Right-to-Left Section",
+  "menu": "Layout › Page Setup",
+  "params": "{\"value\"?: bool} (true: the section's columns run right to left; without a value it toggles)"
+ },
+ {
+  "id": "layout.textDirection",
+  "label": "Text Direction",
+  "menu": "Layout › Page Setup",
+  "params": "{\"value\"?: \"horizontal|down|up\"} (also lrTb|tbRl|btLr; down: rotate all text 90°, lines top to bottom stacking right to left; up: 270°; default: the next after the current). In a table cell it turns the selected cells, in a text box the box; anywhere else the section(s) of the selection"
+ },
+ {
+  "id": "layout.differentFirstPage",
+  "label": "Different First Page",
+  "menu": "Header & Footer › Options",
+  "params": "{}"
+ },
+ {
+  "id": "layout.differentOddEven",
+  "label": "Different Odd & Even Pages",
+  "menu": "Header & Footer › Options",
+  "params": "{}"
+ },
+ {
+  "id": "layout.pageNumberFormat",
+  "label": "Format Page Numbers",
+  "menu": "Insert › Header & Footer › Page Number",
+  "params": "{\"format\"?: \"decimal|lowerRoman|upperRoman|lowerLetter|upperLetter\", \"start\"?: n | null} (\"start\" left out: the numbering keeps its start; null: the pages number on from the section before; a number: numbering starts there)"
+ },
+ {
+  "id": "layout.documentGrid",
+  "label": "Document Grid",
+  "menu": "Layout › Page Setup › Document Grid",
+  "params": "{\"type\"?: \"none|lines|linesAndChars|snapToChars\", \"linesPerPage\"?: n (sets the line pitch from the text height), \"charsPerLine\"?: n (sets the character pitch from the text width), \"linePitch\"?: pt, \"charSpace\"?: n (4096ths of a point added to the default font size: the character pitch)} — left out stays as it is; returns the grid with its lines per page and characters per line"
+ },
+ {
+  "id": "layout.section",
+  "label": "Section Properties",
+  "menu": "Layout › Page Setup",
+  "params": "{}"
+ },
+ {
+  "id": "table.insertRowAbove",
+  "label": "Insert Above",
+  "menu": "Table Layout › Rows & Columns",
+  "params": "{}"
+ },
+ {
+  "id": "table.insertRowBelow",
+  "label": "Insert Below",
+  "menu": "Table Layout › Rows & Columns",
+  "params": "{}"
+ },
+ {
+  "id": "table.insertColumnLeft",
+  "label": "Insert Left",
+  "menu": "Table Layout › Rows & Columns",
+  "params": "{}"
+ },
+ {
+  "id": "table.insertColumnRight",
+  "label": "Insert Right",
+  "menu": "Table Layout › Rows & Columns",
+  "params": "{}"
+ },
+ {
+  "id": "table.deleteRow",
+  "label": "Delete Rows",
+  "menu": "Table Layout › Rows & Columns › Delete",
+  "params": "{}"
+ },
+ {
+  "id": "table.deleteColumn",
+  "label": "Delete Columns",
+  "menu": "Table Layout › Rows & Columns › Delete",
+  "params": "{}"
+ },
+ {
+  "id": "table.deleteTable",
+  "label": "Delete Table",
+  "menu": "Table Layout › Rows & Columns › Delete",
+  "params": "{}"
+ },
+ {
+  "id": "table.deleteCells",
+  "label": "Delete Cells",
+  "menu": "Table Layout › Rows & Columns › Delete",
+  "params": "{}"
+ },
+ {
+  "id": "table.merge",
+  "label": "Merge Cells",
+  "menu": "Table Layout › Merge",
+  "params": "{}"
+ },
+ {
+  "id": "table.split",
+  "label": "Split Cells",
+  "menu": "Table Layout › Merge",
+  "params": "{\"columns\"?: n (2), \"rows\"?: n (1), \"mergeFirst\"?: bool (true: several selected cells are merged first)}"
+ },
+ {
+  "id": "table.splitTable",
+  "label": "Split Table",
+  "menu": "Table Layout › Merge",
+  "params": "{}"
+ },
+ {
+  "id": "table.style",
+  "label": "Table Styles",
+  "menu": "Table Design › Table Styles",
+  "params": "{\"style\": string}"
+ },
+ {
+  "id": "table.look",
+  "label": "Table Style Options",
+  "menu": "Table Design › Table Style Options",
+  "params": "{\"headerRow\"?: bool, \"totalRow\"?: bool, \"bandedRows\"?: bool, \"firstColumn\"?: bool, \"lastColumn\"?: bool, \"bandedColumns\"?: bool}"
+ },
+ {
+  "id": "table.shading",
+  "label": "Shading",
+  "menu": "Table Design › Table Styles",
+  "params": "{\"color\": \"RRGGBB\" | null}"
+ },
+ {
+  "id": "table.borders",
+  "label": "Borders",
+  "menu": "Table Design › Borders",
+  "params": "{\"kind\": \"all|outside|inside|none|top|bottom|left|right\", \"width\"?: pt, \"color\"?: \"RRGGBB\"}"
+ },
+ {
+  "id": "table.cellAlign",
+  "label": "Alignment",
+  "menu": "Table Layout › Alignment",
+  "params": "{\"value\": \"topLeft|topCenter|…|bottomRight\"}"
+ },
+ {
+  "id": "table.textDirection",
+  "label": "Text Direction",
+  "menu": "Table Layout › Alignment",
+  "params": "{\"value\"?: \"horizontal|down|up\"} (default: the next direction after the caret cell's, like Word's button)"
+ },
+ {
+  "id": "table.autofit",
+  "label": "AutoFit",
+  "menu": "Table Layout › Cell Size",
+  "params": "{\"mode\": \"contents|window|fixed\"}"
+ },
+ {
+  "id": "table.distributeColumns",
+  "label": "Distribute Columns",
+  "menu": "Table Layout › Cell Size",
+  "params": "{}"
+ },
+ {
+  "id": "table.distributeRows",
+  "label": "Distribute Rows",
+  "menu": "Table Layout › Cell Size",
+  "params": "{}"
+ },
+ {
+  "id": "table.columnWidth",
+  "label": "Table Column Width",
+  "menu": "Table Layout › Cell Size",
+  "params": "{\"width\": pt} (every column the selection covers, the caret cell's without one; the table's preferred width is cleared so the columns get exactly this)"
+ },
+ {
+  "id": "table.rowHeight",
+  "label": "Table Row Height",
+  "menu": "Table Layout › Cell Size",
+  "params": "{\"height\": pt, \"rule\"?: \"atLeast|exact\"} (every row the selection covers, the caret's without one)"
+ },
+ {
+  "id": "table.repeatHeader",
+  "label": "Repeat Header Rows",
+  "menu": "Table Layout › Data",
+  "params": "{}"
+ },
+ {
+  "id": "table.altText",
+  "label": "Alt Text",
+  "menu": "Table Layout › Table › Properties",
+  "params": "{\"text\"?: string, \"title\"?: string} (empty clears)"
+ },
+ {
+  "id": "table.sort",
+  "label": "Sort",
+  "menu": "Table Layout › Data",
+  "params": "{\"column\"?: non-negative JSON integer (0-based, default 0; must name a column in the table), \"descending\"?: bool, \"header\"?: bool} (tables with vertically merged cells cannot be sorted)"
+ },
+ {
+  "id": "table.toText",
+  "label": "Convert to Text",
+  "menu": "Table Layout › Data",
+  "params": "{\"separator\"?: \"tab|comma|paragraph|other\", \"char\"?: string (with other)} (the selected rows, or the whole table)"
+ },
+ {
+  "id": "table.formula",
+  "label": "Formula",
+  "menu": "Table Layout › Data",
+  "params": "{\"formula\"?: \"=SUM(ABOVE)\"}"
+ },
+ {
+  "id": "table.selectTable",
+  "label": "Select Table",
+  "menu": "Table Layout › Table › Select",
+  "params": "{}"
+ },
+ {
+  "id": "table.selectRow",
+  "label": "Select Row",
+  "menu": "Table Layout › Table › Select",
+  "params": "{}"
+ },
+ {
+  "id": "table.selectColumn",
+  "label": "Select Column",
+  "menu": "Table Layout › Table › Select",
+  "params": "{}"
+ },
+ {
+  "id": "table.selectCell",
+  "label": "Select Cell",
+  "menu": "Table Layout › Table › Select",
+  "params": "{}"
+ },
+ {
+  "id": "table.rtl",
+  "label": "Right-to-Left Table",
+  "menu": "Table Layout › Table",
+  "params": "{\"value\"?: bool} (true: the first column stands at the right; without a value it toggles)"
+ },
+ {
+  "id": "table.properties",
+  "label": "Properties",
+  "menu": "Table Layout › Table",
+  "params": "{\"align\"?: \"left|center|right\", \"rtl\"?: bool, \"width\"?: pt|null, \"widthPct\"?: percent, \"indent\"?: pt, \"rowHeight\"?: pt|null, \"rowHeightRule\"?: \"atLeast|exact\", \"allowBreak\"?: bool, \"headerRow\"?: bool, \"columnWidth\"?: pt, \"cellWidth\"?: pt|null, \"valign\"?: \"top|center|bottom\", \"wrapping\"?: \"none|around\"} (row, column and cell settings apply to the selected rows, columns and cells, or the caret's; without settings it returns the caret's current ones)"
+ },
+ {
+  "id": "table.fromText",
+  "label": "Convert Text to Table",
+  "menu": "Insert › Tables",
+  "params": "{\"separator\"?: \"tab|comma|paragraph|other\", \"char\"?: string (with other), \"columns\"?: n, \"autofit\"?: \"initial|fixed|contents|window\", \"width\"?: pt (initial column width, 0 = Auto, at most 1584)}"
+ },
+ {
+  "id": "table.quick",
+  "label": "Quick Tables",
+  "menu": "Insert › Tables",
+  "params": "{\"kind\"?: \"calendar|tabular|matrix\"}"
+ },
+ {
+  "id": "table.newStyle",
+  "label": "New Table Style",
+  "menu": "Table Design › Table Styles",
+  "params": "{\"name\": string, \"basedOn\"?: string, \"<part>\"?: Part for each part name (wholeTable, headerRow|firstRow, lastRow|totalRow, firstColumn|firstCol, lastColumn|lastCol, bandedRows|band1Horz, band2Horz, bandedColumns|band1Vert, band2Vert, nwCell, neCell, swCell, seCell), \"part\"?: part name (the Part fields then sit at the top level), \"parts\"?: [Part & {\"part\": name}], \"bandSize\"?: n (rows per band), \"para\"?: ParaProps, \"apply\"?: bool} where Part = {\"fill\"?: \"RRGGBB\" | null, \"font\"?: string | null (null or \"\": inherited), \"size\"?: pt, \"bold\"?: bool, \"italic\"?: bool, \"underline\"?: bool | \"single\" | \"double\" | \"thick\" | \"words\" | \"dotted\" | \"dash\" | \"wave\" | \"none\", \"color\"?: \"RRGGBB\" | null, \"align\"?: \"left\" | \"center\" | \"right\" | \"justify\" | null, \"vAlign\"?: \"top\" | \"center\" | \"bottom\" | null, \"cellAlign\"?: \"topLeft\" | \"topCenter\" | \"topRight\" | \"centerLeft\" | \"center\" | \"centerRight\" | \"bottomLeft\" | \"bottomCenter\" | \"bottomRight\" | null (both alignments), \"borders\"?: bool | null (true: single lines on every edge, false: none, null: inherit) | Edges | [Edges], \"borderColor\"?: \"RRGGBB\", \"borderWidth\"?: pt} and Edges = {\"edges\"?: \"all\" | \"none\" | \"outside\" | \"inside\" | \"top\" | \"bottom\" | \"left\" | \"right\" | \"insideH\" | \"insideV\" (default all), \"style\"?: \"single\" | \"double\" | \"dotted\" | \"dashed\" | \"dotDash\" | \"thick\" | \"triple\" | \"wave\" | \"none\", \"width\"?: pt, \"color\"?: \"RRGGBB\" | null}"
+ },
+ {
+  "id": "table.modifyStyle",
+  "label": "Modify Table Style",
+  "menu": "Table Design › Table Styles",
+  "params": "{\"style\"?: string (default: the current table's), \"name\"?: string, \"basedOn\"?: string, \"<part>\"?: Part for each part name (wholeTable, headerRow|firstRow, lastRow|totalRow, firstColumn|firstCol, lastColumn|lastCol, bandedRows|band1Horz, band2Horz, bandedColumns|band1Vert, band2Vert, nwCell, neCell, swCell, seCell), \"part\"?: part name (the Part fields then sit at the top level), \"parts\"?: [Part & {\"part\": name}], \"bandSize\"?: n (rows per band), \"para\"?: ParaProps, \"apply\"?: bool} where Part = {\"fill\"?: \"RRGGBB\" | null, \"font\"?: string | null (null or \"\": inherited), \"size\"?: pt, \"bold\"?: bool, \"italic\"?: bool, \"underline\"?: bool | \"single\" | \"double\" | \"thick\" | \"words\" | \"dotted\" | \"dash\" | \"wave\" | \"none\", \"color\"?: \"RRGGBB\" | null, \"align\"?: \"left\" | \"center\" | \"right\" | \"justify\" | null, \"vAlign\"?: \"top\" | \"center\" | \"bottom\" | null, \"cellAlign\"?: \"topLeft\" | \"topCenter\" | \"topRight\" | \"centerLeft\" | \"center\" | \"centerRight\" | \"bottomLeft\" | \"bottomCenter\" | \"bottomRight\" | null (both alignments), \"borders\"?: bool | null (true: single lines on every edge, false: none, null: inherit) | Edges | [Edges], \"borderColor\"?: \"RRGGBB\", \"borderWidth\"?: pt} and Edges = {\"edges\"?: \"all\" | \"none\" | \"outside\" | \"inside\" | \"top\" | \"bottom\" | \"left\" | \"right\" | \"insideH\" | \"insideV\" (default all), \"style\"?: \"single\" | \"double\" | \"dotted\" | \"dashed\" | \"dotDash\" | \"thick\" | \"triple\" | \"wave\" | \"none\", \"width\"?: pt, \"color\"?: \"RRGGBB\" | null}"
+ },
+ {
+  "id": "table.deleteStyle",
+  "label": "Delete Table Style",
+  "menu": "Table Design › Table Styles",
+  "params": "{\"style\"?: string (default: the current table's)}"
+ },
+ {
+  "id": "table.draw",
+  "label": "Draw Table",
+  "menu": "Insert › Tables",
+  "params": "{\"page\": n, \"x0\": pt, \"y0\": pt, \"x1\": pt, \"y1\": pt, \"story\"?: StoryRef} (a pen stroke in page points, 0-based page: a rectangle at least 12 pt each way outside any table inserts a one-cell table of that size at the paragraph under its start; a straight vertical or horizontal line inside a table splits the cells it crosses there. In the app the button turns the pen on.)"
+ },
+ {
+  "id": "table.eraser",
+  "label": "Eraser",
+  "menu": "Table Layout › Draw",
+  "params": "{\"page\": n, \"x\": pt, \"y\": pt} (removes the border between two cells within 4 pt of the point: cells that make one rectangle merge, including cells merged down the same rows; otherwise the border is hidden along the whole edge. In the app the button turns the eraser on.)"
+ },
+ {
+  "id": "table.resizeDrag",
+  "label": "Resize Table by Dragging",
+  "menu": "Table Layout › Cell Size",
+  "params": "{\"page\": n, \"x\": pt, \"y\": pt, \"toX\": pt, \"toY\": pt, \"shift\"?: bool, \"ctrl\"?: bool, \"reach\"?: pt} (a mouse drag in page points, 0-based page, starting on a table border or the resize handle: a column border moves (the column to its right gives or takes the difference, so the table keeps its width; with ctrl the columns right of it share it in proportion; with shift, or on the table's right edge, only the column left of it changes); the table's left edge moves a left-aligned table's indent, the first column making up the difference (a centred or right-aligned table keeps its alignment: only the first column changes); with cells of the table selected, a border of theirs moves only in their rows; a row's bottom border sets that row's height; the handle just outside the bottom-right corner scales every column and the rows on that page. `reach` (default 3) is how near the start has to be.)"
+ },
+ {
+  "id": "table.selectAt",
+  "label": "Select Table Cells by Clicking",
+  "menu": "Table Layout › Table › Select",
+  "params": "{\"page\": n, \"x\": pt, \"y\": pt, \"toX\"?: pt, \"toY\"?: pt, \"reach\"?: pt, \"extend\"?: bool, \"anchorRow\"?: n} (a click in page points, 0-based page, on a selection area of a table in the caret's story: just above a column selects the column, left of a row the row, along a cell's left edge inside it the cell, the move handle past the top-left corner (top-right in a right-to-left table) the table; with toX/toY (a drag) every column, row or cell from there to that point; the page margin beside a table (its leading side: right for a right-to-left table) is a row area too, and `extend` (Shift+click) on one takes the rows from the selected ones' anchor, or from row `anchorRow` (0-based) when given, so a drag keeps its press's anchor. `reach` (default 3) is the column borders' resize reach, which the cell areas keep clear of.)"
+ },
+ {
+  "id": "table.insertAt",
+  "label": "Insert Row or Column by Clicking",
+  "menu": "Table Layout › Rows & Columns",
+  "params": "{\"page\": n, \"x\": pt, \"y\": pt, \"reach\"?: pt} (a click on a table's insert button: left of a row border adds a row there, above a column border a column; the new row or column is selected, as in Word)"
+ },
+ {
+  "id": "table.moveDrag",
+  "label": "Move Table by Dragging",
+  "menu": "Table Layout › Table",
+  "params": "{\"page\": n, \"x\": pt, \"y\": pt, \"toX\": pt, \"toY\": pt, \"reach\"?: pt} (a drag from the move handle past a table's top-left corner (top-right in a right-to-left table): the table floats where it's dropped, the text wrapping around it; tables in the main text only)"
+ },
+ {
+  "id": "table.fitColumn",
+  "label": "AutoFit Column by Double-Clicking",
+  "menu": "Table Layout › Cell Size",
+  "params": "{\"page\": n, \"x\": pt, \"y\": pt, \"reach\"?: pt} (a double-click on a column border: the column left of it fits its contents and the columns right of it keep their widths, moving with the border, so the table narrows or widens (up to the right margin), as in Word)"
+ },
+ {
+  "id": "review.newComment",
+  "label": "New Comment",
+  "menu": "Review › Comments",
+  "params": "{\"text\": string}"
+ },
+ {
+  "id": "review.reply",
+  "label": "Reply",
+  "menu": "Review › Comments",
+  "params": "{\"id\": non-negative 32-bit JSON integer, \"text\": string}"
+ },
+ {
+  "id": "review.editComment",
+  "label": "Edit Comment",
+  "menu": "Review › Comments",
+  "params": "{\"id\": non-negative 32-bit JSON integer, \"text\": string}"
+ },
+ {
+  "id": "review.deleteComment",
+  "label": "Delete",
+  "menu": "Review › Comments",
+  "params": "{\"id\"?: non-negative 32-bit JSON integer (omit to use the caret), \"all\"?: bool (every comment), \"resolved\"?: bool (every resolved comment, with its replies; wins over all)}"
+ },
+ {
+  "id": "review.resolveComment",
+  "label": "Resolve",
+  "menu": "Review › Comments",
+  "params": "{\"id\"?: non-negative 32-bit JSON integer (a comment or reply; omit to use the caret), \"value\"?: bool (omit to toggle the whole thread)}"
+ },
+ {
+  "id": "review.nextComment",
+  "label": "Next",
+  "menu": "Review › Comments",
+  "params": "{}"
+ },
+ {
+  "id": "review.previousComment",
+  "label": "Previous",
+  "menu": "Review › Comments",
+  "params": "{}"
+ },
+ {
+  "id": "review.comments",
+  "label": "Show Comments",
+  "menu": "Review › Comments",
+  "params": "{}"
+ },
+ {
+  "id": "review.trackChanges",
+  "label": "Track Changes",
+  "menu": "Review › Tracking",
+  "params": "{\"value\"?: bool (omit to toggle)}"
+ },
+ {
+  "id": "review.acceptAll",
+  "label": "Accept All Changes",
+  "menu": "Review › Changes",
+  "params": "{\"stopTracking\"?: bool (also turn Track Changes off)}"
+ },
+ {
+  "id": "review.rejectAll",
+  "label": "Reject All Changes",
+  "menu": "Review › Changes",
+  "params": "{\"stopTracking\"?: bool (also turn Track Changes off)}"
+ },
+ {
+  "id": "review.accept",
+  "label": "Accept",
+  "menu": "Review › Changes",
+  "params": "{\"next\"?: bool (then select the next change)}"
+ },
+ {
+  "id": "review.reject",
+  "label": "Reject",
+  "menu": "Review › Changes",
+  "params": "{\"next\"?: bool (then select the next change)}"
+ },
+ {
+  "id": "review.acceptAndNext",
+  "label": "Accept and Move to Next",
+  "menu": "Review › Changes",
+  "params": "{}"
+ },
+ {
+  "id": "review.rejectAndNext",
+  "label": "Reject and Move to Next",
+  "menu": "Review › Changes",
+  "params": "{}"
+ },
+ {
+  "id": "review.nextChange",
+  "label": "Next Change",
+  "menu": "Review › Changes",
+  "params": "{}"
+ },
+ {
+  "id": "review.previousChange",
+  "label": "Previous Change",
+  "menu": "Review › Changes",
+  "params": "{}"
+ },
+ {
+  "id": "review.markup",
+  "label": "Display for Review",
+  "menu": "Review › Tracking",
+  "params": "{}"
+ },
+ {
+  "id": "review.trackingOptions",
+  "label": "Track Changes Options",
+  "menu": "Review › Tracking",
+  "params": "{\"comments\"?: bool, \"ink\"?: bool, \"insertionsDeletions\"?: bool, \"formatting\"?: bool, \"balloons\"?: \"revisions|inline|commentsAndFormatting\", \"commentDisplay\"?: \"margin|selected\", \"insertMark\"?: \"underline|doubleUnderline|bold|italic|strikethrough|colorOnly|none\", \"insertColor\"?: \"byAuthor\" | \"RRGGBB\", \"deleteMark\"?: \"strikethrough|doubleStrikethrough|hidden|caret|hash|underline|doubleUnderline|bold|italic|colorOnly|none\", \"deleteColor\"?: \"byAuthor\" | \"RRGGBB\", \"changedLines\"?: \"outside|left|right|none\", \"changedLinesColor\"?: \"auto\" | \"RRGGBB\", \"trackFormatting\"?: bool, \"moveFromMark\"?: (as deleteMark; none = plain text, no colour), \"moveFromColor\"?: \"byAuthor\" | \"RRGGBB\", \"moveToMark\"?: (as insertMark; none = plain text, no colour), \"moveToColor\"?: \"byAuthor\" | \"RRGGBB\", \"trackMoves\"?: bool (the document's setting; off = a cut and paste is a deletion and an insertion, not a move)} → the options (omit all to read them)"
+ },
+ {
+  "id": "review.wordCount",
+  "label": "Word Count",
+  "menu": "Review › Proofing",
+  "params": "{\"includeTextBoxes\"?: bool}"
+ },
+ {
+  "id": "review.changes",
+  "label": "Reviewing Pane",
+  "menu": "Review › Tracking",
+  "params": "{}"
+ },
+ {
+  "id": "review.spelling",
+  "label": "Spelling & Grammar",
+  "menu": "Review › Proofing",
+  "params": "{\"wrap\"?: bool (default true; false stops at the end of the current story)}"
+ },
+ {
+  "id": "review.issues",
+  "label": "Proofing Issues",
+  "menu": "Review › Proofing",
+  "params": "{}"
+ },
+ {
+  "id": "review.suggestions",
+  "label": "Spelling Suggestions",
+  "menu": "Review › Proofing",
+  "params": "{\"pos\"?: Pos}"
+ },
+ {
+  "id": "review.addToDictionary",
+  "label": "Add to Dictionary",
+  "menu": "Review › Proofing",
+  "params": "{\"word\"?: string}"
+ },
+ {
+  "id": "review.ignoreAll",
+  "label": "Ignore All",
+  "menu": "Review › Proofing",
+  "params": "{}"
+ },
+ {
+  "id": "review.applySuggestion",
+  "label": "Change",
+  "menu": "Review › Proofing",
+  "params": "{\"text\": string}"
+ },
+ {
+  "id": "review.proofing",
+  "label": "Check Spelling as You Type",
+  "menu": "File › Options › Proofing",
+  "params": "{}"
+ },
+ {
+  "id": "review.thesaurus",
+  "label": "Thesaurus",
+  "menu": "Review › Proofing",
+  "params": "{}"
+ },
+ {
+  "id": "file.rename",
+  "label": "Rename Document",
+  "menu": "File › Info",
+  "params": "{\"name\": string (document name; its extension is kept, so the name may be given with or without it)}"
+ },
+ {
+  "id": "file.new",
+  "label": "New",
+  "menu": "File",
+  "params": "{\"template\"?: \"blank|sample|letter|resume|report\"}"
+ },
+ {
+  "id": "file.open",
+  "label": "Open",
+  "menu": "File",
+  "params": "{\"path\": string, \"data\"?: base64 (the file's bytes; `path` then only names it), \"password\"?: string (for a password-protected Word or OpenDocument text file)}"
+ },
+ {
+  "id": "file.save",
+  "label": "Save",
+  "menu": "File",
+  "params": "{\"path\"?: string (required with `copy`), \"password\"?: string (encrypt this and later saves with it, as file.encrypt does), \"markup\"?: bool (Print Markup for a PDF, PNG, HTML, Markdown or text copy: comments shown; default file.printMarkup), \"format\"?: \"wordml2003\" (an .xml file as a Word 2003 XML Document) | \"flatopc\" (as a Word XML Document, the default; saving over a Word 2003 XML file keeps that format), \"strict\"?: bool (a .pdf or .png only: refuse, writing nothing, if a character can't be drawn or a picture is missing; see file.strictReport), \"metricFontNotices\"?: bool (for a native PDF save, include the output's [core family, drawn family] pairs in the result), \"copy\"?: bool (write a copy at `path`, as File › Export does: the document keeps its own file, unsaved changes and save stamps; not with `password`), \"ifUnchanged\"?: bool (AutoSave: refuse, writing nothing, if the document's own file was changed or removed by another program since it was opened or saved here)}"
+ },
+ {
+  "id": "file.saveAs",
+  "label": "Save As",
+  "menu": "File",
+  "params": "{\"path\": string, \"password\"?: string, \"markup\"?: bool, \"format\"?: string (as file.save), \"strict\"?: bool (as file.save), \"copy\"?: bool (as file.save)}"
+ },
+ {
+  "id": "file.encrypt",
+  "label": "Encrypt with Password",
+  "menu": "File › Info › Protect Document",
+  "params": "{\"password\": string (Word packages and OpenDocument text files (.odt, .ott) are saved encrypted with it; a save in another format is refused, a `copy` is not) | null or \"\" (saved unencrypted)}"
+ },
+ {
+  "id": "file.exportPdf",
+  "label": "Export PDF",
+  "menu": "File › Export",
+  "params": "{\"path\": string, \"markup\"?: bool (Print Markup: tracked changes marked up and each page scaled down beside the comments in balloons; default file.printMarkup), \"strict\"?: bool (refuse, writing nothing, if a character can't be drawn or a picture is missing; see file.strictReport)}"
+ },
+ {
+  "id": "file.exportPng",
+  "label": "Export Page as PNG",
+  "menu": "File › Export",
+  "params": "{\"path\": string, \"page\"?: n (1-based), \"scale\"?: px per pt, \"markup\"?: bool (the page with its comments in balloons beside it; default file.printMarkup), \"strict\"?: bool (refuse, writing nothing, if a character on the page can't be drawn or a picture is missing; see file.strictReport)}"
+ },
+ {
+  "id": "file.strictReport",
+  "label": "Strict Export Report",
+  "menu": "File › Export",
+  "params": "{\"markup\"?: bool (as file.exportPdf), \"page\"?: n (1-based: check that page of the page image file.exportPng writes; omit for every page of a PDF)} → {\"schema\": 1, \"strict\": \"passed\" | \"failed\", \"missing_glyphs\": [{\"cp\": \"U+2D30\", \"count\": n}], \"missing_pictures\": [{\"part\", \"source_part\": the story part it is in (word/header2.xml; background, body, header, footer, text box or \"\" where unknown), \"reason\": \"missing_part\" | \"external_target\" | \"link_only\" | \"undecodable\" | \"unsupported_format\"}], \"truncated\": bool (either list was cut at 256 entries), \"total_missing_glyphs\": n (distinct, past the cap too), \"total_missing_pictures\": n (past the cap too), \"glyphs_truncated\": bool, \"pictures_truncated\": bool}"
+ },
+ {
+  "id": "file.printMarkup",
+  "label": "Print Markup",
+  "menu": "File › Print",
+  "params": "{\"value\"?: bool (omit to toggle)} — PDFs, prints and copies show comments (balloons beside each page; a list at the end of HTML, Markdown and text) and tracked changes"
+ },
+ {
+  "id": "file.printPdf",
+  "label": "Print to PDF",
+  "menu": "File › Print",
+  "params": "{\"path\": string, \"pagesPerSheet\"?: 1 | 2 | 4 | 6 | 9 | 16 | \"booklet\" | \"bookletReverse\", \"range\"?: \"all\" | \"current\" | \"selection\" (the pages the selection touches) | \"custom\", \"pages\"?: \"1-3,5\" (implies custom), \"parity\"?: \"all\" | \"odd\" | \"even\", \"copies\"?: 1-999, \"collate\"?: bool (default true), \"paper\"?: \"none\" | \"Letter\" | \"Legal\" | \"A4\" | … (a Layout › Size name: scale every page to this paper, centred; the document keeps its size), \"compress\"?: bool (default true: compress the PDF's content streams; false writes the same pages uncompressed, which is larger)"
+ },
+ {
+  "id": "file.print",
+  "label": "Print",
+  "menu": "File",
+  "params": "{}"
+ },
+ {
+  "id": "file.close",
+  "label": "Close",
+  "menu": "File",
+  "params": "{\"save\"?: bool (desktop app's control channel and MCP bridge only: save the shown document, then close it; it does not apply to a background `doc`, which needs force or its own save first), \"force\"?: bool (desktop app's control channel and MCP bridge only: without save or force a document with unsaved changes is an error and stays open; with force the changes are discarded. Headless sessions never ask; file.closeDocument closes a document there)}"
+ },
+ {
+  "id": "file.closeDocument",
+  "label": "Close Document",
+  "menu": "Agents",
+  "params": "{\"id\"?: n (an open document, see view.switchWindows; default the active one), \"force\"?: bool (discard unsaved changes; without it a document with unsaved changes is an error and stays open)} → {\"closed\": id, \"active\": id, \"documents\": [{\"id\", \"title\", \"path\", \"dirty\", \"active\"}]}; closing the last document leaves a new blank one"
+ },
+ {
+  "id": "file.properties",
+  "label": "Properties",
+  "menu": "File › Info",
+  "params": "{\"title\"?, \"subject\"?, \"author\"?, \"keywords\"?, \"comments\"?, \"category\"?, \"custom\"?: {name: string | {\"value\": string, \"linkTarget\"?: string | null} | null (removes)}}; text values and bookmark targets are at most 1 MiB; a string keeps an existing target, an object replaces it (omitted/null target unlinks)"
+ },
+ {
+  "id": "file.info",
+  "label": "Info",
+  "menu": "File",
+  "params": "{}"
+ },
+ {
+  "id": "file.setAuthor",
+  "label": "User Name",
+  "menu": "File › Options › General",
+  "params": "{\"name\": string (author of new tracked changes and comments)}"
+ },
+ {
+  "id": "file.privacyOptions",
+  "label": "Privacy Options",
+  "menu": "File › Options › Save",
+  "params": "{\"removePersonalInfo\"?: bool (save comment and revision authors as \"Author\", no creator or last-modified-by), \"removeDateTime\"?: bool (save comments and tracked changes without dates)} — at least one; the open document keeps its real names and dates"
+ },
+ {
+  "id": "file.privacy",
+  "label": "Privacy Settings",
+  "menu": "File › Options › Save",
+  "params": "{} → {\"removePersonalInfo\": bool, \"removeDateTime\": bool} (file.privacyOptions changes them)"
+ },
+ {
+  "id": "document.inspect",
+  "label": "Inspect Document",
+  "menu": "Agents",
+  "params": "{\"text\"?: bool}"
+ },
+ {
+  "id": "document.text",
+  "label": "Document Text",
+  "menu": "Agents",
+  "params": "{}"
+ },
+ {
+  "id": "document.paragraph",
+  "label": "Paragraph Details",
+  "menu": "Agents",
+  "params": "{\"path\": [n], \"story\"?: Story}"
+ },
+ {
+  "id": "document.selection",
+  "label": "Selection",
+  "menu": "Agents",
+  "params": "{}"
+ },
+ {
+  "id": "document.layout",
+  "label": "Layout Summary",
+  "menu": "Agents",
+  "params": "{}"
+ },
+ {
+  "id": "document.setText",
+  "label": "Replace Document Text",
+  "menu": "Agents",
+  "params": "{\"text\": string}"
+ },
+ {
+  "id": "file.options",
+  "label": "Options",
+  "menu": "File",
+  "params": "{\"pane\"?: \"general|display|proofing|save|language|accessibility|advanced|agents\", \"author\"?: string, \"initials\"?: string, \"units\"?: \"inches|centimeters|millimeters|points|picas|auto\" (auto: the region's), \"region\"?: string (a locale tag like pl-PL, saved: the paper File › New starts on, the default units and the decimal separator; auto: the system's), \"typingReplacesSelection\"?: bool, \"insertKeyOvertype\"?: bool, \"overtype\"?: bool, \"marks\"?: {\"tabs\"?: bool, \"spaces\"?: bool, \"paragraphs\"?: bool, \"hidden\"?: bool}, \"checkSpelling\"?: bool, \"markGrammar\"?: bool, \"ignoreUppercase\"?: bool, \"ignoreNumbers\"?: bool, \"ignoreInternet\"?: bool, \"dictionariesFolder\"?: string (a folder of Hunspell .aff/.dic files searched first, saved; auto: clear the configured folder), \"customDictionary\"?: string (a custom-word dictionary file like custom.dic, saved; auto: the default custom-dictionary.txt in the settings folder), \"userTemplatesFolder\"?: string (the folder File › New lists personal templates from, saved; auto: the app's own Templates folder; not a network folder), \"defaultFileLocation\"?: string (fallback folder for Open and Save As, saved; a remembered folder takes priority; auto: clear the fallback; local folder only), \"addWords\"?: [string], \"removeWords\"?: [string]} — with any setting it changes them and opens nothing; without, it opens File › Options (at `pane`). Returns the settings."
+ },
+ {
+  "id": "text.overtype",
+  "label": "Overtype",
+  "menu": "File › Options › Advanced",
+  "params": "{\"value\"?: bool (default: toggle)}"
+ },
+ {
+  "id": "proof.packs",
+  "label": "Language Packs",
+  "menu": "File › Options › Language",
+  "params": "{\"refresh\"?: bool (fetch the pinned index again; only while downloading is on; in the app it runs in the background: see \"refreshing\")} — opens nothing. Returns {\"packs\": [{\"locale\", \"name\", \"size\" (bytes), \"licence\" (SPDX), \"class\", \"source\" (where the data comes from), \"archive\" (the download), \"spelling\", \"hyphenation\", \"installed\"}], \"languages\": [{\"tags\", \"pack\", \"installed\", \"size\", \"proofing\" (built_in, installed, own_dictionary, system_dictionary, install, grammar_built_in, not_available), \"default\"}] (Options › Language › Your languages), \"installed\": [{\"locale\", \"name\", \"licence\"}], \"installing\": [{\"locale\", \"done\", \"total\"} (bytes)], \"refreshing\": bool, \"errors\": {locale or \"\" (the list): message} (the last failure of each), \"index_override\": string|null (a test index in use instead of the pinned one), \"network\": bool (downloading on), \"available\": bool (a font store to install into)}"
+ },
+ {
+  "id": "proof.installPack",
+  "label": "Install Language Pack",
+  "menu": "File › Options › Language",
+  "params": "{\"locale\": string (a pack's locale from proof.packs, like nl or pt-pt)} — downloads, verifies (sha256) and installs it; spelling and hyphenation in that language use it at once. Needs downloading on (only the person in the app can turn it on). Opens nothing. In the app it runs in the background and returns {\"started\": true}: follow it with proof.packs (\"installing\", then \"installed\" or \"errors\"); elsewhere it returns when installed."
+ },
+ {
+  "id": "proof.removePack",
+  "label": "Remove Language Pack",
+  "menu": "File › Options › Language",
+  "params": "{\"locale\": string} — removes the installed pack. Opens nothing."
+ },
+ {
+  "id": "design.theme",
+  "label": "Themes",
+  "menu": "Design › Document Formatting",
+  "params": "{\"name\": string}"
+ },
+ {
+  "id": "design.themeFonts",
+  "label": "Fonts",
+  "menu": "Design › Document Formatting",
+  "params": "{\"heading\": string, \"body\"?: string}"
+ },
+ {
+  "id": "design.themeColors",
+  "label": "Colors",
+  "menu": "Design › Document Formatting",
+  "params": "{\"name\": string (see design.themes)}"
+ },
+ {
+  "id": "design.styleSet",
+  "label": "Style Set",
+  "menu": "Design › Document Formatting",
+  "params": "{\"name\": \"default|basic|lines|shaded|casual|centered|minimalist|title\"}"
+ },
+ {
+  "id": "design.paragraphSpacing",
+  "label": "Paragraph Spacing",
+  "menu": "Design › Document Formatting",
+  "params": "{\"value\": \"default|none|compact|tight|open|relaxed|double\"}"
+ },
+ {
+  "id": "design.scaleFontSizes",
+  "label": "Scale Font Sizes",
+  "menu": "Design › Document Formatting",
+  "params": "{\"delta\": pt (-1638..1638, not 0) | \"percent\": number (-99..1000, not 0; 10 = +10%)} (exactly one)"
+ },
+ {
+  "id": "design.watermark",
+  "label": "Watermark",
+  "menu": "Design › Page Background",
+  "params": "{\"text\"?: string, \"remove\"?: bool, \"diagonal\"?: bool, \"color\"?: \"RRGGBB\"}"
+ },
+ {
+  "id": "design.pageColor",
+  "label": "Page Color",
+  "menu": "Design › Page Background",
+  "params": "{\"color\": \"RRGGBB\" | null}"
+ },
+ {
+  "id": "design.pageBorders",
+  "label": "Page Borders",
+  "menu": "Design › Page Background",
+  "params": "{\"kind\"?: \"box|none\", \"width\"?: pt, \"color\"?: \"RRGGBB\", \"style\"?: \"single|double|dotted|dashed|thick|triple|dotDash|wave\", \"sides\"?: {\"top\"|\"left\"|\"bottom\"|\"right\": {\"style\"?, \"width\"?: pt, \"color\"?: \"RRGGBB\"} | null} (exactly these sides, instead of `kind`), \"applyTo\"?: \"section|document\"}"
+ },
+ {
+  "id": "design.setDefault",
+  "label": "Set as Default",
+  "menu": "Design › Document Formatting",
+  "params": "{\"scope\"?: \"document\" (changes nothing) | \"new\" (the default)} — the document's style set, document defaults, theme fonts and colours and paragraph spacing, saved in the Normal template for new documents"
+ },
+ {
+  "id": "design.themes",
+  "label": "Theme List",
+  "menu": "Design › Document Formatting",
+  "params": "{}"
+ },
+ {
+  "id": "format.setDefault",
+  "label": "Set As Default (Font)",
+  "menu": "Home › Font › Font",
+  "params": "{\"props\": CharProps (as format.set; text language is left out), \"scope\"?: \"document\" (this document only) | \"new\" (this document and all new documents based on the Normal template; the default)} — the document's default character formatting and the Normal style's"
+ },
+ {
+  "id": "para.setDefault",
+  "label": "Set As Default (Paragraph)",
+  "menu": "Home › Paragraph › Paragraph",
+  "params": "{\"props\": ParaProps (as para.set), \"scope\"?: \"document\" (this document only) | \"new\" (this document and all new documents based on the Normal template; the default)} — the document's default paragraph formatting and the Normal style's"
+ },
+ {
+  "id": "layout.setDefault",
+  "label": "Set As Default (Page Setup)",
+  "menu": "Layout › Page Setup",
+  "params": "{\"scope\"?: \"document\" (this document only) | \"new\" (this document and all new documents based on the Normal template; the default)} — the caret's section's paper, orientation, margins, header and footer distance, vertical alignment and different first page, and the document's different odd and even pages and mirrored margins, for new documents (\"document\" changes nothing: Page Setup's OK already did)"
+ },
+ {
+  "id": "styles.setDefault",
+  "label": "New Documents Based on This Template",
+  "menu": "Home › Styles › Modify Style",
+  "params": "{\"style\": string (id or name), \"scope\"?: \"document\" (this document only) | \"new\" (this document and all new documents based on the Normal template; the default)} — the style, with the styles it is based on, its next and linked styles and the lists it uses, saved for new documents (\"document\" changes nothing)"
+ },
+ {
+  "id": "defaults.reset",
+  "label": "Reset Default Formatting",
+  "menu": "File › Options › Advanced",
+  "params": "{} — deletes the Normal template: new documents use Margin Word's built-in formatting again. Can't be undone. Open documents don't change."
+ },
+ {
+  "id": "references.toc",
+  "label": "Table of Contents",
+  "menu": "References › Table of Contents",
+  "params": "{\"levels\"?: 1-9, \"title\"?: string (at most 1024 characters), \"pageNumbers\"?: bool, \"rightAlign\"?: bool, \"tabLeader\"?: \"dot|hyphen|underscore|none\", \"hyperlinks\"?: bool, \"headingStyles\"?: bool, \"outlineLevels\"?: bool, \"tcFields\"?: bool, \"styleLevels\"?: {style name: 1-9}} (replaces an existing table; {} updates it)"
+ },
+ {
+  "id": "references.updateToc",
+  "label": "Update Table",
+  "menu": "References › Table of Contents",
+  "params": "{}"
+ },
+ {
+  "id": "references.removeToc",
+  "label": "Remove Table of Contents",
+  "menu": "References › Table of Contents",
+  "params": "{}"
+ },
+ {
+  "id": "references.addText",
+  "label": "Add Text",
+  "menu": "References › Table of Contents",
+  "params": "{\"level\": 0 (do not show) | 1-9}"
+ },
+ {
+  "id": "references.footnote",
+  "label": "Insert Footnote",
+  "menu": "References › Footnotes",
+  "params": "{\"text\"?: string, \"mark\"?: string (a custom mark instead of the number)}"
+ },
+ {
+  "id": "references.endnote",
+  "label": "Insert Endnote",
+  "menu": "References › Footnotes",
+  "params": "{\"text\"?: string, \"mark\"?: string (a custom mark instead of the number)}"
+ },
+ {
+  "id": "references.convertNotes",
+  "label": "Convert Notes",
+  "menu": "References › Footnotes",
+  "params": "{\"to\": \"endnote\" (footnotes become endnotes) | \"footnote\" (endnotes become footnotes) | \"swap\"}"
+ },
+ {
+  "id": "references.nextFootnote",
+  "label": "Next Footnote",
+  "menu": "References › Footnotes",
+  "params": "{}"
+ },
+ {
+  "id": "references.notes",
+  "label": "Show Notes",
+  "menu": "References › Footnotes",
+  "params": "{}"
+ },
+ {
+  "id": "references.caption",
+  "label": "Insert Caption",
+  "menu": "References › Captions",
+  "params": "{\"label\"?: \"Figure|Table|Equation|any label\", \"text\"?: string, \"position\"?: \"below|above\", \"excludeLabel\"?: bool, \"format\"?: \"ARABIC|alphabetic|ALPHABETIC|roman|ROMAN\", \"chapter\"?: heading level 1-9, \"separator\"?: \"-|.|:|—|–\"}"
+ },
+ {
+  "id": "references.updateFields",
+  "label": "Update Field",
+  "menu": "References",
+  "params": "{\"all\"?: bool (the body and every header, footer, note and text box, wherever the caret is; default: the story the caret is in)}"
+ },
+ {
+  "id": "view.fieldCodes",
+  "label": "Field Codes",
+  "menu": "View › Show",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "fields.toggleCode",
+  "label": "Toggle Field Codes",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "fields.setCode",
+  "label": "Edit Field Code",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{\"code\": string}"
+ },
+ {
+  "id": "fields.unlink",
+  "label": "Unlink Fields",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "fields.lock",
+  "label": "Lock Fields",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "fields.unlock",
+  "label": "Unlock Fields",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "fields.next",
+  "label": "Next Field",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "fields.previous",
+  "label": "Previous Field",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "fields.selected",
+  "label": "Selected Fields",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.start",
+  "label": "Start Mail Merge",
+  "menu": "Mailings › Start Mail Merge",
+  "params": "{\"kind\": \"letters|emails|envelopes|labels|directory|normal\"}"
+ },
+ {
+  "id": "mailings.recipients",
+  "label": "Select Recipients",
+  "menu": "Mailings › Start Mail Merge",
+  "params": "{\"csv\"?: string, \"path\"?: string (.csv/.tsv/.txt, or a .xlsx/.xlsm/.xls/.ods workbook), \"data\"?: base64 (a file's bytes, as for path), \"encoding\"?: string (a text list's encoding, e.g. \"gbk\", \"big5\", \"shift_jis\", \"utf-16le\"; default: detected), \"sheet\"?: name | number (1 = first; a workbook with several sheets and no sheet answers {\"sheets\": [...], \"chooseSheet\": true} and loads nothing), \"headers\"?: bool (default true: the first non-blank row names the fields; false: fields are Column 1…N), \"rows\"?: [{field: value}] | [[value]], \"fields\"?: [string] (column order; required with array rows)}"
+ },
+ {
+  "id": "mailings.editRecipients",
+  "label": "Edit Recipient List",
+  "menu": "Mailings › Start Mail Merge",
+  "params": "{\"rows\"?: [{field: value}] | [[value]], \"fields\"?: [string]} (no params: the list as {headers, rows (every record), records (how many merge), rules, sort})"
+ },
+ {
+  "id": "mailings.filterRecipients",
+  "label": "Filter Recipients",
+  "menu": "Mailings › Start Mail Merge › Edit Recipient List",
+  "params": "{\"rules\"?: [{\"field\": string, \"op\": \"equal|notEqual|less|greater|lessOrEqual|greaterOrEqual|blank|notBlank|contains|notContains\", \"value\"?: string, \"join\"?: \"and|or\" (with the rule before; And binds tighter)}], \"sort\"?: [{\"field\": string, \"descending\"?: bool}]} (replaces the filter; `sort` too when given; `sort` also accepts a field name, one key object or null; array entries may also be field names; {} clears both). Preview, Finish & Merge and labels use only the matching records, in sort order"
+ },
+ {
+  "id": "mailings.sortRecipients",
+  "label": "Sort Recipients",
+  "menu": "Mailings › Start Mail Merge › Edit Recipient List",
+  "params": "{\"sort\"?: [{\"field\": string, \"descending\"?: bool}]} | {\"field\": string, \"descending\"?: bool} (`sort` also accepts a field name, one key object or null; array entries may also be field names; no params: the list's own order)"
+ },
+ {
+  "id": "mailings.insertField",
+  "label": "Insert Merge Field",
+  "menu": "Mailings › Write & Insert Fields",
+  "params": "{\"field\": string}"
+ },
+ {
+  "id": "mailings.addressBlock",
+  "label": "Address Block",
+  "menu": "Mailings › Write & Insert Fields",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.greetingLine",
+  "label": "Greeting Line",
+  "menu": "Mailings › Write & Insert Fields",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.rules",
+  "label": "Rules",
+  "menu": "Mailings › Write & Insert Fields",
+  "params": "{\"rule\": \"IF|SKIPIF|NEXTIF|NEXT|MERGEREC\", \"field\"?, \"value\"?, \"then\"?, \"else\"?}"
+ },
+ {
+  "id": "mailings.matchFields",
+  "label": "Match Fields",
+  "menu": "Mailings › Write & Insert Fields",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.highlightFields",
+  "label": "Highlight Merge Fields",
+  "menu": "Mailings › Write & Insert Fields",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.preview",
+  "label": "Preview Results",
+  "menu": "Mailings › Preview Results",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.next",
+  "label": "Next Record",
+  "menu": "Mailings › Preview Results",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.previous",
+  "label": "Previous Record",
+  "menu": "Mailings › Preview Results",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.first",
+  "label": "First Record",
+  "menu": "Mailings › Preview Results",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.last",
+  "label": "Last Record",
+  "menu": "Mailings › Preview Results",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.goToRecord",
+  "label": "Go to Record",
+  "menu": "Mailings › Preview Results",
+  "params": "{\"record\": n (1 = the first; past either end goes to the first or last record)}"
+ },
+ {
+  "id": "mailings.findRecipient",
+  "label": "Find Recipient",
+  "menu": "Mailings › Preview Results",
+  "params": "{\"text\": string}"
+ },
+ {
+  "id": "mailings.checkErrors",
+  "label": "Check for Errors",
+  "menu": "Mailings › Finish",
+  "params": "{}"
+ },
+ {
+  "id": "mailings.finish",
+  "label": "Finish & Merge",
+  "menu": "Mailings › Finish",
+  "params": "{\"path\"?: string (save the merged document), \"records\"?: \"all|current\" (current: the previewed record; default all, or from/to), \"from\"?: n, \"to\"?: n (record numbers, 1 = the first)}"
+ },
+ {
+  "id": "mailings.printDocuments",
+  "label": "Print Documents",
+  "menu": "Mailings › Finish › Finish & Merge",
+  "params": "{\"records\"?: \"all|current\", \"from\"?: n, \"to\"?: n} (merges into a new document, as Finish & Merge does, and opens Print for it)"
+ },
+ {
+  "id": "mailings.envelopes",
+  "label": "Envelopes",
+  "menu": "Mailings › Create",
+  "params": "{\"delivery\": string, \"return\"?: string, \"size\"?: \"Envelope #10|#9|Monarch|DL|C4|C5|C6|B5\", \"width\"?: pt, \"height\"?: pt, \"add\"?: bool (add to this document instead of a new one)}"
+ },
+ {
+  "id": "mailings.labels",
+  "label": "Labels",
+  "menu": "Mailings › Create",
+  "params": "{\"text\"?: string, \"product\"?: \"letter-3x10|letter-2x10|letter-2x7|letter-2x5|letter-4x20|a4-3x7|a4-2x7|a4-3x8|a4-2x4\", \"rows\"?: n, \"cols\"?: n, \"fromRecipients\"?: bool (one label per selected recipient, continuing across sheets), \"single\"?: {\"row\": n, \"col\": n}}"
+ },
+ {
+  "id": "references.sources",
+  "label": "Manage Sources",
+  "menu": "References › Citations & Bibliography",
+  "params": "{\"add\"?: Source, \"remove\"?: tag, \"import\"?: path (a Word bibliography file, `b:Sources` / `Sources.xml`)} → list"
+ },
+ {
+  "id": "references.citation",
+  "label": "Insert Citation",
+  "menu": "References › Citations & Bibliography",
+  "params": "{\"tag\"?: string, \"source\"?: Source (added, or edited when its tag exists, and cited when no tag is given), \"pages\"?: string}"
+ },
+ {
+  "id": "references.citationStyle",
+  "label": "Style",
+  "menu": "References › Citations & Bibliography",
+  "params": "{\"style\": \"APA|Chicago|GB/T 7714|GOST (name sort)|GOST (title sort)|Harvard (Anglia)|IEEE|ISO 690 (author-date)|ISO 690 (numerical)|MLA|SIST02|Turabian\" (Word's style names work too)}"
+ },
+ {
+  "id": "references.bibliography",
+  "label": "Bibliography",
+  "menu": "References › Citations & Bibliography",
+  "params": "{\"title\"?: string}"
+ },
+ {
+  "id": "references.tableOfFigures",
+  "label": "Insert Table of Figures",
+  "menu": "References › Captions",
+  "params": "{\"label\"?: \"Figure|Table|Equation\" or a caption label of your own, \"includeLabel\"?: bool, \"pageNumbers\"?: bool, \"rightAlign\"?: bool, \"tabLeader\"?: \"dot|hyphen|underscore|none\"}"
+ },
+ {
+  "id": "references.updateFigures",
+  "label": "Update Table",
+  "menu": "References › Captions",
+  "params": "{}"
+ },
+ {
+  "id": "references.markCitation",
+  "label": "Mark Citation",
+  "menu": "References › Table of Authorities",
+  "params": "{\"entry\"?: string}"
+ },
+ {
+  "id": "references.tableOfAuthorities",
+  "label": "Insert Table of Authorities",
+  "menu": "References › Table of Authorities",
+  "params": "{}"
+ },
+ {
+  "id": "references.updateAuthorities",
+  "label": "Update Table",
+  "menu": "References › Table of Authorities",
+  "params": "{}"
+ },
+ {
+  "id": "insert.crossReference",
+  "label": "Cross-reference",
+  "menu": "Insert › Links",
+  "params": "{\"to\": \"heading|bookmark|figure|table|equation|label:<Name> (a caption label of your own)\", \"target\": string (text / name / number), \"show\"?: \"text|page|number|aboveBelow\"} or {} to list targets"
+ },
+ {
+  "id": "references.noteOptions",
+  "label": "Footnote and Endnote",
+  "menu": "References › Footnotes",
+  "params": "{\"kind\"?: \"footnote|endnote\", \"pos\"?: \"pageBottom|beneathText\" (footnotes) | \"sectEnd|docEnd\" (endnotes), \"numFmt\"?: \"decimal|lowerRoman|upperRoman|lowerLetter|upperLetter|…\", \"numStart\"?: 1-32767, \"numRestart\"?: \"continuous|eachSect|eachPage\" (each page: footnotes only), \"scope\"?: \"document|section\", \"footnoteFormat\"?: …, \"endnoteFormat\"?: …} — no settings: the options in effect at the caret"
+ },
+ {
+  "id": "references.researcher",
+  "label": "Researcher",
+  "menu": "References › Research",
+  "params": "{}"
+ },
+ {
+  "id": "references.markEntry",
+  "label": "Mark Entry",
+  "menu": "References › Index",
+  "params": "{\"entry\"?: string (the selection), \"subentry\"?: string, \"crossReference\"?: \"See …\", \"bookmark\"?: page-range bookmark, \"bold\"?: bool, \"italic\"?: bool, \"all\"?: bool (Mark All: every paragraph's first match of \"text\" or the selection)}"
+ },
+ {
+  "id": "references.index",
+  "label": "Insert Index",
+  "menu": "References › Index",
+  "params": "{\"type\"?: \"indented|runIn\", \"columns\"?: 1-4, \"rightAlign\"?: bool, \"tabLeader\"?: \"dot|hyphen|underscore|none\", \"headings\"?: bool (letter headings)} (replaces an existing index's settings)"
+ },
+ {
+  "id": "references.updateIndex",
+  "label": "Update Index",
+  "menu": "References › Index",
+  "params": "{}"
+ },
+ {
+  "id": "picture.size",
+  "label": "Size",
+  "menu": "Picture Format › Size",
+  "params": "{\"width\"?: pt, \"height\"?: pt, \"lockAspect\"?: bool, \"scale\"?: percent, \"original\"?: bool} (scale: of the current size, or with original of the picture's original size, its pixels at 96 ppi less what is cropped; original alone restores that size; one side alone keeps the proportions unless lockAspect is false; 1–4000 pt: when the proportions are kept (from the original, or with both sides having a length), a side past 4000 pt shrinks the other with it; a side the call leaves as it was keeps its size, a straight line's 0 too)"
+ },
+ {
+  "id": "picture.crop",
+  "label": "Crop",
+  "menu": "Picture Format › Size",
+  "params": "{\"left\"?, \"top\"?, \"right\"?, \"bottom\"? (fractions of the source 0–0.95; the two sides of an axis keep at least 5% between them; a side left out is uncropped), \"width\"?: pt, \"height\"?: pt (the new display size, in the same undo step; a floating picture also moves by what a left/top crop trims, so the visible part stays put)}"
+ },
+ {
+  "id": "picture.altText",
+  "label": "Alt Text",
+  "menu": "Picture Format › Accessibility",
+  "params": "{\"text\": string, \"title\"?: string, \"decorative\"?: bool}"
+ },
+ {
+  "id": "object.altText",
+  "label": "Alt Text",
+  "menu": "Shape Format › Accessibility",
+  "params": "{\"text\"?: string, \"title\"?: string, \"decorative\"?: bool} (the selected picture, shape, text box, group or chart)"
+ },
+ {
+  "id": "picture.corrections",
+  "label": "Corrections",
+  "menu": "Picture Format › Adjust",
+  "params": "{\"brightness\"?: -100..100, \"contrast\"?: -100..100, \"sharpen\"?: -100..100}"
+ },
+ {
+  "id": "picture.color",
+  "label": "Color",
+  "menu": "Picture Format › Adjust",
+  "params": "{\"mode\": \"grayscale|sepia|washout|blackAndWhite|saturation|tint\", \"saturation\"?: 0..400}"
+ },
+ {
+  "id": "picture.iconColor",
+  "label": "Icon Color",
+  "menu": "Picture Format › Adjust",
+  "params": "{\"color\": \"RRGGBB\"}"
+ },
+ {
+  "id": "picture.effects",
+  "label": "Artistic Effects",
+  "menu": "Picture Format › Adjust",
+  "params": "{\"effect\": \"blur|sharpen|invert|posterize|pixelate|none\"} (replaces the picture's effect)"
+ },
+ {
+  "id": "picture.transparency",
+  "label": "Transparency",
+  "menu": "Picture Format › Adjust",
+  "params": "{\"percent\": 0..100}"
+ },
+ {
+  "id": "picture.removeBackground",
+  "label": "Remove Background",
+  "menu": "Picture Format › Adjust",
+  "params": "{\"tolerance\"?: 0..255}"
+ },
+ {
+  "id": "picture.compress",
+  "label": "Compress Pictures",
+  "menu": "Picture Format › Adjust",
+  "params": "{\"maxPixels\"?: n}"
+ },
+ {
+  "id": "picture.reset",
+  "label": "Reset Picture",
+  "menu": "Picture Format › Adjust",
+  "params": "{}"
+ },
+ {
+  "id": "picture.change",
+  "label": "Change Picture",
+  "menu": "Picture Format › Adjust",
+  "params": "{\"path\"?: string, \"data\"?: base64}"
+ },
+ {
+  "id": "picture.style",
+  "label": "Picture Styles",
+  "menu": "Picture Format › Picture Styles",
+  "params": "{\"style\": \"simpleFrame|thickFrame|rounded|softEdge|shadow\"} (replaces the picture's style and border)"
+ },
+ {
+  "id": "picture.border",
+  "label": "Picture Border",
+  "menu": "Picture Format › Picture Styles",
+  "params": "{\"color\"?: \"RRGGBB\", \"width\"?: px} (replaces the picture's border)"
+ },
+ {
+  "id": "arrange.rotate",
+  "label": "Rotate",
+  "menu": "Layout › Arrange",
+  "params": "{\"direction\": \"right|left|flipVertical|flipHorizontal\"}  (turns 90° or mirrors the selected picture, shape or text box; its pixels are kept)"
+ },
+ {
+  "id": "arrange.rotation",
+  "label": "Rotation",
+  "menu": "Layout › Arrange",
+  "params": "{\"degrees\": number, \"flipH\"?: bool, \"flipV\"?: bool}  (the exact angle, clockwise, of the selected picture, shape or text box; normalised to 0–360)"
+ },
+ {
+  "id": "arrange.wrap",
+  "label": "Wrap Text",
+  "menu": "Layout › Arrange",
+  "params": "{\"wrap\": \"inline|square|tight|through|topAndBottom|behindText|inFrontOfText\"}"
+ },
+ {
+  "id": "arrange.wrapText",
+  "label": "Wrap Text Sides",
+  "menu": "Layout › Arrange",
+  "params": "{\"side\": \"bothSides|left|right|largest\"}  (the sides of the selected Square, Tight or Through object text flows on; largest: the wider side, line by line)"
+ },
+ {
+  "id": "arrange.moveWithText",
+  "label": "Move with Text",
+  "menu": "Layout › Arrange › Wrap Text",
+  "params": "{\"value\": bool}  (true: Move with Text, the floating object's vertical position follows its paragraph; false: Fix Position on Page. It stays where it is)"
+ },
+ {
+  "id": "arrange.position",
+  "label": "Position",
+  "menu": "Layout › Arrange",
+  "params": "{\"preset\"?: \"topLeft|topCenter|topRight|middleLeft|middleCenter|middleRight|bottomLeft|bottomCenter|bottomRight\", \"x\"?: pt, \"y\"?: pt}"
+ },
+ {
+  "id": "arrange.bringForward",
+  "label": "Bring Forward",
+  "menu": "Layout › Arrange",
+  "params": "{}"
+ },
+ {
+  "id": "arrange.sendBackward",
+  "label": "Send Backward",
+  "menu": "Layout › Arrange",
+  "params": "{}"
+ },
+ {
+  "id": "arrange.align",
+  "label": "Align",
+  "menu": "Layout › Arrange",
+  "params": "{\"value\": \"left|center|right\"}"
+ },
+ {
+  "id": "arrange.selectionPane",
+  "label": "Selection Pane",
+  "menu": "Layout › Arrange",
+  "params": "{}"
+ },
+ {
+  "id": "arrange.bounds",
+  "label": "Move or Resize",
+  "menu": "Layout › Arrange",
+  "params": "{\"width\"?: pt, \"height\"?: pt, \"x\"?: pt, \"y\"?: pt, \"page\"?: n, \"to\"?: Pos}  (x/y: the top-left on page `page` (0-based, default its page); moving an inline object by x/y floats it. to: an In Line with Text object moves to that text position and stays inline, as a drag does)"
+ },
+ {
+  "id": "arrange.copyTo",
+  "label": "Copy to",
+  "menu": "Layout › Arrange",
+  "params": "{\"x\": pt, \"y\": pt, \"page\"?: n} | {\"to\": Pos}  (Ctrl+drag: a copy of the selected object lands with its top-left there, or an In Line with Text one at the text position `to`, and is selected; the original and the clipboard stay as they were)"
+ },
+ {
+  "id": "arrange.nudge",
+  "label": "Nudge",
+  "menu": "Layout › Arrange",
+  "params": "{\"dx\"?: pt, \"dy\"?: pt}"
+ },
+ {
+  "id": "arrange.group",
+  "label": "Group",
+  "menu": "Layout › Arrange",
+  "params": "{}  (groups the selected pictures, shapes and text boxes: the selected one plus those added with select.addObject)"
+ },
+ {
+  "id": "arrange.ungroup",
+  "label": "Ungroup",
+  "menu": "Layout › Arrange",
+  "params": "{}"
+ },
+ {
+  "id": "select.addObject",
+  "label": "Add Object to Selection",
+  "menu": "Home › Editing › Select",
+  "params": "{\"pos\"?: Pos, \"index\"?: n, \"objects\"?: [Pos | n]}  (n: its Selection Pane index; with no object selected yet, the first one becomes the selection)"
+ },
+ {
+  "id": "select.objects",
+  "label": "Select Objects",
+  "menu": "Home › Editing › Select",
+  "params": "{\"index\"?: n}"
+ },
+ {
+  "id": "shape.outline",
+  "label": "Shape Outline",
+  "menu": "Shape Format › Shape Styles",
+  "params": "{\"color\"?: \"RRGGBB\" | null, \"width\"?: pt, \"dash\"?: \"solid|dot|dash|lgDash|dashDot|lgDashDot|lgDashDotDot|sysDash|sysDot|sysDashDot|sysDashDotDot\", \"cap\"?: \"flat|rnd|sq\"}  (a selected drawing canvas: its border)"
+ },
+ {
+  "id": "shape.size",
+  "label": "Size",
+  "menu": "Shape Format › Size",
+  "params": "{\"width\"?: pt, \"height\"?: pt, \"lockAspect\"?: bool, \"scale\"?: percent} (resizes the selected shapes, text boxes, and drawing canvases, or the active text box)"
+ },
+ {
+  "id": "shape.rotation",
+  "label": "Rotation",
+  "menu": "Shape Format › Arrange",
+  "params": "{\"degrees\": number, \"flipH\"?: bool, \"flipV\"?: bool}  (rotates the selected shapes, text boxes, and drawing canvases, or the active text box)"
+ },
+ {
+  "id": "shape.effects",
+  "label": "Shape Effects",
+  "menu": "Shape Format › Shape Styles",
+  "params": "{\"shadow\"?: preset|{\"preset\"?, \"color\"?: \"RRGGBB\", \"transparency\"?: %, \"blur\"?: pt, \"distance\"?: pt, \"angle\"?: deg}|null, \"glow\"?: pt|{\"color\"?: \"RRGGBB\", \"size\"?: pt, \"transparency\"?: %}|null, \"softEdge\"?: pt|null}  (shadow presets: offsetBottomRight, offsetBottom, offsetBottomLeft, offsetRight, offsetCenter, offsetLeft, offsetTopRight, offsetTop, offsetTopLeft; an omitted key is left as it is; applies to every shape in the selection)"
+ },
+ {
+  "id": "shape.change",
+  "label": "Change Shape",
+  "menu": "Shape Format › Insert Shapes",
+  "params": "{\"kind\": string}"
+ },
+ {
+  "id": "shape.textDirection",
+  "label": "Text Direction",
+  "menu": "Shape Format › Text",
+  "params": "{\"dir\": \"horz|vert|vert270|wordArtVert\"}  (horizontal, rotate all text 90°, 270°, stacked; the selected text box or the one the caret is in)"
+ },
+ {
+  "id": "shape.alignText",
+  "label": "Align Text",
+  "menu": "Shape Format › Text",
+  "params": "{\"anchor\": \"t|ctr|b\"}  (top, middle, bottom of the box: for turned text, from the side its lines start on)"
+ },
+ {
+  "id": "shape.link",
+  "label": "Create Link",
+  "menu": "Shape Format › Text",
+  "params": "{\"target\": Pos | n}  (the empty text box the selected box's text continues in: its position, or its Selection Pane index)"
+ },
+ {
+  "id": "shape.breakLink",
+  "label": "Break Link",
+  "menu": "Shape Format › Text",
+  "params": "{}  (the text stops at the end of the selected box; the boxes after it go back to their own text)"
+ },
+ {
+  "id": "shape.fill",
+  "label": "Shape Fill",
+  "menu": "Shape Format › Shape Styles",
+  "params": "{\"color\": \"RRGGBB\" | null, \"transparency\"?: %} | {\"gradient\": {\"stops\": [{\"pos\": %, \"color\": \"RRGGBB\", \"transparency\"?: %}], \"type\"?: \"linear|radial|rectangular|path\", \"angle\"?: deg, \"focus\"?: [l, t, r, b], \"tile\"?: [l, t, r, b], \"scaled\"?: bool, \"rotateWithShape\"?: bool}}  (tile: percent insets of the gradient's area; scaled: a linear angle scaled with the shape; a colour alone keeps the shape's transparency; angle: linear only, 0 = left to right, 90 = top to bottom; focus: percent insets of where a radial, rectangular or path gradient starts; applies to every selected shape, text box and canvas background)"
+ },
+ {
+  "id": "insert.smartArt",
+  "label": "Diagram",
+  "menu": "Insert › Illustrations",
+  "params": "{\"layout\"?: \"basicList|process|cycle|hierarchy|pyramid|radial|matrix|venn\", \"items\"?: [string | {\"text\": string, \"level\"?: 0-7, \"color\"?: RRGGBB}], \"colors\"?: \"accent1…accent6|colorful\", \"width\"?: pt, \"height\"?: pt} (no items: sample items for the layout)"
+ },
+ {
+  "id": "smartArt.items",
+  "label": "Edit Items",
+  "menu": "SmartArt Design › Create Graphic",
+  "params": "{\"items\": [string | {\"text\": string, \"level\"?: 0-7, \"color\"?: RRGGBB}]} (replaces the outline)"
+ },
+ {
+  "id": "smartArt.textPane",
+  "label": "Text Pane",
+  "menu": "SmartArt Design › Create Graphic",
+  "params": "{\"value\"?: bool} (no value: show or hide the Text Pane)"
+ },
+ {
+  "id": "smartArt.addShape",
+  "label": "Add Shape",
+  "menu": "SmartArt Design › Create Graphic",
+  "params": "{\"after\"?: item index (default: the last), \"text\"?: string, \"below\"?: bool (a sub-item instead of the next item)}"
+ },
+ {
+  "id": "smartArt.promote",
+  "label": "Promote",
+  "menu": "SmartArt Design › Create Graphic",
+  "params": "{\"index\"?: item index (default: the last)} (the item and the items under it move up a level)"
+ },
+ {
+  "id": "smartArt.demote",
+  "label": "Demote",
+  "menu": "SmartArt Design › Create Graphic",
+  "params": "{\"index\"?: item index (default: the last)} (the item and the items under it move down a level)"
+ },
+ {
+  "id": "smartArt.layout",
+  "label": "Change Layout",
+  "menu": "SmartArt Design › Layouts",
+  "params": "{\"layout\": \"basicList|process|cycle|hierarchy|pyramid|radial|matrix|venn\"}"
+ },
+ {
+  "id": "smartArt.colors",
+  "label": "Change Colors",
+  "menu": "SmartArt Design › Diagram Styles",
+  "params": "{\"variant\": \"accent1|accent2|accent3|accent4|accent5|accent6|colorful\"} (the items' own colours are dropped)"
+ },
+ {
+  "id": "smartArt.itemColor",
+  "label": "Item Color",
+  "menu": "SmartArt Design › Diagram Styles",
+  "params": "{\"index\"?: item index (default: the last), \"color\"?: \"RRGGBB\" (none: the style's colour)}"
+ },
+ {
+  "id": "smartArt.reset",
+  "label": "Reset Graphic",
+  "menu": "SmartArt Design › Reset",
+  "params": "{} (back to the default colours; the items and layout stay)"
+ },
+ {
+  "id": "insert.chart",
+  "label": "Chart",
+  "menu": "Insert › Illustrations",
+  "params": "{\"type\"?: \"column|columnStacked|bar|barStacked|line|area|pie|doughnut|scatter\", \"data\"?: {\"categories\": [string], \"series\": [{\"name\": string, \"values\": [number|null]}]}, \"title\"?: string, \"legend\"?: \"right|left|top|bottom|none\", \"dataLabels\"?: bool, \"width\"?: pt, \"height\"?: pt} (no params: the chart type picker)"
+ },
+ {
+  "id": "chart.type",
+  "label": "Change Chart Type",
+  "menu": "Chart Design › Type",
+  "params": "{\"type\": \"column|columnStacked|bar|barStacked|line|area|pie|doughnut|scatter\"}"
+ },
+ {
+  "id": "chart.editData",
+  "label": "Edit Data",
+  "menu": "Chart Design › Data",
+  "params": "{\"data\": {\"categories\"?: [string], \"series\"?: [{\"name\": string, \"values\": [number|null]}]}}"
+ },
+ {
+  "id": "chart.title",
+  "label": "Chart Title",
+  "menu": "Chart Design › Chart Layouts › Add Chart Element",
+  "params": "{\"text\"?: string|null} (no text: switch the title on or off)"
+ },
+ {
+  "id": "chart.legend",
+  "label": "Legend",
+  "menu": "Chart Design › Chart Layouts › Add Chart Element",
+  "params": "{\"pos\"?: \"right|left|top|bottom|none\"} (no pos: switch the legend on or off)"
+ },
+ {
+  "id": "chart.dataLabels",
+  "label": "Data Labels",
+  "menu": "Chart Design › Chart Layouts › Add Chart Element",
+  "params": "{\"on\"?: bool} (no value: switch the data labels on or off)"
+ },
+ {
+  "id": "draw.select",
+  "label": "Select",
+  "menu": "Draw › Tools",
+  "params": "{}"
+ },
+ {
+  "id": "draw.lasso",
+  "label": "Lasso Select",
+  "menu": "Draw › Tools",
+  "params": "{\"page\"?: n, \"points\"?: [[x, y], …], \"clear\"?: bool}  (no points: use the lasso; points: select the ink inside that loop; clear: drop the selection)"
+ },
+ {
+  "id": "draw.lassoMove",
+  "label": "Move Selected Ink",
+  "menu": "Draw › Tools",
+  "params": "{\"dx\": pt, \"dy\": pt}"
+ },
+ {
+  "id": "draw.lassoDelete",
+  "label": "Delete Selected Ink",
+  "menu": "Draw › Tools",
+  "params": "{}"
+ },
+ {
+  "id": "draw.lassoColor",
+  "label": "Recolor Selected Ink",
+  "menu": "Draw › Tools",
+  "params": "{\"color\": \"RRGGBB\"}"
+ },
+ {
+  "id": "draw.eraser",
+  "label": "Eraser",
+  "menu": "Draw › Tools",
+  "params": "{\"page\"?: n, \"x\"?: pt, \"y\"?: pt}  (no point: use the eraser; a point: delete the ink stroke there)"
+ },
+ {
+  "id": "draw.pen",
+  "label": "Pen",
+  "menu": "Draw › Pens",
+  "params": "{\"color\"?: \"RRGGBB\", \"width\"?: pt}"
+ },
+ {
+  "id": "draw.pencil",
+  "label": "Pencil",
+  "menu": "Draw › Pens",
+  "params": "{\"color\"?: \"RRGGBB\", \"width\"?: pt}"
+ },
+ {
+  "id": "draw.highlighter",
+  "label": "Highlighter",
+  "menu": "Draw › Pens",
+  "params": "{\"color\"?: \"RRGGBB\", \"width\"?: pt}"
+ },
+ {
+  "id": "draw.addPen",
+  "label": "Add Pen",
+  "menu": "Draw › Pens",
+  "params": "{\"kind\"?: \"pen|pencil|highlighter\", \"color\"?: \"RRGGBB\", \"width\"?: pt}  (adds the pen to the gallery and picks it up)"
+ },
+ {
+  "id": "draw.removePen",
+  "label": "Remove Pen",
+  "menu": "Draw › Pens",
+  "params": "{\"index\": n}"
+ },
+ {
+  "id": "draw.stroke",
+  "label": "Draw Ink",
+  "menu": "Draw › Pens",
+  "params": "{\"page\": n, \"points\": [[x, y], …] (page points, at most 5000), \"tool\"?: \"pen|pencil|highlighter\", \"color\"?: \"RRGGBB\", \"width\"?: pt}"
+ },
+ {
+  "id": "draw.erase",
+  "label": "Erase Ink",
+  "menu": "Draw › Tools",
+  "params": "{\"page\": n, \"x\": pt, \"y\": pt}"
+ },
+ {
+  "id": "draw.inkToShape",
+  "label": "Ink to Shape",
+  "menu": "Draw › Convert",
+  "params": "{\"value\"?: bool}  (no value: convert the lasso-selected strokes, or turn Ink to Shape on or off)"
+ },
+ {
+  "id": "draw.convertInk",
+  "label": "Convert to Shapes",
+  "menu": "Draw › Convert",
+  "params": "{}"
+ },
+ {
+  "id": "draw.replay",
+  "label": "Ink Replay",
+  "menu": "Draw › Replay",
+  "params": "{\"value\"?: bool}  (starts or stops Ink Replay; returns the strokes in the order they were drawn)"
+ },
+ {
+  "id": "review.hideInk",
+  "label": "Hide Ink",
+  "menu": "Review › Ink",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "insert.canvas",
+  "label": "Drawing Canvas",
+  "menu": "Insert › Illustrations",
+  "params": "{\"width\"?: pt (default 432 = 6\"), \"height\"?: pt (default 216 = 3\"), \"fill\"?: \"RRGGBB\", \"outline\"?: \"RRGGBB\"}  (in line with text at the caret; it stays selected, so the next Pictures, Shapes or Text Box goes inside it)"
+ },
+ {
+  "id": "canvas.fit",
+  "label": "Fit",
+  "menu": "Shape Format › Drawing Canvas",
+  "params": "{}  (shrinks the selected canvas's frame to its drawing: the members move to its top-left corner)"
+ },
+ {
+  "id": "canvas.expand",
+  "label": "Expand",
+  "menu": "Shape Format › Drawing Canvas",
+  "params": "{\"by\"?: pt (default 36)}  (grows the frame right and down; at least enough to show every member)"
+ },
+ {
+  "id": "canvas.scale",
+  "label": "Scale Drawing",
+  "menu": "Shape Format › Drawing Canvas",
+  "params": "{\"factor\": number (0.1–10)}  (scales the frame and every member together)"
+ },
+ {
+  "id": "select.member",
+  "label": "Select Canvas Member",
+  "menu": "Shape Format › Drawing Canvas",
+  "params": "{\"index\": n | null}  (picks member `index` of the selected drawing canvas on its own: Shape Format, Size, Rotate, Alt Text, Delete, Cut and Copy then act on it, and Move or Resize and Nudge move it inside the canvas; null: the canvas itself again)"
+ },
+ {
+  "id": "canvas.member",
+  "label": "Canvas Member",
+  "menu": "Shape Format › Drawing Canvas",
+  "params": "{\"index\"?: n, \"x\"?: pt, \"y\"?: pt, \"width\"?: pt, \"height\"?: pt, \"delete\"?: bool}  (moves, resizes or removes member `index` of the selected canvas; x/y from the canvas's top-left; without index, returns the members)"
+ },
+ {
+  "id": "insert.wordArt",
+  "label": "Decorative Text",
+  "menu": "Insert › Text",
+  "params": "{\"text\"?: string, \"style\"?: Decorative Text style id (see format.textEffects), \"transform\"?: \"textArchUp\"|\"textArchDown\"|\"textCircle\"|\"textWave1\"|… (a DrawingML preset text warp)}"
+ },
+ {
+  "id": "format.textEffects",
+  "label": "Text Effects",
+  "menu": "Home › Font",
+  "params": "{\"style\"?: \"solid\"|\"outlined\"|\"hollow\"|\"gradient\"|\"shadowed\"|\"glowing\"|\"reflected\"|\"sunset\", \"clear\"?: bool, \"fill\"?: \"RRGGBB\"|\"none\" (hollow)|{\"color\": \"RRGGBB\", \"transparency\"?: %}|{\"gradient\": [\"RRGGBB\", …], \"angle\"?: deg}|null (the run's colour), \"outline\"?: \"RRGGBB\"|\"none\"|{\"color\"?: \"RRGGBB\"|null, \"width\"?: pt, \"transparency\"?: %}|null, \"shadow\"?: preset|{\"color\"?, \"transparency\"?, \"blur\"?, \"distance\"?, \"angle\"?}|null, \"glow\"?: pt|{\"color\"?, \"size\"?, \"transparency\"?}|null, \"reflection\"?: bool|\"none\"|{\"transparency\"?: %, \"size\"?: %, \"distance\"?: pt}|null}  (an omitted key is left as it is; with a shape selected or the caret in a text box, the box's whole text)"
+ },
+ {
+  "id": "wordArt.style",
+  "label": "Decorative Text Styles",
+  "menu": "Shape Format › Decorative Text Styles",
+  "params": "{\"style\": \"solid\"|\"outlined\"|\"hollow\"|\"gradient\"|\"shadowed\"|\"glowing\"|\"reflected\"|\"sunset\"}"
+ },
+ {
+  "id": "wordArt.textFill",
+  "label": "Text Fill",
+  "menu": "Shape Format › Decorative Text Styles",
+  "params": "{\"fill\": \"RRGGBB\"|\"none\"|{\"gradient\": [\"RRGGBB\", …], \"angle\"?: deg}|null}"
+ },
+ {
+  "id": "wordArt.textOutline",
+  "label": "Text Outline",
+  "menu": "Shape Format › Decorative Text Styles",
+  "params": "{\"color\"?: \"RRGGBB\"|null, \"width\"?: pt} or {\"outline\": \"none\"|null}"
+ },
+ {
+  "id": "wordArt.transform",
+  "label": "Transform",
+  "menu": "Shape Format › Decorative Text Styles",
+  "params": "{\"preset\": \"textArchUp\"|\"textArchDown\"|\"textCircle\"|\"textWave1\"|\"textSlantUp\"|\"textSlantDown\"|\"textInflate\"|\"textDeflate\"|\"textChevron\"|\"textChevronInverted\"|\"textTriangle\"|\"textTriangleInverted\"|… (any DrawingML preset text warp)|\"none\", \"adj\"?: n (the preset's adjust value)}"
+ },
+ {
+  "id": "shape.connect",
+  "label": "Connect Shapes",
+  "menu": "Shape Format › Insert Shapes",
+  "params": "{\"start\"?: end, \"end\"?: end}  end: {\"path\": [..], \"off\": n, \"site\"?: n} (glue to that body shape's connection site; nearest one when omitted) | {\"x\": pt, \"y\": pt, \"page\"?: n} (drag the end there: it glues to a shape's site within 12 pt, else stays free there) | null (unglue). A plain line's ends only move to points: lines don't glue"
+ },
+ {
+  "id": "edit.repeat",
+  "label": "Repeat",
+  "menu": "Quick Access Toolbar",
+  "params": "{}"
+ },
+ {
+  "id": "tools.recordMacro",
+  "label": "Record Macro",
+  "menu": "View › Macros",
+  "params": "{\"name\"?: string} (call again to stop)"
+ },
+ {
+  "id": "tools.macros",
+  "label": "Macros",
+  "menu": "View › Macros",
+  "params": "{\"run\"?: name, \"define\"?: {\"name\": string, \"steps\": [{\"command\", \"params\"}]}, \"delete\"?: name}"
+ },
+ {
+  "id": "tools.autocorrect",
+  "label": "AutoCorrect Options",
+  "menu": "File › Options › Proofing",
+  "params": "{\"enabled\"?: bool (all of AutoCorrect), \"replaceText\"|\"twoInitialCaps\"|\"capSentences\"|\"capCells\"|\"capDays\"|\"capsLock\"|\"smartQuotes\"|\"fractions\"|\"ordinals\"|\"dashes\"|\"links\"|\"bullets\"|\"numbering\"|\"borderLines\"?: bool, \"boldItalic\"?: bool (*bold* and _italic_ with real formatting; default false), \"tabIndent\"?: bool (Set left- and first-indent with tabs and backspaces; default false), \"headingStyles\"?: bool (Built-in Heading styles; default false), \"doubleSpacePeriod\"?: bool (Add a period with double-space; default false), \"autoAddFirstLetter\"|\"autoAddInitialCaps\"?: bool (Automatically add words to the exception lists when an automatic capital is undone; default true), \"add\"?: {\"from\": string, \"to\": string} (adds or replaces an entry), \"delete\"?: string (an entry's \"from\", built in or added), \"addException\"?: string, \"deleteException\"?: string, \"addInitialCapsException\"?: string (keeps TWo INitial CApitals, like \"IDs\"), \"deleteInitialCapsException\"?: string} → options, entries and exceptions"
+ },
+ {
+  "id": "tools.customizeKeyboard",
+  "label": "Customize Keyboard",
+  "menu": "File › Options",
+  "params": "{\"command\"?: id (its keys), \"key\"?: \"Mod+Shift+K\" (the command it runs), \"assign\"?: {\"command\": id, \"key\": string}, \"remove\"?: {\"command\": id, \"key\": string}, \"reset\"?: true (built-in keys only)} → {custom: {assigned: {key: id}, removed: [key]}, …}; no params opens the dialog"
+ },
+ {
+  "id": "tools.customizeRibbon",
+  "label": "Customize Ribbon",
+  "menu": "File › Options",
+  "params": "{\"hide\"?: tab, \"show\"?: tab, \"newTab\"?: {\"name\"?, \"after\"?: tab}, \"newGroup\"?: {\"tab\", \"name\"?}, \"add\"?: {\"tab\", \"group\", \"command\", \"after\"?: id}, \"remove\"?: {\"tab\", \"group\"?, \"command\"?}, \"rename\"?: {\"tab\", \"group\"?, \"to\"}, \"move\"?: {\"tab\", \"group\"?, \"command\"?, \"by\": int}, \"qatAdd\"?: id, \"qatRemove\"?: id, \"qatMove\"?: {\"command\", \"by\": int}, \"reset\"?: true | \"ribbon\" | \"qat\", \"layout\"?: object} → {tabs: [{name, custom?, hidden?, groups?: [{name, commands}]}], qat: [id]}; only custom tabs and groups can be renamed or removed (built-in tabs can be hidden and moved); no params opens the dialog"
+ },
+ {
+  "id": "tools.search",
+  "label": "Search",
+  "menu": "Title Bar",
+  "params": "{\"query\"?: string} → {matches: [{id, label, location, shortcut}]} (every word of the query in the label, location or id; at most 50); no query opens the Search box"
+ },
+ {
+  "id": "review.compare",
+  "label": "Compare",
+  "menu": "Review › Compare",
+  "params": "{\"path\"?: string (revised document), \"text\"?: string (revised text), \"original\"?: string (original document; default: this one), \"author\"?: string (label changes with), \"caseChanges\"?: bool, \"whiteSpace\"?: bool, \"formatting\"?: bool (default true: differences count), \"level\"?: \"word|character\" (character: paragraphs over 2000 characters fall back to word; see characterFallback/notHonoured), \"showIn\"?: \"original|revised|new\" (revised/new: an untitled document), \"moves\"|\"comments\"|\"tables\"|\"headersFooters\"|\"textBoxes\"|\"fields\"?: bool (accepted; not honoured yet except tables, always compared), \"footnotes\"?: bool (default true: compare footnotes and endnotes)}"
+ },
+ {
+  "id": "review.combine",
+  "label": "Combine",
+  "menu": "Review › Compare",
+  "params": "{\"path\"?: string (revised document), \"text\"?: string (revised text), \"original\"?: string (original document; default: this one), \"author\"?: string (label changes with), \"caseChanges\"?: bool, \"whiteSpace\"?: bool, \"formatting\"?: bool (default true: differences count), \"level\"?: \"word|character\" (character: paragraphs over 2000 characters fall back to word; see characterFallback/notHonoured), \"showIn\"?: \"original|revised|new\" (revised/new: an untitled document), \"moves\"|\"comments\"|\"tables\"|\"headersFooters\"|\"textBoxes\"|\"fields\"?: bool (accepted; not honoured yet except tables, always compared), \"footnotes\"?: bool (default true: compare footnotes and endnotes)}"
+ },
+ {
+  "id": "file.accessibility",
+  "label": "Check Accessibility",
+  "menu": "Review › Accessibility",
+  "params": "{}"
+ },
+ {
+  "id": "file.inspect",
+  "label": "Inspect Document",
+  "menu": "File › Info",
+  "params": "{\"remove\"?: [\"comments\", \"revisions\", \"properties\", \"hidden\", \"headers\"]} → {found: {comments, revisions, properties, hiddenText, hiddenCount, hidden: [{story: \"body|header|footer|footnote|endnote|comment|textBox\", part?, text}] (at most 1000), truncated, unsupported: [{story, object: \"table|opaque\", ..}] (hidden text not inspected: table styles, verbatim objects), headers}, removed, residual: [..] (hidden text a removal couldn't reach), removedNotes: [{kind, part, text}] (notes whose hidden reference was removed)}; whole hidden paragraphs go with their marks; the removals are refused while the document tracks changes"
+ },
+ {
+  "id": "file.protect",
+  "label": "Protect Document",
+  "menu": "File › Info",
+  "params": "{\"mode\": \"none|readOnly|comments|trackedChanges\"} (starting enforcement; \"none\" doesn't stop a protected document — use review.restrict {\"stop\": true})"
+ },
+ {
+  "id": "file.versions",
+  "label": "Version History",
+  "menu": "File › Info",
+  "params": "{\"save\"?: label, \"restore\"?: index}"
+ },
+ {
+  "id": "file.recover",
+  "label": "Recover Unsaved Documents",
+  "menu": "File › Info",
+  "params": "{\"restore\"?: recoveryId, \"discard\"?: recoveryId, \"refresh\"?: true}; desktop only; returns {enabled,busy,documents,error}; restore loads asynchronously without a file path"
+ },
+ {
+  "id": "file.newFromTemplate",
+  "label": "New from Template",
+  "menu": "File › New",
+  "params": "{\"path\": string, \"data\"?: base64 (the template's bytes; `path` then only names it), \"password\"?: string (for a password-protected template), \"replaceBlank\"?: bool (an untouched blank document gives way to it, as to a file file.open opens)} → a new, untitled document from the template, attached to it"
+ },
+ {
+  "id": "file.saveTemplate",
+  "label": "Save as Template",
+  "menu": "File › Save As",
+  "params": "{\"path\": string}"
+ },
+ {
+  "id": "file.autosave",
+  "label": "AutoSave",
+  "menu": "Quick Access Toolbar",
+  "params": "{}"
+ },
+ {
+  "id": "file.compatibility",
+  "label": "Check Compatibility",
+  "menu": "File › Info",
+  "params": "{}"
+ },
+ {
+  "id": "file.share",
+  "label": "Share",
+  "menu": "File",
+  "params": "{}"
+ },
+ {
+  "id": "insert.quickParts",
+  "label": "Quick Parts",
+  "menu": "Insert › Text",
+  "params": "{\"save\"?: name (from the selection), \"in\"?: \"document\" (save into the document's own building blocks, kept in its file; else this session's), \"insert\"?: name, \"delete\"?: name} → {\"parts\": names (this session's, then the document's Quick Parts), \"document\": the document's Quick Parts}"
+ },
+ {
+  "id": "insert.autoText",
+  "label": "AutoText",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{\"save\"?: name, \"in\"?: \"document\", \"insert\"?: name, \"delete\"?: name} → {\"parts\": names, \"document\": the document's AutoText}"
+ },
+ {
+  "id": "insert.docProperty",
+  "label": "Document Property",
+  "menu": "Insert › Text › Quick Parts",
+  "params": "{\"name\": \"Title|Author|Subject|Keywords|Comments|Category\"}"
+ },
+ {
+  "id": "insert.signatureLine",
+  "label": "Signature Line",
+  "menu": "Insert › Text",
+  "params": "{\"signer\"?: string, \"title\"?: string}"
+ },
+ {
+  "id": "insert.object",
+  "label": "Object",
+  "menu": "Insert › Text",
+  "params": "{\"path\": string}"
+ },
+ {
+  "id": "insert.spreadsheet",
+  "label": "Spreadsheet Table",
+  "menu": "Insert › Tables",
+  "params": "{\"csv\"?: string, \"values\"?: [[cell, …], …] (rows of equal length, at most 1000 rows × 63 columns; wins over csv), \"header\"?: bool (first row repeats on each page), \"style\"?: table style name (default GridTable1Light)}"
+ },
+ {
+  "id": "layout.linkToPrevious",
+  "label": "Link to Previous",
+  "menu": "Header & Footer › Navigation",
+  "params": "{\"footer\"?: bool}"
+ },
+ {
+  "id": "hf.next",
+  "label": "Next Section",
+  "menu": "Header & Footer › Navigation",
+  "params": "{}"
+ },
+ {
+  "id": "hf.previous",
+  "label": "Previous Section",
+  "menu": "Header & Footer › Navigation",
+  "params": "{}"
+ },
+ {
+  "id": "hf.position",
+  "label": "Header/Footer Position",
+  "menu": "Header & Footer › Position",
+  "params": "{\"header\"?: pt, \"footer\"?: pt}"
+ },
+ {
+  "id": "table.cellMargins",
+  "label": "Cell Margins",
+  "menu": "Table Layout › Alignment",
+  "params": "{\"top\"?, \"left\"?, \"bottom\"?, \"right\"? (pt)}"
+ },
+ {
+  "id": "table.borderPainter",
+  "label": "Border Painter",
+  "menu": "Table Design › Borders",
+  "params": "{}"
+ },
+ {
+  "id": "para.setNumberingValue",
+  "label": "Set Numbering Value",
+  "menu": "Home › Paragraph › Numbering",
+  "params": "{\"value\": n}"
+ },
+ {
+  "id": "para.defineBullet",
+  "label": "Define New Bullet",
+  "menu": "Home › Paragraph › Bullets",
+  "params": "{\"char\"?: one character (default ★), \"font\"?: family (the bullet's own font; \"\" = the text's), \"size\"?: pt, \"bold\"?: bool, \"italic\"?: bool, \"color\"?: \"RRGGBB\" | \"auto\", \"align\"?: \"left|center|right\"} (the selected paragraphs get a list of their own; each keeps its level)"
+ },
+ {
+  "id": "para.defineNumber",
+  "label": "Define New Number Format",
+  "menu": "Home › Paragraph › Numbering",
+  "params": "{\"format\": \"decimal|upperRoman|lowerLetter…\", \"text\"?: \"%1.\", \"start\"?: n}"
+ },
+ {
+  "id": "review.language",
+  "label": "Language",
+  "menu": "Review › Language",
+  "params": "{\"lang\"?: \"en-US|en-GB|pl-PL|fr-FR|…\" (BCP 47; default en-US), \"noProof\"?: bool, \"detect\"?: bool (detect language automatically, a preference), \"default\"?: bool (also the document's default and the saved language for future blank documents), \"scope\"?: \"selection\" (default) | \"document\" (every run and paragraph mark of every story: body, headers, footers, notes, comments, text boxes, tables, glossary (skipped while Track Changes and Track Formatting are on); one undo step, selection unchanged; returns the caret, \"scope\":\"document\" and \"glossarySkipped\":true when the glossary was skipped)}"
+ },
+ {
+  "id": "review.language.preferred",
+  "label": "Set as Default Language",
+  "menu": "File › Options › Language",
+  "params": "{\"lang\": \"en-US|en-GB|pl-PL|nl-NL|…\" (BCP 47)} — only the saved default proofing language, what future blank documents are written in, as Options › Language › Set as default does; the open document, the selection and the undo history don't change. Returns {\"preferred\": tag}."
+ },
+ {
+  "id": "review.showMarkup",
+  "label": "Show Markup",
+  "menu": "Review › Tracking",
+  "params": "{}"
+ },
+ {
+  "id": "review.editor",
+  "label": "Editor",
+  "menu": "Home › Editor",
+  "params": "{}"
+ },
+ {
+  "id": "select.similar",
+  "label": "Select Text with Similar Formatting",
+  "menu": "Home › Editing › Select",
+  "params": "{}"
+ },
+ {
+  "id": "select.extend",
+  "label": "Extend Selection",
+  "menu": "Editing › Selection",
+  "params": "{}"
+ },
+ {
+  "id": "design.effects",
+  "label": "Effects",
+  "menu": "Design › Document Formatting",
+  "params": "{}"
+ },
+ {
+  "id": "view.immersive",
+  "label": "Immersive Reader",
+  "menu": "View › Immersive",
+  "params": "{}"
+ },
+ {
+  "id": "view.vertical",
+  "label": "Vertical",
+  "menu": "View › Page Movement",
+  "params": "{}"
+ },
+ {
+  "id": "view.sideToSide",
+  "label": "Side to Side",
+  "menu": "View › Page Movement",
+  "params": "{}"
+ },
+ {
+  "id": "tools.templates",
+  "label": "Templates and Add-ins",
+  "menu": "View › Templates",
+  "params": "{} → {\"template\": path|null, \"linkStyles\": bool} (from the ribbon, the app shows the dialog)"
+ },
+ {
+  "id": "tools.attachTemplate",
+  "label": "Attach Template",
+  "menu": "View › Templates › Templates and Add-ins",
+  "params": "{\"path\": string, \"linkStyles\"?: bool, \"update\"?: bool (update the styles from it now), \"data\"?: base64 (the template's bytes, for \"update\")}"
+ },
+ {
+  "id": "tools.detachTemplate",
+  "label": "Detach Template",
+  "menu": "View › Templates › Templates and Add-ins",
+  "params": "{}"
+ },
+ {
+  "id": "tools.linkStyles",
+  "label": "Automatically Update Document Styles",
+  "menu": "View › Templates › Templates and Add-ins",
+  "params": "{\"value\"?: bool (default: toggle)}"
+ },
+ {
+  "id": "tools.updateStyles",
+  "label": "Update Styles from Template",
+  "menu": "View › Templates › Templates and Add-ins",
+  "params": "{\"path\"?: string (default: the attached template), \"data\"?: base64 (the file's bytes; `path` then only names it)} → {\"added\", \"replaced\"}"
+ },
+ {
+  "id": "styles.organizer",
+  "label": "Organizer",
+  "menu": "View › Templates › Organizer",
+  "params": "{\"path\"?: string, \"data\"?: base64} → {\"document\": [style], \"file\"?: {\"path\", \"styles\": [style]}}"
+ },
+ {
+  "id": "styles.copyFrom",
+  "label": "Copy Styles",
+  "menu": "View › Templates › Organizer",
+  "params": "{\"path\": string, \"data\"?: base64, \"styles\": [name or id]} → {\"added\", \"replaced\", \"skipped\"}"
+ },
+ {
+  "id": "styles.rename",
+  "label": "Rename Style",
+  "menu": "View › Templates › Organizer",
+  "params": "{\"style\": string (name or id; custom styles only), \"name\": string}"
+ },
+ {
+  "id": "file.listTemplates",
+  "label": "Personal Templates",
+  "menu": "File › New",
+  "params": "{\"dir\"?: string (the user templates folder; default: the one saved in File › Options)} → {\"dir\", \"templates\": [{\"label\" (the file name without its extension), \"title\": string|null (dc:title), \"path\", \"category\" (\"\" at the top level, else the subfolder's name), \"modified\": ISO-8601|null}] (.dotx and .dotm, at most 500, by category then label), \"truncated\": bool}; a network folder is refused"
+ },
+ {
+  "id": "review.restrict",
+  "label": "Restrict Editing",
+  "menu": "Review › Protect",
+  "params": "{\"mode\"?: \"none|readOnly|comments|trackedChanges|forms\" (editing restriction; use \"none\" with \"formatting\": true for formatting-only protection), \"formatting\"?: bool (limit formatting to unlocked styles), \"lockedStyles\"?: [style id or name] (the styles that can't be applied; every other style is unlocked), \"password\"?: string (set when enforcing; required to stop a password-protected document), \"stop\"?: bool (true: stop protection), \"exception\"?: \"add\" (the selection stays editable for everyone) | \"remove\" (exceptions touching the selection) | \"removeAll\"} → state"
+ },
+ {
+  "id": "review.readAloud",
+  "label": "Read Aloud",
+  "menu": "Review › Speech",
+  "params": "{\"skipCitations\"?: bool}"
+ },
+ {
+  "id": "readAloud.playPause",
+  "label": "Play/Pause",
+  "menu": "Review › Speech",
+  "params": "{}"
+ },
+ {
+  "id": "readAloud.next",
+  "label": "Next Sentence",
+  "menu": "Review › Speech",
+  "params": "{}"
+ },
+ {
+  "id": "readAloud.previous",
+  "label": "Previous Sentence",
+  "menu": "Review › Speech",
+  "params": "{}"
+ },
+ {
+  "id": "readAloud.stop",
+  "label": "Stop Reading",
+  "menu": "Review › Speech",
+  "params": "{}"
+ },
+ {
+  "id": "readAloud.speed",
+  "label": "Reading Speed",
+  "menu": "Review › Speech",
+  "params": "{\"value\": number (0.5…3, 1 = normal)}"
+ },
+ {
+  "id": "readAloud.skipCitations",
+  "label": "Skip Citations and Bibliography",
+  "menu": "Review › Speech",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "readAloud.status",
+  "label": "Read Aloud Status",
+  "menu": "Review › Speech",
+  "params": "{}"
+ },
+ {
+  "id": "caret.pastCitation",
+  "label": "Move Past Citation",
+  "menu": "Citations › Citations",
+  "params": "{}"
+ },
+ {
+  "id": "developer.richText",
+  "label": "Rich Text Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string}"
+ },
+ {
+  "id": "developer.plainText",
+  "label": "Plain Text Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string}"
+ },
+ {
+  "id": "developer.picture",
+  "label": "Picture Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string}"
+ },
+ {
+  "id": "developer.buildingBlock",
+  "label": "Building Block Gallery Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string}"
+ },
+ {
+  "id": "developer.checkBox",
+  "label": "Check Box Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string, \"checked\"?: bool}"
+ },
+ {
+  "id": "developer.comboBox",
+  "label": "Combo Box Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string, \"items\"?: [string | {\"display\": string, \"value\"?: string}]}"
+ },
+ {
+  "id": "developer.dropDown",
+  "label": "Drop-Down List Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string, \"items\"?: [string | {\"display\": string, \"value\"?: string}]}"
+ },
+ {
+  "id": "developer.datePicker",
+  "label": "Date Picker Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string, \"format\"?: \"M/d/yyyy\", \"date\"?: \"YYYY-MM-DD\"}"
+ },
+ {
+  "id": "developer.repeatingSection",
+  "label": "Repeating Section Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"title\"?: string, \"tag\"?: string}"
+ },
+ {
+  "id": "developer.designMode",
+  "label": "Design Mode",
+  "menu": "Developer › Controls",
+  "params": "{\"value\"?: bool}"
+ },
+ {
+  "id": "developer.properties",
+  "label": "Properties",
+  "menu": "Developer › Controls",
+  "params": "{\"control\"?: tag or title, \"title\"?: string, \"tag\"?: string, \"lockDelete\"?: bool, \"lockEdit\"?: bool, \"temporary\"?: bool, \"multiLine\"?: bool, \"placeholder\"?: string, \"items\"?: [string | {\"display\", \"value\"}], \"format\"?: \"M/d/yyyy\", \"checkedSymbol\"?: char, \"uncheckedSymbol\"?: char}"
+ },
+ {
+  "id": "developer.control",
+  "label": "Content Control at Selection",
+  "menu": "Developer › Controls",
+  "params": "{\"control\"?: tag or title, \"at\"?: pos}"
+ },
+ {
+  "id": "developer.toggleCheckBox",
+  "label": "Toggle Check Box",
+  "menu": "Developer › Controls",
+  "params": "{\"control\"?: tag or title, \"at\"?: pos, \"value\"?: bool}"
+ },
+ {
+  "id": "developer.chooseItem",
+  "label": "Choose List Item",
+  "menu": "Developer › Controls",
+  "params": "{\"control\"?: tag or title, \"at\"?: pos, \"index\"?: number, \"value\"?: string, \"text\"?: string}"
+ },
+ {
+  "id": "developer.setDate",
+  "label": "Set Date",
+  "menu": "Developer › Controls",
+  "params": "{\"control\"?: tag or title, \"at\"?: pos, \"date\": \"YYYY-MM-DD\"}"
+ },
+ {
+  "id": "developer.removeControl",
+  "label": "Remove Content Control",
+  "menu": "Developer › Controls",
+  "params": "{\"control\"?: tag or title, \"at\"?: pos}"
+ }
+]

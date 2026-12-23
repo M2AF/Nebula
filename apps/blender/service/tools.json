@@ -1,0 +1,1982 @@
+{
+ "server": "nebula-blender",
+ "version": "0.1.0",
+ "protocol": 1,
+ "tools": [
+  {
+   "name": "blender_capabilities",
+   "description": "Report the Blender engine, session state, supported modes, render engines, GPU devices, exporters, operations that need a drawn GUI viewport, and tool domains. Call first; works without a running session.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender capabilities",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "read"
+    }
+   }
+  },
+  {
+   "name": "blender_session_status",
+   "description": "Current session: state, mode (background/gui), owned process, scene epoch and revision, project file, dirty flag, checkpoints and active jobs.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender session status",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "read"
+    }
+   }
+  },
+  {
+   "name": "blender_scene_info",
+   "description": "Inspect the active scene: file, frame range, render engine/resolution, units, active camera, world, collections, materials, and objects (handle, name, type, parent, location, dimensions). Inspect again after any STALE_REVISION error.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Max objects listed (default 200).",
+      "minimum": 1,
+      "maximum": 2000
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Object list offset.",
+      "minimum": 0
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender scene info",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "read"
+    }
+   }
+  },
+  {
+   "name": "blender_object_info",
+   "description": "Detailed object state: transform (rotation in degrees), world bounds, collections, materials, modifiers, constraints, mesh statistics (evaluated too), camera/light/armature data and animation curves. Optionally evaluate at a frame (scene frame is restored).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "object": {
+      "type": "string",
+      "description": "Object handle (o-…) from an earlier result, or exact object name.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "frame": {
+      "type": "number",
+      "description": "Evaluate at this frame."
+     }
+    },
+    "required": [
+     "object"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender object info",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "read"
+    }
+   }
+  },
+  {
+   "name": "blender_graph_info",
+   "description": "Inspect a node graph (material, world, Geometry Nodes or compositor): nodes with input values and links.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind"
+      ],
+      "description": "Node tree: {kind:\"material\",name}, {kind:\"world\"}, {kind:\"geometry\",object,modifier?} or {kind:\"geometry\",name} for a node group, {kind:\"compositor\"}.",
+      "properties": {
+       "kind": {
+        "enum": [
+         "material",
+         "world",
+         "geometry",
+         "compositor"
+        ]
+       },
+       "name": {
+        "type": "string",
+        "description": "Material or node-group name."
+       },
+       "object": {
+        "type": "string",
+        "description": "Object handle (o-…) from an earlier result, or exact object name.",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "modifier": {
+        "type": "string",
+        "description": "Geometry Nodes modifier name (default \"GeometryNodes\")."
+       }
+      }
+     }
+    },
+    "required": [
+     "tree"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender graph info",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "read"
+    }
+   }
+  },
+  {
+   "name": "blender_job_status",
+   "description": "State of a render job (queued, preparing, running, completed, failed, cancelled, interrupted). When a completed job produced an image, the image is returned. waitMs waits up to 60 s for completion.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "Job id from blender_render_start."
+     },
+     "waitMs": {
+      "type": "integer",
+      "description": "Wait up to this long for the job to finish.",
+      "minimum": 0,
+      "maximum": 60000
+     }
+    },
+    "required": [
+     "jobId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender job status",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "read"
+    }
+   }
+  },
+  {
+   "name": "blender_cached_preview",
+   "description": "Return the most recent completed preview image and its scene revision without rendering. Says whether it is stale for the current revision.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender cached preview",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "read"
+    }
+   }
+  },
+  {
+   "name": "blender_session_start",
+   "description": "Start the Blender session in background (hidden, for scene editing and jobs) or gui (a Blender window the user can also edit; needed for sculpt and viewport capture). Optionally open a .blend. If a session runs in another mode, use blender_session_transfer.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "enum": [
+       "background",
+       "gui"
+      ],
+      "description": "Session mode (default background)."
+     },
+     "file": {
+      "type": "string",
+      "description": "Optional .blend inside a granted folder to open.",
+      "minLength": 1,
+      "maxLength": 1024
+     },
+     "trustScripts": {
+      "type": "boolean",
+      "description": "Allow the file's Python drivers/scripts to run (default false)."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender session start",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "session"
+    }
+   }
+  },
+  {
+   "name": "blender_session_transfer",
+   "description": "Move the live scene to the other mode (background <-> gui). The current state is checkpointed, the old process stops, and the new one loads it: exactly one writer at a time. Object handles survive; a new scene epoch starts.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "enum": [
+       "background",
+       "gui"
+      ]
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "mode"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender session transfer",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "session"
+    }
+   }
+  },
+  {
+   "name": "blender_session_stop",
+   "description": "Stop the session. Refuses when the scene has unsaved changes newer than the last checkpoint unless discard is true. Never touches Blender processes the service did not start.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "discard": {
+      "type": "boolean",
+      "description": "Stop even with unsaved changes (a checkpoint is still written first)."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender session stop",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "session"
+    }
+   }
+  },
+  {
+   "name": "blender_session_recover",
+   "description": "After a crash, a closed window or an unresponsive session, start a new process from the newest checkpoint. Reports which revision was recovered; edits after it are lost.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "enum": [
+       "background",
+       "gui"
+      ]
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender session recover",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "session"
+    }
+   }
+  },
+  {
+   "name": "blender_open",
+   "description": "Open a .blend file from a granted folder in the session (new scene epoch). The original is never written unless you save over it explicitly.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Path to a .blend file.",
+      "minLength": 1,
+      "maxLength": 1024
+     },
+     "discard": {
+      "type": "boolean",
+      "description": "Discard unsaved changes in the current scene."
+     },
+     "trustScripts": {
+      "type": "boolean",
+      "description": "Allow the file's scripts/drivers to run."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender open",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "file"
+    }
+   }
+  },
+  {
+   "name": "blender_new",
+   "description": "Start a new scene from Blender's factory startup file (cube, camera, light) or an empty one.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "empty": {
+      "type": "boolean",
+      "description": "Start with no objects."
+     },
+     "discard": {
+      "type": "boolean",
+      "description": "Discard unsaved changes."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender new",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "file"
+    }
+   }
+  },
+  {
+   "name": "blender_save",
+   "description": "Save the scene as a .blend in a granted folder (atomic write). Refuses to replace an existing file unless overwrite is true. setAsCurrent makes it the session's file and clears the unsaved flag.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Destination .blend path.",
+      "minLength": 1,
+      "maxLength": 1024
+     },
+     "overwrite": {
+      "type": "boolean",
+      "description": "Replace an existing file."
+     },
+     "setAsCurrent": {
+      "type": "boolean",
+      "description": "Make this the current file."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender save",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "file"
+    }
+   }
+  },
+  {
+   "name": "blender_checkpoint",
+   "description": "Write a recovery checkpoint of the current scene into the service data folder now.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender checkpoint",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "file"
+    }
+   }
+  },
+  {
+   "name": "blender_export",
+   "description": "Export the scene or listed objects to glb, gltf, fbx, obj, stl or usd in a granted folder.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "Destination file (extension must match format; usd uses .usdc).",
+      "minLength": 1,
+      "maxLength": 1024
+     },
+     "format": {
+      "enum": [
+       "glb",
+       "gltf",
+       "fbx",
+       "obj",
+       "stl",
+       "usd"
+      ]
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "description": "Object handle (o-…) from an earlier result, or exact object name.",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "maxItems": 500,
+      "description": "Only these objects (default: everything)."
+     },
+     "overwrite": {
+      "type": "boolean",
+      "description": "Replace an existing file."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "path",
+     "format"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender export",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "file"
+    }
+   }
+  },
+  {
+   "name": "blender_import",
+   "description": "Import glb, gltf, fbx, obj, stl, usd(c/a) or ply from a granted folder into the scene. Returns the new objects with handles.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "description": "File to import.",
+      "minLength": 1,
+      "maxLength": 1024
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender import",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "file"
+    }
+   }
+  },
+  {
+   "name": "blender_objects",
+   "description": "Create, delete, duplicate, transform, rename, parent, show/hide, select, move to a collection, or set RNA properties on objects. Rotations are in degrees. Types: cube, uv_sphere, ico_sphere, cylinder, cone, torus, plane, grid, monkey, empty, camera, light_point, light_sun, light_spot, light_area, text.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "enum": [
+       "create",
+       "delete",
+       "duplicate",
+       "transform",
+       "rename",
+       "parent",
+       "visibility",
+       "select",
+       "collection",
+       "set_properties"
+      ]
+     },
+     "object": {
+      "type": "string",
+      "description": "Object handle (o-…) from an earlier result, or exact object name.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "description": "Object handle (o-…) from an earlier result, or exact object name.",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "maxItems": 500
+     },
+     "type": {
+      "type": "string",
+      "description": "Object type for create."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name for create/duplicate/rename."
+     },
+     "size": {
+      "type": "number",
+      "description": "Size for create (default 2)."
+     },
+     "body": {
+      "type": "string",
+      "description": "Text for type text."
+     },
+     "energy": {
+      "type": "number",
+      "description": "Light power (W) or sun strength."
+     },
+     "location": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Location in metres."
+     },
+     "rotation": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Euler rotation in degrees."
+     },
+     "scale": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Scale factors."
+     },
+     "relative": {
+      "type": "boolean",
+      "description": "transform: add to location/rotation and multiply scale."
+     },
+     "parent": {
+      "type": "string",
+      "description": "Parent object; omit/empty to clear.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "keepTransform": {
+      "type": "boolean",
+      "description": "Keep world transform when parenting (default true)."
+     },
+     "linked": {
+      "type": "boolean",
+      "description": "duplicate: share mesh data."
+     },
+     "hideViewport": {
+      "type": "boolean",
+      "description": "Hide in viewport."
+     },
+     "hideRender": {
+      "type": "boolean",
+      "description": "Hide in renders."
+     },
+     "extend": {
+      "type": "boolean",
+      "description": "select: add to selection."
+     },
+     "collection": {
+      "type": "string",
+      "description": "Collection name (created if missing)."
+     },
+     "settings": {
+      "type": "object",
+      "description": "set_properties: RNA property values (validated)."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender objects",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_mesh",
+   "description": "Mesh and modifier editing: add/set/remove/move/apply modifiers (any Blender modifier type and its properties), smooth/flat shading, subdivide, bevel, extrude, triangulate, merge by distance, recalculate normals, set origin, UV unwrap, vertex groups, shape keys, or build a mesh from vertex/face lists.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "enum": [
+       "from_data",
+       "add_modifier",
+       "set_modifier",
+       "remove_modifier",
+       "move_modifier",
+       "apply_modifier",
+       "shade",
+       "subdivide",
+       "bevel",
+       "extrude",
+       "triangulate",
+       "merge_by_distance",
+       "recalculate_normals",
+       "set_origin",
+       "uv_unwrap",
+       "vertex_group",
+       "shape_key"
+      ]
+     },
+     "object": {
+      "type": "string",
+      "description": "Object handle (o-…) from an earlier result, or exact object name.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "name": {
+      "type": "string",
+      "description": "Modifier, mesh, vertex group or shape key name."
+     },
+     "modifier": {
+      "type": "string",
+      "description": "Modifier type, e.g. SUBSURF, BEVEL, ARRAY, MIRROR, SOLIDIFY, BOOLEAN, NODES."
+     },
+     "settings": {
+      "type": "object",
+      "description": "Modifier properties, e.g. {\"levels\":2} or {\"object\":\"Cutter\",\"operation\":\"DIFFERENCE\"}."
+     },
+     "index": {
+      "type": "integer",
+      "description": "move_modifier target index.",
+      "minimum": 0
+     },
+     "smooth": {
+      "type": "boolean",
+      "description": "shade: smooth (default true)."
+     },
+     "cuts": {
+      "type": "integer",
+      "description": "subdivide cuts.",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "width": {
+      "type": "number",
+      "description": "bevel width."
+     },
+     "segments": {
+      "type": "integer",
+      "description": "bevel segments.",
+      "minimum": 1,
+      "maximum": 32
+     },
+     "offset": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "extrude/shape_key offset."
+     },
+     "faces": {
+      "type": "array",
+      "maxItems": 400000,
+      "description": "from_data: [[i,j,k,...],...]; extrude: face indices.",
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "minimum": 0
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "minItems": 3
+        }
+       ]
+      }
+     },
+     "removeOriginal": {
+      "type": "boolean",
+      "description": "extrude: remove the original faces."
+     },
+     "distance": {
+      "type": "number",
+      "description": "merge distance."
+     },
+     "to": {
+      "enum": [
+       "geometry",
+       "bottom",
+       "world_origin"
+      ]
+     },
+     "method": {
+      "enum": [
+       "smart_project",
+       "cube"
+      ]
+     },
+     "vertices": {
+      "description": "from_data: [[x,y,z],...]; vertex_group/shape_key: vertex indices.",
+      "type": "array"
+     },
+     "edges": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       }
+      }
+     },
+     "weight": {
+      "type": "number",
+      "description": "vertex_group weight 0..1."
+     },
+     "value": {
+      "type": "number",
+      "description": "shape_key value."
+     },
+     "location": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "from_data object location."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender mesh",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_materials",
+   "description": "Create or change Principled materials (base colour, metallic, roughness, IOR, alpha, transmission, emission, coat, specular, subsurface, sheen), assign them to objects/slots/faces, or add an image texture to an input.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "enum": [
+       "create",
+       "set",
+       "assign",
+       "image_texture"
+      ]
+     },
+     "material": {
+      "type": "string",
+      "description": "Material name."
+     },
+     "object": {
+      "type": "string",
+      "description": "Object handle (o-…) from an earlier result, or exact object name.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "baseColor": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 3,
+      "maxItems": 4,
+      "description": "Linear RGB(A) 0..1."
+     },
+     "metallic": {
+      "type": "number",
+      "description": "0..1"
+     },
+     "roughness": {
+      "type": "number",
+      "description": "0..1"
+     },
+     "ior": {
+      "type": "number",
+      "description": "Index of refraction."
+     },
+     "alpha": {
+      "type": "number",
+      "description": "0..1"
+     },
+     "transmission": {
+      "type": "number",
+      "description": "0..1"
+     },
+     "emission": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 3,
+      "maxItems": 4,
+      "description": "Emission colour."
+     },
+     "emissionStrength": {
+      "type": "number",
+      "description": "Emission strength."
+     },
+     "coat": {
+      "type": "number",
+      "description": "0..1"
+     },
+     "specular": {
+      "type": "number",
+      "description": "Specular IOR level."
+     },
+     "subsurface": {
+      "type": "number",
+      "description": "0..1"
+     },
+     "sheen": {
+      "type": "number",
+      "description": "0..1"
+     },
+     "slot": {
+      "type": "integer",
+      "description": "Material slot index.",
+      "minimum": 0
+     },
+     "append": {
+      "type": "boolean",
+      "description": "assign: add a new slot."
+     },
+     "faces": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "image": {
+      "type": "string",
+      "description": "image_texture: image file in a granted folder.",
+      "minLength": 1,
+      "maxLength": 1024
+     },
+     "input": {
+      "type": "string",
+      "description": "image_texture target input (default \"Base Color\"; \"Normal\" adds a normal map)."
+     },
+     "reuse": {
+      "type": "boolean",
+      "description": "create: update an existing material of that name."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "action",
+     "material"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender materials",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_nodes",
+   "description": "Edit node graphs for materials, the world, Geometry Nodes and the compositor: ensure a tree exists, add/remove nodes (by bl_idname, e.g. ShaderNodeTexNoise, GeometryNodeMeshGrid), link/unlink sockets, set input values or node properties, add group interface sockets, and set Geometry Nodes modifier inputs.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "enum": [
+       "ensure",
+       "add",
+       "remove",
+       "link",
+       "unlink",
+       "set_input",
+       "set_properties",
+       "add_interface",
+       "set_modifier_input"
+      ]
+     },
+     "tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind"
+      ],
+      "description": "Node tree: {kind:\"material\",name}, {kind:\"world\"}, {kind:\"geometry\",object,modifier?} or {kind:\"geometry\",name} for a node group, {kind:\"compositor\"}.",
+      "properties": {
+       "kind": {
+        "enum": [
+         "material",
+         "world",
+         "geometry",
+         "compositor"
+        ]
+       },
+       "name": {
+        "type": "string",
+        "description": "Material or node-group name."
+       },
+       "object": {
+        "type": "string",
+        "description": "Object handle (o-…) from an earlier result, or exact object name.",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "modifier": {
+        "type": "string",
+        "description": "Geometry Nodes modifier name (default \"GeometryNodes\")."
+       }
+      }
+     },
+     "type": {
+      "type": "string",
+      "description": "Node bl_idname for add."
+     },
+     "name": {
+      "type": "string",
+      "description": "Node or interface socket name."
+     },
+     "node": {
+      "type": "string",
+      "description": "Node name."
+     },
+     "location": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "properties": {
+      "type": "object"
+     },
+     "inputs": {
+      "type": "object",
+      "description": "add: input values by socket name."
+     },
+     "from": {
+      "type": "object",
+      "properties": {
+       "node": {
+        "type": "string",
+        "description": "Node name."
+       },
+       "socket": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer",
+          "minimum": 0
+         }
+        ],
+        "description": "Socket name/identifier or index."
+       }
+      },
+      "required": [
+       "node"
+      ],
+      "additionalProperties": false
+     },
+     "to": {
+      "type": "object",
+      "properties": {
+       "node": {
+        "type": "string",
+        "description": "Node name."
+       },
+       "socket": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer",
+          "minimum": 0
+         }
+        ],
+        "description": "Socket name/identifier or index."
+       }
+      },
+      "required": [
+       "node"
+      ],
+      "additionalProperties": false
+     },
+     "socket": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer",
+        "minimum": 0
+       }
+      ],
+      "description": "Socket name/identifier or index."
+     },
+     "value": {
+      "description": "Socket/modifier input value."
+     },
+     "inOut": {
+      "enum": [
+       "INPUT",
+       "OUTPUT"
+      ]
+     },
+     "socketType": {
+      "type": "string",
+      "description": "e.g. NodeSocketFloat, NodeSocketGeometry, NodeSocketVector."
+     },
+     "default": {
+      "description": "Interface default."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "action",
+     "tree"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender nodes",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_animation",
+   "description": "Keyframe animation for objects or armature bones: insert/delete keys on any property path (rotation_euler values in degrees), set interpolation, or clear animation. Frame range and fps are in blender_scene_settings.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "enum": [
+       "insert_key",
+       "delete_key",
+       "set_interpolation",
+       "clear"
+      ]
+     },
+     "object": {
+      "type": "string",
+      "description": "Object handle (o-…) from an earlier result, or exact object name.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "bone": {
+      "type": "string",
+      "description": "Pose bone name."
+     },
+     "path": {
+      "type": "string",
+      "description": "Property path, e.g. location, rotation_euler, scale, hide_render."
+     },
+     "frame": {
+      "type": "number",
+      "description": "Frame number."
+     },
+     "index": {
+      "type": "integer",
+      "description": "Component index (-1 = all)."
+     },
+     "value": {
+      "description": "Value to set before keying."
+     },
+     "degrees": {
+      "type": "boolean",
+      "description": "Treat rotation values as degrees (default true)."
+     },
+     "interpolation": {
+      "enum": [
+       "BEZIER",
+       "LINEAR",
+       "CONSTANT"
+      ]
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "action",
+     "object"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender animation",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_rig",
+   "description": "Armatures: create with bones, add bones (head/tail in armature space, parent, connect), bind a mesh with automatic/envelope/empty weights, pose bones (degrees) with optional keyframes, reset pose.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "enum": [
+       "create_armature",
+       "add_bones",
+       "bind",
+       "pose",
+       "reset_pose"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Armature name."
+     },
+     "armature": {
+      "type": "string",
+      "description": "Armature object.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "object": {
+      "type": "string",
+      "description": "bind: the mesh object.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "location": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Armature location."
+     },
+     "bones": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Bone name."
+        },
+        "head": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3,
+         "description": "Head."
+        },
+        "tail": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3,
+         "description": "Tail."
+        },
+        "parent": {
+         "type": "string",
+         "description": "Parent bone."
+        },
+        "connect": {
+         "type": "boolean",
+         "description": "Connect to parent."
+        }
+       },
+       "required": [
+        "name"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "method": {
+      "enum": [
+       "auto",
+       "envelope",
+       "empty"
+      ]
+     },
+     "bone": {
+      "type": "string",
+      "description": "Bone to pose."
+     },
+     "rotation": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Degrees."
+     },
+     "scale": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Scale."
+     },
+     "keyFrame": {
+      "type": "number",
+      "description": "Insert pose keys at this frame."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender rig",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_scene_settings",
+   "description": "Scene settings: current frame, frame range, fps, render engine, resolution, units, active camera, world colour/strength, colour management, or validated raw render settings.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "frame": {
+      "type": "number",
+      "description": "Current frame."
+     },
+     "frameStart": {
+      "type": "integer",
+      "description": "Start frame."
+     },
+     "frameEnd": {
+      "type": "integer",
+      "description": "End frame."
+     },
+     "fps": {
+      "type": "integer",
+      "description": "Frames per second."
+     },
+     "engine": {
+      "enum": [
+       "BLENDER_WORKBENCH",
+       "BLENDER_EEVEE",
+       "CYCLES"
+      ]
+     },
+     "resolution": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "resolutionPercent": {
+      "type": "integer",
+      "description": "1..100"
+     },
+     "units": {
+      "enum": [
+       "NONE",
+       "METRIC",
+       "IMPERIAL"
+      ]
+     },
+     "unitScale": {
+      "type": "number",
+      "description": "Unit scale."
+     },
+     "activeCamera": {
+      "type": "string",
+      "description": "Object handle (o-…) from an earlier result, or exact object name.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "worldColor": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0
+      },
+      "minItems": 3,
+      "maxItems": 4,
+      "description": "World background colour."
+     },
+     "worldStrength": {
+      "type": "number",
+      "description": "World strength."
+     },
+     "viewTransform": {
+      "type": "string",
+      "description": "e.g. AgX, Standard, Filmic."
+     },
+     "look": {
+      "type": "string",
+      "description": "Look name."
+     },
+     "exposure": {
+      "type": "number",
+      "description": "Exposure."
+     },
+     "settings": {
+      "type": "object",
+      "description": "Raw scene.render properties."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender scene settings",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_cameras_lights",
+   "description": "Point a camera or light at an object or point, frame objects with a camera (optionally from a direction), or set camera/light properties (lens, type, ortho_scale, energy, color, size, spot_size_degrees, ...).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "enum": [
+       "look_at",
+       "frame_objects",
+       "set"
+      ]
+     },
+     "object": {
+      "type": "string",
+      "description": "Camera or light.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "target": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       }
+      ],
+      "description": "Object or [x,y,z]."
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "description": "Object handle (o-…) from an earlier result, or exact object name.",
+       "minLength": 1,
+       "maxLength": 200
+      }
+     },
+     "direction": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "View direction for frame_objects."
+     },
+     "margin": {
+      "type": "number",
+      "description": "Framing margin (default 1.1)."
+     },
+     "makeActive": {
+      "type": "boolean",
+      "description": "Make the camera active."
+     },
+     "settings": {
+      "type": "object"
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "action",
+     "object"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender cameras lights",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_sculpt",
+   "description": "GUI sessions only: sculpt a mesh with a brush stroke through world-space surface points. Fails with CONTEXT_UNAVAILABLE in background mode; transfer to gui first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "object": {
+      "type": "string",
+      "description": "Object handle (o-…) from an earlier result, or exact object name.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "points": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2000,
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 3,
+       "maxItems": 3,
+       "description": "Surface point."
+      }
+     },
+     "brush": {
+      "type": "string",
+      "description": "Brush asset name (default Draw)."
+     },
+     "radius": {
+      "type": "integer",
+      "description": "Brush radius in pixels.",
+      "minimum": 1,
+      "maximum": 1000
+     },
+     "strength": {
+      "type": "number",
+      "description": "0..1"
+     },
+     "invert": {
+      "type": "boolean",
+      "description": "Invert the brush."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "object",
+     "points"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender sculpt",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "edit"
+    }
+   }
+  },
+  {
+   "name": "blender_render_start",
+   "description": "Start a render job on a snapshot of the current scene in a separate Blender worker; returns a job id at once. kind contact_sheet renders several angles into one image for visual checking; still renders the active camera; animation renders a frame range to PNGs plus a filmstrip. Use blender_job_status (waitMs) to get the image.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "enum": [
+       "contact_sheet",
+       "still",
+       "animation"
+      ]
+     },
+     "engine": {
+      "enum": [
+       "BLENDER_WORKBENCH",
+       "BLENDER_EEVEE",
+       "CYCLES"
+      ]
+     },
+     "device": {
+      "enum": [
+       "CPU",
+       "GPU"
+      ],
+      "description": "GPU needs a host GPU grant."
+     },
+     "width": {
+      "type": "integer",
+      "description": "Still/animation width.",
+      "minimum": 16,
+      "maximum": 8192
+     },
+     "height": {
+      "type": "integer",
+      "description": "Still/animation height.",
+      "minimum": 16,
+      "maximum": 8192
+     },
+     "samples": {
+      "type": "integer",
+      "description": "Cycles samples.",
+      "minimum": 1,
+      "maximum": 65536
+     },
+     "camera": {
+      "type": "string",
+      "description": "Camera for still/animation.",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "frame": {
+      "type": "number",
+      "description": "Frame for still."
+     },
+     "frameStart": {
+      "type": "integer",
+      "description": "Animation start."
+     },
+     "frameEnd": {
+      "type": "integer",
+      "description": "Animation end."
+     },
+     "frameStep": {
+      "type": "integer",
+      "description": "Animation step.",
+      "minimum": 1
+     },
+     "views": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "front",
+        "back",
+        "right",
+        "left",
+        "top",
+        "bottom",
+        "iso",
+        "iso_back"
+       ]
+      },
+      "maxItems": 8
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "description": "Object handle (o-…) from an earlier result, or exact object name.",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "description": "contact_sheet: frame only these."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "kind"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender render start",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "job"
+    }
+   }
+  },
+  {
+   "name": "blender_viewport_capture",
+   "description": "GUI sessions only: capture the live 3D viewport as the user sees it (fast). Fails with CONTEXT_UNAVAILABLE in background mode.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "width": {
+      "type": "integer",
+      "description": "Width.",
+      "minimum": 64,
+      "maximum": 4096
+     },
+     "height": {
+      "type": "integer",
+      "description": "Height.",
+      "minimum": 64,
+      "maximum": 4096
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender viewport capture",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "job"
+    }
+   }
+  },
+  {
+   "name": "blender_job_cancel",
+   "description": "Cancel a queued or running job. Running workers are stopped; only processes the service started are touched.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "Job id."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "jobId"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender job cancel",
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+   },
+   "_meta": {
+    "nebula": {
+     "class": "job"
+    }
+   }
+  },
+  {
+   "name": "blender_python",
+   "description": "Run Blender Python (bpy) in the live session. Set `result` to return JSON. stdout/stderr are captured. A checkpoint is written first. The code runs with the user's full OS rights and cannot be interrupted once started; prefer structured tools.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "Python source.",
+      "minLength": 1,
+      "maxLength": 200000
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Optional idempotency key. Repeating a call with the same key returns the stored result instead of acting twice.",
+      "maxLength": 128
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "additionalProperties": false
+   },
+   "annotations": {
+    "title": "Blender python",
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": false,
+    "openWorldHint": true
+   },
+   "_meta": {
+    "nebula": {
+     "class": "python"
+    }
+   }
+  }
+ ]
+}

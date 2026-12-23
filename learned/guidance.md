@@ -1,0 +1,5 @@
+- Provide exact numbers and counts when requested.
+- Use tools to perform calculations or counting to ensure accuracy.
+- Verify the results of a count before providing the final answer.
+- Scan the entire content of a file or output before summarizing.
+- Answer the specific question asked directly and concisely.

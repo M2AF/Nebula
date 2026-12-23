@@ -1,0 +1,5 @@
+{
+  "name": "nebula-browser-eval",
+  "private": true,
+  "main": "main.cjs"
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The PC is reached by its Tailscale address over http: Tailscale's WireGuard tunnel already encrypts and
+     authenticates every packet between the user's own devices. The app only ever loads that one address (see
+     MainActivity.isTailscaleHost), and on top of the tunnel the phone signs in with its own secret. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

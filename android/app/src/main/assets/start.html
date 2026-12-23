@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Nebula</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: #17181c; color: #e8e9ee; font: 16px/1.5 system-ui, sans-serif; display: flex; align-items: center; justify-content: center; }
+  main { max-width: 380px; padding: 28px 24px; text-align: center; }
+  img.wordmark { width: min(72vw, 280px); height: auto; }
+  h1 { font-size: 22px; margin: 12px 0 6px; }
+  p { color: #a3a6b4; margin: 8px 0; }
+  ol { text-align: left; color: #c5c8d4; padding-left: 22px; margin: 18px 0; }
+  li { margin: 8px 0; }
+  button { display: block; width: 100%; margin: 10px 0 0; padding: 13px; border-radius: 12px; border: 1px solid #ffffff22; background: #202127; color: inherit; font: 600 16px system-ui, sans-serif; }
+  button.main { background: #bbbfcc; color: #111; border: 0; }
+  .note { font-size: 14px; color: #e88; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="wordmark" src="wordmark.png" alt="Nebula">
+  <h1 id="title" hidden>Nebula</h1>
+  <p id="message" class="note" hidden></p>
+  <div id="intro">
+    <p>Chat with the Gemma running on your PC, from anywhere.</p>
+    <ol>
+      <li>Install <strong>Tailscale</strong> on this phone and on your PC, and sign in to the same account on both.</li>
+      <li>On the PC, open Nebula → <strong>Settings → Phone</strong>, turn on phone access and tap <strong>Pair a phone</strong>.</li>
+      <li>Tap <strong>Scan QR code</strong> below and point the camera at the code.</li>
+    </ol>
+  </div>
+  <button id="retry" class="main" type="button" hidden>Try again</button>
+  <button id="scan" type="button">Scan QR code</button>
+</main>
+<script>
+  const message = decodeURIComponent(location.hash.slice(1));
+  const offline = message.startsWith('offline:');
+  const paired = window.GemmaNative && GemmaNative.paired();
+  if (message) {
+    document.getElementById('message').textContent = offline ? message.slice(8) : message;
+    document.getElementById('message').hidden = false;
+  }
+  if (offline && paired) {
+    document.getElementById('title').textContent = 'Not connected';
+    document.getElementById('title').hidden = false;
+    document.getElementById('intro').hidden = true;
+    document.getElementById('retry').hidden = false;
+    document.getElementById('scan').textContent = 'Pair with a new QR code';
+  } else {
+    document.getElementById('scan').className = 'main';
+  }
+  document.getElementById('scan').addEventListener('click', () => GemmaNative.scan());
+  document.getElementById('retry').addEventListener('click', () => GemmaNative.retry());
+  // Coming back to the app retries by itself.
+  document.addEventListener('visibilitychange', () => { if (offline && paired && document.visibilityState === 'visible') GemmaNative.retry(); });
+</script>
+</body>
+</html>

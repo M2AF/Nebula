@@ -1,0 +1,25 @@
+/* Panel controls (panel-collapse.mjs). The Chats pull tab sits on the sidebar's right edge, vertically centred, and
+   stays at the window edge when Chats is folded away, so it is reachable whichever app is open. */
+main { position: relative; }
+#toggle-chats { position: absolute; z-index: 20; top: 50%; left: var(--chats-edge, 0px); transform: translate(-100%, -50%);
+  display: grid; place-items: center; width: 16px; height: 56px; padding: 0; border: 1px solid var(--theme-border, #2b3140); border-right: 0;
+  border-radius: 8px 0 0 8px; background: var(--theme-control, #1e2433); color: var(--theme-ink, #eef1f7); opacity: .75; cursor: pointer; }
+#toggle-chats:hover, #toggle-chats:focus-visible { opacity: 1; color: var(--theme-ink, #eef1f7); background: var(--theme-hover, #1e2433); }
+#toggle-chats > svg { width: 11px; height: 11px; transition: transform .15s ease; }
+
+/* Folded Chats: no sidebar track; a thin strip at the window edge holds the tab, clear of native views such as the browser page. */
+main.chats-collapsed { padding-left: 16px; }
+main.chats-collapsed > .sidebar { display: none; }
+main.chats-collapsed #toggle-chats { left: 0; transform: translate(0, -50%); border: 1px solid var(--theme-border, #2b3140); border-left: 0; border-radius: 0 8px 8px 0; }
+main.chats-collapsed #toggle-chats > svg { transform: scaleX(-1); }
+
+/* Expanded side panel: the chat steps aside for the open app. */
+main.panel-expanded:not(.dock-closed) > .chat { display: none; }
+main.panel-expanded:not(.dock-closed) { grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) !important; }
+/* Grid tracks while panel-resize is not sizing the dock (dock closed or panel expanded). */
+main.chats-collapsed.dock-closed, main.chats-collapsed.panel-expanded:not(.dock-closed) { grid-template-columns: minmax(0, 1fr) !important; }
+main.dock-closed #expand-panel { display: none; }
+#expand-panel[aria-pressed="true"] { color: var(--accent, #4488ff); }
+/* Side-panel header: title on the left; Refresh, Expand and Close grouped on the right in every app. */
+.work > .section-title > div:first-of-type { margin-right: auto; }
+.work > .section-title { gap: 6px; }

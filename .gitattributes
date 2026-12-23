@@ -1,0 +1,2 @@
+native/margin-ebooks/foliate/** -text
+*.sh text eol=lf

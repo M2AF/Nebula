@@ -1,0 +1,14 @@
+# Agent and workflow management
+
+Match the live host catalog before loading these skills.
+
+- **agent-office** [Nebula]: Delegate work to Claude (Opus, Sonnet) or Codex (Sol, Luna) through Agent Office, then check and report the result. Use when the user asks for Agent Office, delegation or an agent by name, or agrees when you ask whether to delegate.
+- **browser** [Nebula]: Use Nebula's built-in browser to open websites, read pages, click buttons and links, fill fields and get through dialogs and pop-ups.
+- **browser-lab** [Nebula]: Complete the visual verification exercise on the local Browser lab fixture.
+- **linux-desktop** [Nebula]: Use the mouse and keyboard on Nebula's Ubuntu VM desktop - open apps from the menu, work with windows, menus and dialogs, type and edit text, save, find and open files, use the file manager and terminal, and browse the web.
+- **margin-apps** [Nebula]: Use Nebula's Margin apps (Margin Markdown, Margin PDF, Margin Photoshoot, Margin Videoshoot, Margin Word, Margin E-Books) to open, edit, review, read, and visually show .md files, .pdf documents, photos/designs/.mphoto projects, videos, Word documents, and e-books (.epub, .mobi, .azw3, .fb2, .cbz) to the user, and link files directly in chat.
+- **margin-ebooks** [Nebula]: Open, inspect, and manage e-books (.epub, .mobi, .azw3, .azw, .kf8, .prc, .fb2, .fbz, .cbz) in Nebula's Margin E-Books reader or the standalone Margin E-Books Windows app.
+- **margin-photoshoot** [Nebula]: Edit photos and make designs in Margin Photoshoot with the photo_* tools — open images, adjust and filter them, crop and resize, add text and shapes, paint, remove backgrounds, manage layers and export. Use when the user asks to edit, retouch, crop, resize, caption, design or export an image, or mentions Photoshoot.
+- **margin-video** [Nebula]: Edit video in Margin Videoshoot with the video_* tools — import clips and music, build sequences, cut and trim on the timeline, add transitions, titles, effects, colour, captions and audio mixing, then export an MP4. Use when the user asks to make, edit, cut, trim, combine, caption, title, score or export a video, or mentions Margin Videoshoot.
+- **margin-word** [Nebula]: Write and edit documents in Margin Word with the word_* tools — open .docx/.odt/.rtf/.md files, type and restructure text, apply headings and styles, lists, tables, pictures, a table of contents, footnotes, headers, footers, page numbers, comments and tracked changes, then save as Word or PDF. Use when the user asks to write, draft, edit, format or export a Word document, letter, report or résumé, or mentions Margin Word.
+- **stremio-tv** [Nebula]: Play a named movie, or what Stremio Desktop is playing, on the user's TV via the Stremio connector. Select English audio, exclude HDR and Dolby Vision, and prefer seeded SDR 4K with a 1080p fallback. Use for movie playback, cast status and choosing a TV-compatible stream.

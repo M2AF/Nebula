@@ -1,0 +1,1 @@
+export function pdfDocumentLink(target){if(typeof target!=='string'||target.length>4096||/[\x00-\x1f]/.test(target))return false;if(/^[a-z][a-z\d+.-]*:/i.test(target)&&!/^file:/i.test(target)&&! /^[a-z]:[\\/]/i.test(target))return false;try{return /\.pdf(?:#.*)?$/i.test(decodeURIComponent(target));}catch{return false;}}

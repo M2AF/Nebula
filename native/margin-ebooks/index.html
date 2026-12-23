@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin E-Books</title>
+<link rel="stylesheet" href="margin-ebooks.css">
+<style id="theme"></style>
+<script type="module" src="margin-ebooks.js"></script>
+</head>
+<body data-view="library">
+<header class="me-header">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><strong><span class="m">Margin </span><span class="e">E-Books</span></strong></div>
+  <div class="me-file"><span id="book-name">Library</span><span id="chapter-name" class="chapter"></span><span id="job" class="job" role="status" aria-live="polite"></span></div>
+  <div class="actions">
+    <button id="library-button" class="reader-only" type="button" data-icon="library" title="Back to your library" aria-label="Library"><span class="label">Library</span></button>
+    <button id="folder-button" class="library-only" type="button" data-icon="folder" title="Choose your library folder: every e-book in it shows here" aria-label="Library folder"><span id="folder-name" class="label">Library folder</span></button>
+    <button id="open" type="button" data-icon="book" title="Open an e-book (EPUB, MOBI, AZW3, FB2, CBZ, text or web page)" aria-label="Open e-book"><span class="label">Open</span></button>
+    <button id="contents-button" class="icon reader-only" type="button" data-icon="contents" title="Contents, bookmarks and search" aria-label="Contents, bookmarks and search" aria-expanded="false"></button>
+    <button id="bookmark-button" class="icon reader-only" type="button" data-icon="bookmark" title="Bookmark this page" aria-label="Bookmark this page" aria-pressed="false"></button>
+    <button id="display-button" class="icon reader-only" type="button" data-icon="type" title="Text and page settings" aria-label="Text and page settings" aria-expanded="false"></button>
+    <button id="read-button" class="primary reader-only" type="button" data-icon="voice" title="Read aloud from this page" aria-label="Read aloud"><span class="label">Read aloud</span></button>
+    <button id="me-minimize" class="icon host-button" type="button" data-icon="minimize" title="Minimize Margin E-Books (keep running)" aria-label="Minimize Margin E-Books" hidden></button>
+    <button id="me-expand" class="icon host-button" type="button" data-icon="expand" title="Expand Margin E-Books" aria-label="Expand Margin E-Books" hidden></button>
+    <button id="me-close" class="icon host-button" type="button" data-icon="close" title="Close Margin E-Books" aria-label="Close Margin E-Books" hidden></button>
+  </div>
+</header>
+
+<section id="library" class="library" aria-label="Library">
+  <div id="library-empty" class="empty" hidden>
+    <span class="empty-mark" aria-hidden="true"></span>
+    <h1>Your library is empty</h1>
+    <p>Open an e-book to start reading, or choose a folder of books to see them all here. Margin E-Books reads EPUB, MOBI, AZW3 (Kindle without DRM), FB2, CBZ comics, plain text and web pages. PDFs open in Margin PDF.</p>
+    <div class="empty-actions">
+      <button id="open-empty" class="primary" type="button" data-icon="book">Open an e-book</button>
+      <button id="folder-empty" type="button" data-icon="folder">Choose a library folder</button>
+    </div>
+  </div>
+  <div id="library-list" class="shelf" role="list"></div>
+</section>
+
+<section id="reader" class="reader" aria-label="Book" hidden>
+  <aside id="side" class="side" hidden>
+    <div class="side-tabs" role="tablist">
+      <button type="button" role="tab" data-side="contents" aria-selected="true">Contents</button>
+      <button type="button" role="tab" data-side="bookmarks" aria-selected="false">Bookmarks</button>
+      <button type="button" role="tab" data-side="search" aria-selected="false">Search</button>
+    </div>
+    <nav id="side-contents" class="side-panel" aria-label="Contents"></nav>
+    <div id="side-bookmarks" class="side-panel" hidden></div>
+    <div id="side-search" class="side-panel" hidden>
+      <div class="search-form" role="search"><input id="search-input" type="search" placeholder="Search this book" aria-label="Search this book" autocomplete="off"><button id="search-button" type="button" class="icon" data-icon="search" aria-label="Search"></button></div>
+      <div id="search-results" role="list"></div>
+    </div>
+  </aside>
+  <div class="page-area">
+    <div id="book" class="book"></div>
+    <div id="reader-message" class="reader-message" role="alert" hidden></div>
+    <footer class="nav-bar">
+      <button id="prev" class="icon" type="button" data-icon="left" title="Previous page (←)" aria-label="Previous page"></button>
+      <input id="progress" type="range" min="0" max="1" step="any" value="0" aria-label="Reading progress">
+      <span id="progress-text" class="progress-text">0%</span>
+      <button id="next" class="icon" type="button" data-icon="right" title="Next page (→)" aria-label="Next page"></button>
+    </footer>
+    <div id="speech" class="speech" role="region" aria-label="Read aloud" hidden>
+      <button id="speech-back" class="icon" type="button" data-icon="back" title="Previous sentence" aria-label="Previous sentence"></button>
+      <button id="speech-play" class="icon primary" type="button" data-icon="pause" title="Pause" aria-label="Pause"></button>
+      <button id="speech-forward" class="icon" type="button" data-icon="forward" title="Next sentence" aria-label="Next sentence"></button>
+      <select id="speech-voice" aria-label="Voice"></select>
+      <select id="speech-speed" aria-label="Speed">
+        <option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.2">1.2×</option><option value="1.35">1.35×</option><option value="1.5">1.5×</option>
+      </select>
+      <span id="speech-status" class="speech-status" aria-live="polite"></span>
+      <button id="speech-kokoro" type="button" class="link" hidden>Get natural voices</button>
+      <button id="speech-stop" class="icon" type="button" data-icon="stop" title="Stop reading" aria-label="Stop reading"></button>
+    </div>
+  </div>
+  <div id="display" class="popover" role="dialog" aria-label="Text and page settings" hidden>
+    <div class="row"><span>Text size</span><div class="seg"><button type="button" id="font-smaller" aria-label="Smaller text">A−</button><output id="font-size">100%</output><button type="button" id="font-bigger" aria-label="Bigger text">A+</button></div></div>
+    <div class="row"><span>Font</span><div class="seg" data-pref="font"><button type="button" data-value="book">Book's</button><button type="button" data-value="serif">Serif</button><button type="button" data-value="sans">Sans</button></div></div>
+    <div class="row"><span>Line spacing</span><div class="seg" data-pref="spacing"><button type="button" data-value="1.3">Tight</button><button type="button" data-value="1.55">Normal</button><button type="button" data-value="1.85">Loose</button></div></div>
+    <div class="row"><span>Page</span><div class="seg swatches" data-pref="theme"><button type="button" data-value="app" title="Match Nebula">Nebula</button><button type="button" data-value="light">Light</button><button type="button" data-value="sepia">Sepia</button><button type="button" data-value="dark">Dark</button></div></div>
+    <div class="row"><span>Layout</span><div class="seg" data-pref="flow"><button type="button" data-value="paginated">Pages</button><button type="button" data-value="scrolled">Scroll</button></div></div>
+    <div class="row"><span>Columns</span><div class="seg" data-pref="columns"><button type="button" data-value="1">One</button><button type="button" data-value="2">Two when wide</button></div></div>
+    <div class="row"><span>Line width</span><div class="seg" data-pref="width"><button type="button" data-value="560">Narrow</button><button type="button" data-value="720">Medium</button><button type="button" data-value="960">Wide</button></div></div>
+  </div>
+</section>
+</body>
+</html>

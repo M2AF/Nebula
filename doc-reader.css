@@ -1,0 +1,150 @@
+/* Docked Read Aloud / Story Reader bar for Margin Markdown & Margin Word */
+.doc-reader {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--theme-border, #2b3240);
+  background: var(--theme-surface, #121722);
+  color: var(--theme-text, #eef1f5);
+  font-size: 12px;
+  min-width: 0;
+}
+
+.doc-reader.is-active {
+  border-top-color: color-mix(in srgb, var(--theme-accent, #3678fd) 55%, var(--theme-border, #2b3240));
+}
+
+.doc-reader-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--theme-border, #2e3646);
+  background: color-mix(in srgb, var(--theme-background, #090d16) 45%, var(--theme-surface, #161d2b));
+  color: var(--theme-text, #eef1f5);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.doc-reader-btn:hover:not(:disabled) {
+  border-color: var(--theme-accent, #3678fd);
+}
+
+.doc-reader-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.doc-reader-play.is-loading,
+.doc-reader-play.is-playing,
+.doc-reader-play.is-paused {
+  background: var(--theme-accent, #3678fd);
+  border-color: var(--theme-accent, #3678fd);
+  color: var(--theme-accent-ink, #ffffff);
+  font-weight: 600;
+}
+
+.doc-reader-icon {
+  width: 28px;
+  padding: 0;
+}
+
+.doc-reader-nav {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.doc-reader-nav[hidden] {
+  display: none;
+}
+
+.doc-reader-status-wrap {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.doc-reader-status {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--theme-muted, #9aa3ad);
+  font-size: 12px;
+}
+
+.doc-reader.is-active .doc-reader-status {
+  color: var(--theme-text, #eef1f5);
+}
+
+.doc-reader-status.is-error {
+  color: #ff8a7a;
+}
+
+.doc-reader-link {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--theme-accent, #6f9bff);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 4px;
+  cursor: pointer;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.doc-reader-link[hidden] {
+  display: none;
+}
+
+.doc-reader-controls {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.doc-reader-select {
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 1px solid var(--theme-border, #2e3646);
+  background: var(--theme-background, #0b101b);
+  color: var(--theme-text, #eef1f5);
+  font-size: 12px;
+  max-width: 128px;
+  cursor: pointer;
+}
+
+.doc-reader-speed {
+  max-width: 66px;
+}
+
+@media (max-width: 1120px) {
+  .doc-reader-btn-label {
+    display: none;
+  }
+  .doc-reader-play {
+    width: 28px;
+    padding: 0;
+  }
+  .doc-reader-voice {
+    max-width: 96px;
+  }
+}

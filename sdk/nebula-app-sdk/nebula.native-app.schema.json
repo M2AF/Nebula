@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Nebula SDK 2 Blender app manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sdk",
+    "id",
+    "name",
+    "version",
+    "description",
+    "publisher",
+    "ui",
+    "files",
+    "native",
+    "permissions"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "sdk": {
+      "const": 2
+    },
+    "id": {
+      "const": "nebula-blender"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry"
+      ],
+      "properties": {
+        "entry": {
+          "type": "string",
+          "description": "Relative HTML entry file included in files.",
+          "pattern": "\\.html$"
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+      },
+      "description": "Explicit relative asset files/directories; no symlinks, hidden files or keys."
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "projectFiles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "projectFiles": {
+          "const": "user-granted"
+        },
+        "storage": {
+          "type": "boolean"
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "backend",
+        "service"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "const": "native"
+        },
+        "service": {
+          "const": "blender"
+        }
+      }
+    },
+    "native": {
+      "type": "object",
+      "required": [
+        "adapter",
+        "entry",
+        "protocol"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "const": "blender"
+        },
+        "entry": {
+          "const": "service/blender-service.mjs"
+        },
+        "protocol": {
+          "const": 1
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "required": [
+        "entry"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "entry": {
+          "const": "skills/blender-studio/SKILL.md"
+        }
+      }
+    }
+  }
+}

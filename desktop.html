@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3n1ASHUKRvZ05lq7Rb9knBmOcLhVo3SepAyh/ROlhwA='; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; frame-src nebula-margin: nebula-photoshoot: nebula-video: nebula-word: nebula-ebooks: nebula-app:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nebula</title>
+  <link rel="stylesheet" href="./desktop.css">
+  <link rel="stylesheet" href="./appearance.css">
+  <link rel="stylesheet" href="./model-presence.css">
+  <link rel="stylesheet" href="./chat-markdown.css">
+  <link rel="stylesheet" href="./details-tools.css">
+  <link rel="stylesheet" href="./panel-layout.css">
+  <!-- Resolves "three" for model-viewer.mjs. Its hash is in the Content-Security-Policy above: change both together. -->
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+  <script defer src="./appearance-preferences.cjs"></script>
+  <script defer src="./appearance.js"></script>
+  <script defer src="./node_modules/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
+  <script type="module" src="./voice.mjs"></script>
+  <script defer src="./desktop-ui.mjs"></script>
+  <link rel="stylesheet" href="spelling.css">
+  <link rel="stylesheet" href="writing.css">
+  <link rel="stylesheet" href="pdf.css">
+  <link rel="stylesheet" href="app-drawer.css">
+  <link rel="stylesheet" href="panel-collapse.css">
+  <link rel="stylesheet" href="code-explorer.css">
+  <link rel="stylesheet" href="doc-reader.css">
+  <link rel="stylesheet" href="advanced-layout.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="computer-use.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><div id="model-presence" class="model-presence" role="group" aria-label="Model activity"><span class="model-avatar" data-family="gemma" data-state="idle"><img src="./Logos/gemma.png" width="68" height="68" alt="Gemma"></span><span class="model-avatar" data-family="qwen" data-state="idle" hidden><img src="./Logos/qwen.png" width="68" height="68" alt="Qwen"></span><span class="model-avatar" data-family="muse" data-state="idle" hidden><img src="./Logos/muse.png" width="68" height="68" alt="Muse"></span><span class="model-avatar" data-family="other" data-state="idle" hidden><img src="./gemma-logo.png" width="68" height="68" alt="Local model"></span></div><img class="brand-wordmark" src="./nebula-wordmark.png" width="128" height="35" alt="Nebula"></div>
+    <div class="mast-tools">
+      <button id="toggle-computer-use" class="subtle mast-icon" type="button" aria-label="Computer use" title="Computer use" aria-pressed="false">
+        <svg viewBox="190 190 880 900" width="20" height="21" aria-hidden="true"><defs><linearGradient id="computer-arrow"><stop stop-color="#fbfcff"/><stop offset="1" stop-color="#dde1ee"/></linearGradient><radialGradient id="computer-star"><stop stop-color="#fff"/><stop offset=".3" stop-color="#b88cff"/><stop offset="1" stop-color="#38b8ff"/></radialGradient></defs><path d="M215 215 L1018 616 L630 648 C590 680 555 820 546 1045 Z" fill="url(#computer-arrow)" stroke="#2c2f36" stroke-width="30" stroke-linejoin="round"/><path d="M810 748 Q830 840 918 860 Q830 880 810 972 Q790 880 700 860 Q790 840 810 748 Z" fill="url(#computer-star)" stroke="#2c2f36" stroke-width="24" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="toggle-browser" class="subtle mast-icon" type="button" aria-label="Browser" title="Browser" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+      </button>
+      <button id="toggle-terminal" class="subtle mast-icon" type="button" aria-label="Terminal" title="Terminal" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>
+      </button>
+      <button id="toggle-code" class="subtle mast-icon" type="button" aria-label="Code" title="Code explorer" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg>
+      </button>
+      <button id="toggle-dashboard" class="subtle mast-icon" type="button" aria-label="Dashboard" title="Dashboard" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 18.3A8.5 8.5 0 1 1 19.4 18.3"/><path d="M12 5.5V7M6 8.1l1 1M18 8.1l-1 1M12 14.5l3.6-4.4"/><circle cx="12" cy="14.5" r="1.4"/></svg>
+      </button>
+      <button id="toggle-apps" class="subtle app-launcher" type="button" title="Apps" aria-haspopup="dialog" aria-expanded="false" aria-controls="app-drawer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>Apps</span><span id="apps-badge" class="apps-badge" aria-hidden="true" hidden></span></button>
+      <button id="open-settings" class="subtle mast-icon" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="settings-dialog">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3-.6 2.5-1.5.9-2.5-.7-2 3.5 1.9 1.8v1.8l-1.9 1.8 2 3.5 2.5-.7 1.5.9.6 2.7h4l.6-2.7 1.5-.9 2.5.7 2-3.5-1.9-1.8V11l1.9-1.8-2-3.5-2.5.7-1.5-.9L14 3Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <div id="app-drawer" class="app-drawer" role="dialog" aria-label="Apps" hidden>
+        <div class="app-drawer-search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><label class="sr-only" for="app-search">Search apps</label><input id="app-search" type="search" placeholder="Search apps..." autocomplete="off" spellcheck="false"></div>
+        <div class="app-filters" role="tablist" aria-label="Filter apps">
+          <button type="button" role="tab" data-app-filter="all" aria-selected="true">All</button><span aria-hidden="true">·</span><button type="button" role="tab" data-app-filter="tools" aria-selected="false" tabindex="-1">Tools</button><span aria-hidden="true">·</span><button type="button" role="tab" data-app-filter="ai" aria-selected="false" tabindex="-1">AI</button>
+        </div>
+        <div id="app-grid" class="app-grid" role="group" aria-label="Apps">
+
+          <button id="toggle-margin" class="app-tile logo-tile" type="button" data-category="tools" data-keywords="markdown editor notes writing models" title="Margin — Markdown editor" aria-pressed="false"><span class="app-tile-icon"><img src="./Logos/margin-md.png" alt="" width="44" height="44"></span><span class="app-tile-label">Margin</span></button>
+          <button id="toggle-pdf" class="app-tile logo-tile" type="button" data-category="tools" data-keywords="pdf docs documents acrobat sign" title="Margin PDF" aria-pressed="false"><span class="app-tile-icon"><img src="./Logos/margin-pdf.png" alt="" width="44" height="44"></span><span class="app-tile-label">Margin PDF</span></button>
+          <button id="toggle-photoshoot" class="app-tile logo-tile" type="button" data-category="tools" data-keywords="photo image picture editor photoshop canva filters crop background remove layers" title="Margin Photoshoot — photo editor" aria-pressed="false"><span class="app-tile-icon"><img src="./Logos/margin-photoshoot.png" alt="" width="44" height="44"></span><span class="app-tile-label">Photoshoot</span></button>
+          <button id="toggle-video" class="app-tile logo-tile" type="button" data-category="tools" data-keywords="video videoshoot film movie edit editor timeline premiere cut trim clips mp4 youtube captions" title="Margin Videoshoot — video editor" aria-pressed="false" hidden><span class="app-tile-icon"><img src="./Logos/margin-video.png" alt="" width="44" height="44"></span><span class="app-tile-label">Videoshoot</span></button>
+          <button id="toggle-word" class="app-tile logo-tile" type="button" data-category="tools" data-keywords="word docx doc document writer write letter report resume essay office text processor odt rtf" title="Margin Word — word processor" aria-pressed="false" hidden><span class="app-tile-icon"><img src="./Logos/margin-word.png" alt="" width="44" height="44"></span><span class="app-tile-label">Margin Word</span></button>
+          <button id="toggle-ebooks" class="app-tile logo-tile" type="button" data-category="tools" data-keywords="ebook e-book ebooks book books reader read reading epub mobi azw3 kindle fb2 cbz comic novel story stories library read aloud audiobook listen voice" title="Margin E-Books — e-book reader with Read Aloud" aria-pressed="false" hidden><span class="app-tile-icon"><img src="./Logos/margin-ebooks.png" alt="" width="44" height="44"></span><span class="app-tile-label">E-Books</span></button>
+          <button id="toggle-office" class="app-tile" type="button" data-category="ai" data-keywords="agent office agents delegate briefcase team" title="Agent Office" aria-pressed="false"><span class="app-tile-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18m-9 0v2"/></svg><span id="office-badge" class="office-badge" aria-hidden="true" hidden></span></span><span class="app-tile-label">Agent Office</span></button>
+          <button id="toggle-wallet" class="app-tile" type="button" data-category="tools" data-keywords="agent wallet crypto storage" title="Agent Wallet" aria-pressed="false" hidden><span class="app-tile-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M16 13.5h2"/></svg></span><span class="app-tile-label">Wallet</span></button>
+        </div>
+        <p id="app-empty" class="app-empty" hidden>No apps match.</p>
+        <div class="app-drawer-foot"><button id="manage-apps" type="button" class="app-manage">Manage Apps</button></div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <button id="toggle-chats" type="button" aria-label="Hide chats" title="Hide chats" aria-expanded="true" aria-controls="chat-list"><svg viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 1.5 3 5l3.5 3.5"/></svg></button>
+    <aside class="sidebar" aria-label="Chats">
+      <div class="sidebar-heading"><h2>Chats</h2>          <button id="open-assistant" class="subtle sidebar-assistant" type="button" data-category="ai" data-keywords="desktop assistant pc cpu control robot" title="Desktop Assistant"><span class="app-tile-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v3m-7 5H3v6h2m14-6h2v6h-2M8 20v2m8-2v2"/><rect x="5" y="6" width="14" height="14" rx="4"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M9 16h6"/></svg><span id="assistant-badge" class="office-badge" hidden></span></span><span class="app-tile-label">CPU assistant</span></button><button id="new-chat" class="primary" type="button">＋ New chat</button></div>
+      <label class="sr-only" for="chat-filter">Find a chat</label>
+      <input id="chat-filter" type="search" placeholder="Find a chat">
+      <nav id="chat-list" aria-label="Saved chats"></nav>
+    </aside>
+    <section class="chat" aria-label="Chat">
+      <header class="section-title chat-heading">
+        <div class="chat-heading-text"><h1 id="chat-title">New chat</h1><p id="chat-state" role="status"></p></div>
+        <div class="chat-actions">
+          <span id="chat-workspace" class="chat-folder" hidden></span>
+          <button id="choose-folder" class="subtle chat-folder-button" type="button" aria-label="Choose folder" title="Choose folder">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          </button>
+          <button id="toggle-dock" class="subtle" type="button" aria-pressed="false">Details</button>
+        </div>
+      </header>
+      <section id="update-card" class="setup-card update-card" aria-label="Nebula update" hidden>
+        <p data-update="text" role="status"></p>
+        <div class="setup-progress" data-update="progress" hidden><span class="rt-bar"><i></i></span></div>
+        <div class="setup-actions"><button type="button" class="primary" data-update="action">Download update</button><button type="button" class="subtle" data-update="notes" hidden>What’s new</button><button type="button" class="subtle" data-update="later">Later</button></div>
+      </section>
+      <div id="messages" class="messages" role="log">
+        <div id="welcome" class="welcome">
+          <h2>What are we working on?</h2>
+          <p>Ask a question, choose a folder to work with local files, or open the browser to research a source.</p>
+        </div>
+      </div>
+      <section id="setup-card" class="setup-card" aria-labelledby="setup-title" hidden>
+        <div class="setup-head"><strong id="setup-title">Finish setting up</strong><button type="button" id="setup-dismiss" class="setup-dismiss" aria-label="Hide setup">×</button></div>
+        <p id="setup-text"></p>
+        <ul id="setup-models" class="setup-models"></ul>
+        <div class="setup-progress" id="setup-progress" hidden><span class="rt-bar"><i id="setup-bar"></i></span><span id="setup-progress-text"></span><button type="button" id="setup-cancel">Cancel</button></div>
+        <div class="setup-actions"><button type="button" id="setup-open">Set up…</button><button type="button" id="setup-recheck">Check again</button></div>
+      </section>
+      <div id="runtime-strip" class="runtime-strip" aria-label="Background status">
+        <button id="pc-assistant-indicator" class="rt-item" type="button" title="Desktop Assistant CPU status. Click for settings.">PC assistant · CPU</button>
+        <button type="button" id="rt-model" class="rt-item" data-state="unknown" title="Chat model status. Click to open the Dashboard.">
+          <span class="rt-dot" aria-hidden="true"></span><span id="model" class="rt-name">gemma4</span><span id="rt-model-text" class="rt-text"></span><span class="rt-bar" aria-hidden="true"><i></i></span>
+        </button>
+        <button type="button" id="rt-comfy" class="rt-item" data-state="unknown" title="Image generator status. Click for image settings.">
+          <span class="rt-dot" aria-hidden="true"></span><span class="rt-name">ComfyUI</span><span id="rt-comfy-text" class="rt-text"></span><span class="rt-bar" aria-hidden="true"><i></i></span>
+        </button>
+        <span class="composer-hint" id="composer-hint">Type / for skills</span>
+        <span id="rt-announce" class="sr-only" role="status" aria-live="polite"></span>
+      </div>
+      <div id="worktree-bar" class="worktree-bar" aria-label="Pending isolated worktree" hidden>
+        <span id="worktree-summary" class="worktree-summary"></span>
+        <div class="worktree-actions">
+          <button type="button" id="worktree-apply" class="primary">Apply to folder</button>
+          <button type="button" id="worktree-discard" class="subtle">Discard</button>
+        </div>
+      </div>
+      <section id="pending-approvals" class="pending-approvals" aria-label="Awaiting permission" aria-live="polite" hidden></section>
+      <form id="composer" class="composer">
+        <div id="composer-resize" role="separator" tabindex="0" aria-label="Resize message box"
+             aria-orientation="horizontal" aria-controls="prompt"></div>
+        <details id="todo-strip" class="todo-strip" aria-label="Task checklist" hidden>
+          <summary id="todo-summary"></summary>
+          <ol id="todo-items" class="todo-items"></ol>
+        </details>
+        <label class="sr-only" for="prompt">Message Gemma</label>
+        <textarea id="prompt" placeholder="Message Gemma…" rows="3" maxlength="20000" required></textarea>
+        <ul id="attachments" class="attachments" aria-label="Attached images and files" hidden></ul>
+        <ul id="slash-menu" class="slash-menu" role="listbox" aria-label="Skills" hidden></ul>
+        <div class="composer-bar">
+          <input id="attach-input" type="file" multiple hidden>
+          <button type="button" id="attach" class="subtle icon-button composer-icon" aria-label="Attach images or files" title="Attach images or text and code files (or paste or drop them)"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+          <button type="button" id="voice" class="subtle icon-button composer-icon voice-button" aria-label="Record voice message" aria-pressed="false" title="Speak a message (Ctrl+Shift+Space)"><svg class="voice-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg><span class="voice-meter" aria-hidden="true"></span></button>
+          <button type="button" id="image-mode" class="subtle icon-button composer-icon mode-button" aria-pressed="false" aria-label="Image mode" title="Image mode: every message becomes an image request"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button>
+          <button type="button" id="image-direct" class="subtle mode-button" aria-pressed="false" hidden title="Direct: your words go to the image model exactly as written, without Gemma rewriting or checking them">Direct</button>
+          <label for="task-mode" class="sr-only">Task mode</label>
+          <select id="task-mode" class="mode-button" title="Choose whether to do the work, plan without editing, or edit in an isolated worktree."><option value="work">Work normally</option><option value="plan">Plan only</option><option value="worktree">Isolated worktree</option></select>
+        <div id="model-switch" class="model-switch" role="group" aria-label="Chat model"><button type="button" id="use-fast" aria-pressed="false">Fast</button><button type="button" id="use-smart" aria-pressed="true">Smart</button><button type="button" id="use-qwen" aria-pressed="false" title="Speak directly with the selected Quality model">Quality</button></div>
+        <button type="button" id="request-opinion" class="rt-item" title="Ask the other model to independently check the previous question">Second opinion</button>
+          <span id="voice-status" class="voice-status" role="status"></span>
+          <div class="composer-send"><button type="button" id="stop" class="subtle" hidden>Stop</button><button type="submit" id="ask" class="primary">Send</button></div>
+        </div>
+      </form>
+      <section id="terminal-panel" aria-label="Terminal" hidden>
+        <div id="terminal-resize" role="separator" tabindex="0" aria-label="Resize terminal height" aria-orientation="horizontal" aria-controls="terminal-panel" title="Drag to resize the terminal. Double-click to reset."></div>
+        <header class="terminal-header"><input id="terminal-shell" type="hidden" value="powershell"><span id="terminal-panel-title" class="sr-only">Terminal output</span><div id="terminal-tabs" role="tablist" aria-label="Terminal tabs"></div><button id="terminal-add" type="button" class="subtle" aria-label="New terminal tab" aria-haspopup="menu" aria-controls="terminal-add-menu" title="New terminal tab">+</button><div id="terminal-add-menu" popover="auto" role="menu" aria-label="New terminal shell"><button type="button" role="menuitem" data-new-shell="powershell">PowerShell</button><button type="button" role="menuitem" data-new-shell="cmd">CMD</button><button type="button" role="menuitem" data-new-shell="wsl">WSL (Linux)</button></div><span id="terminal-folder"></span><button id="stop-terminal" class="subtle" type="button" disabled>Stop</button><button id="close-terminal" class="subtle" type="button" aria-label="Close terminal">×</button></header>
+        <pre id="terminal-output" role="tabpanel" aria-labelledby="terminal-tab-powershell" aria-live="off"></pre>
+        <form id="terminal-form"><label for="terminal-input" id="terminal-prompt">PS</label><input id="terminal-input" spellcheck="false" placeholder="Type a PowerShell command" maxlength="12000" autocomplete="off"><button id="run-terminal" class="subtle" type="submit">Run</button></form>
+      </section>
+    </section>
+    <section id="work-panel" class="work" aria-label="Work preview">
+      <div id="work-resize" role="separator" tabindex="0" aria-label="Resize side panel" aria-orientation="vertical" aria-controls="work-panel" title="Drag to resize this panel. Double-click to reset."></div>
+      <header class="section-title"><div><div class="work-heading-text"><h2 id="work-title">Details</h2><p id="work-state">Ready</p></div></div><div class="office-bar">
+          <span id="office-tab-state" class="sr-only" role="status">Not started</span>
+          <button type="button" class="subtle dock-icon" id="office-reload" aria-label="Reload Agent Office" title="Reload Agent Office"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg></button>
+          <button type="button" class="subtle dock-icon" id="office-stop" aria-label="Stop Agent Office" title="Stop Agent Office"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5h7v7h-7z"/></svg></button>
+        </div><button id="wallet-refresh" class="subtle dock-icon" type="button" aria-label="Refresh Agent Wallet" title="Refresh: install a newer signed build, or restart the wallet" hidden><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg></button><button id="panel-refresh" class="subtle dock-icon" type="button" aria-label="Refresh" title="Refresh" hidden><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg></button><button id="minimize-dock" class="subtle dock-icon" type="button" aria-label="Minimize app" title="Minimize: hide panel and keep app running" hidden><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 8h9"/></svg></button><button id="expand-panel" class="subtle dock-icon" type="button" aria-label="Expand panel" title="Expand: give this panel the full width" aria-pressed="false"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button><button id="close-dock" class="subtle dock-icon" type="button" aria-label="Close work panel" title="Close"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></header>
+      <nav class="tabs" id="inspector-tabs" aria-label="Inspector views">
+        <button type="button" data-tab="context" aria-pressed="true">Context</button>
+
+        <button type="button" data-tab="preview" aria-pressed="false">Output <span id="changes-count" hidden>0</span></button>
+        <button type="button" data-tab="activity" aria-pressed="false">Activity <span id="count">0</span></button>
+        <button type="button" data-tab="commands" aria-pressed="false">Commands</button>
+        <button type="button" data-tab="git" aria-pressed="false">Git</button>
+        <button type="button" data-tab="skills" aria-pressed="false">Skills</button>
+        <button type="button" data-tab="memory" aria-pressed="false">Memory</button>
+
+      </nav>
+      <div id="commands" class="panel scroll-panel" hidden><h3>Commands</h3><p id="commands-empty" class="empty-small">Accepted and denied command permissions appear here.</p><div id="commands-content"></div></div>
+      <div id="git" class="panel scroll-panel" hidden><div class="toolbar"><h3>Git</h3><button id="git-refresh" type="button" class="subtle">Refresh</button></div><p id="git-status" role="status"></p><div id="git-files"></div><form id="git-commit-form"><label for="git-commit-message">Commit message</label><textarea id="git-commit-message" rows="2" maxlength="2000" required></textarea><button type="submit" class="subtle">Commit staged changes</button></form><div id="git-diff"></div></div>
+      <div id="context" class="panel scroll-panel context-panel">
+        <section><h3>Workspace</h3><p id="context-folder">No folder selected</p>
+          <button id="remove-folder" class="subtle" type="button" hidden>Clear folder</button>
+          <button id="undo-changes" class="subtle" type="button" hidden>Undo last task’s file changes</button>
+          <p class="context-note">With a folder selected, Gemma can read, search, and edit files and run PowerShell. You approve each write and command.</p></section>
+        <section><div class="context-heading"><h3>Context window</h3><span id="context-usage"></span></div>
+          <div class="meter" role="img" aria-label="Context usage"><div id="context-segments"></div></div>
+          <section class="context-details" aria-labelledby="token-breakdown-title"><h4 id="token-breakdown-title">Token breakdown</h4><dl id="context-breakdown"></dl></section>
+          <p class="context-note" id="context-note"></p>
+        </section>
+        <section id="recent-activity" hidden><h3>Recent activity</h3><ul id="recent-receipts"></ul></section>
+
+      </div>
+      <div id="memory" class="panel scroll-panel" hidden>
+        <label for="memory-text">Memory across chats</label>
+        <p class="context-note">Save preferences and recurring instructions Gemma should use in new and existing chats.</p>
+        <textarea id="memory-text" rows="12" maxlength="6000"></textarea>
+        <div class="toolbar"><button id="save-memory" class="primary" type="button">Save memory</button><span id="memory-status" role="status"></span></div>
+        <section class="learned">
+          <div class="context-heading"><h3>Learned memory</h3><span id="learned-count"></span></div>
+          <p class="context-note">Facts Gemma saved and summaries of finished tasks. Relevant ones are recalled automatically: a project's own memories only in that project's chats, and general ones everywhere.</p>
+          <label class="sr-only" for="learned-filter">Search memory</label><input id="learned-filter" type="search" maxlength="200" placeholder="Search memory">
+          <form id="add-learned" class="toolbar"><label class="sr-only" for="learned-input">Add a fact</label><input id="learned-input" maxlength="600" placeholder="Add a fact, e.g. My main project uses pnpm"><button class="subtle" type="submit">Add</button></form>
+          <p id="learned-status" class="context-note" role="status"></p>
+          <div id="learned-list"></div>
+        </section>
+        <section id="transcript-memory" class="learned transcript-memory">
+          <div class="context-heading"><h3>Past coding sessions</h3><span id="transcript-stats"></span></div>
+          <p class="context-note">Full Nebula coding transcripts (commands, error messages, file edits, and fixes) indexed locally with BM25 + semantic hybrid search. Gemma and Qwen can query them on demand via <code>transcript_recall</code> and <code>transcript_get</code> without filling the context window.</p>
+          <form id="transcript-search-form" class="toolbar">
+            <label class="sr-only" for="transcript-search-input">Search past coding sessions</label>
+            <input id="transcript-search-input" type="search" maxlength="200" placeholder="Search past errors, commands, or fixes…">
+            <button class="subtle" type="submit">Search</button>
+            <button id="transcript-reindex" class="subtle" type="button" title="Re-index all saved Nebula coding transcripts">Re-index</button>
+          </form>
+          <p id="transcript-status" class="context-note" role="status"></p>
+          <div id="transcript-results"></div>
+        </section>
+      </div>
+      <div id="browser" class="panel" hidden>
+        <div id="browser-tabbar" class="browser-tabbar">
+          <div id="browser-tabs" class="browser-tabs" role="tablist" aria-label="Browser tabs"></div>
+          <button type="button" id="browser-new-tab" class="subtle browser-tab-add" aria-label="New browser tab" title="New tab">+</button>
+        </div>
+        <form id="address-form" class="address">
+          <button type="button" class="subtle browser-nav" id="back" aria-label="Go back" title="Back">←</button>
+          <button type="button" class="subtle browser-nav" id="forward" aria-label="Go forward" title="Forward">→</button>
+          <button type="button" class="subtle browser-nav" id="reload" aria-label="Reload page" title="Reload">↻</button>
+          <label class="sr-only" for="url">Browser URL</label>
+          <input id="url" type="text" placeholder="Search or enter a URL" autocomplete="off" spellcheck="false" required>
+          <button type="submit" id="open" class="subtle">Open</button>
+          <button type="button" class="subtle browser-tool" id="browser-highlight-btn" aria-label="Highlight selected text" title="Highlight selected text for AI">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 2.5 4 4-6.5 6.5H3v-4l6.5-6.5Z"/><path d="M2 14h12"/></svg>
+          </button>
+          <button type="button" class="subtle browser-tool" id="browser-annotate-btn" aria-label="Annotate page" aria-pressed="false" title="Annotate page (draw boxes, arrows, pins for AI)">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5a1.8 1.8 0 0 1 2.5 2.5L6 13l-3.5 1 1-3.5 8-8Z"/></svg>
+          </button>
+          <button type="button" class="subtle browser-tool" id="browser-ask-ai-btn" aria-label="Send page and annotations to chat" title="Send annotated screenshot & highlights to chat">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2Z"/></svg>
+          </button>
+          <div id="browser-ext-bar" class="browser-ext-bar"></div>
+          <button type="button" class="subtle browser-tool" id="browser-ext-manage" aria-label="Chrome extensions" title="Manage Chrome extensions">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5a1.5 1.5 0 0 1 3 0V4H12a1 1 0 0 1 1 1v2.5h1.5a1.5 1.5 0 0 1 0 3H13V13a1 1 0 0 1-1 1H9.5v-1.5a1.5 1.5 0 0 0-3 0V14H4a1 1 0 0 1-1-1v-2.5H1.5a1.5 1.5 0 0 1 0-3H3V5a1 1 0 0 1 1-1h2.5V2.5Z"/></svg>
+          </button>
+          <svg id="address-pointer" aria-hidden="true" viewBox="190 190 850 880" width="30" height="31"><defs><linearGradient id="address-pointer-arrow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcff"/><stop offset="1" stop-color="#dde1ee"/></linearGradient><radialGradient id="address-pointer-star" cx="0.45" cy="0.5" r="0.6"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#b88cff"/><stop offset="1" stop-color="#38b8ff"/></radialGradient></defs><path d="M215 215 L1018 616 L630 648 C590 680 555 820 546 1045 Z" fill="url(#address-pointer-arrow)" stroke="#2c2f36" stroke-width="30" stroke-linejoin="round"/><path d="M810 748 Q830 840 918 860 Q830 880 810 972 Q790 880 700 860 Q790 840 810 748 Z" fill="url(#address-pointer-star)" stroke="#2c2f36" stroke-width="24" stroke-linejoin="round"/></svg>
+        </form>
+        <div id="browser-annot-bar" class="browser-annot-bar" hidden>
+          <div class="browser-annot-group" role="group" aria-label="Annotation tools">
+            <button type="button" class="subtle small" data-annot-tool="box" aria-pressed="true">Box</button>
+            <button type="button" class="subtle small" data-annot-tool="arrow" aria-pressed="false">Arrow</button>
+            <button type="button" class="subtle small" data-annot-tool="pen" aria-pressed="false">Pen</button>
+            <button type="button" class="subtle small" data-annot-tool="pin" aria-pressed="false">Pin</button>
+          </div>
+          <div class="browser-annot-colors" role="group" aria-label="Annotation color">
+            <button type="button" class="annot-swatch" data-annot-color="#ef4444" aria-label="Red" aria-pressed="true"></button>
+            <button type="button" class="annot-swatch" data-annot-color="#fde047" aria-label="Yellow" aria-pressed="false"></button>
+            <button type="button" class="annot-swatch" data-annot-color="#38bdf8" aria-label="Cyan" aria-pressed="false"></button>
+            <button type="button" class="annot-swatch" data-annot-color="#4ade80" aria-label="Green" aria-pressed="false"></button>
+          </div>
+          <input id="browser-annot-note" type="text" maxlength="200" placeholder="Optional note for pin / mark…">
+          <div class="browser-annot-actions">
+            <button type="button" id="browser-annot-undo" class="subtle small">Undo</button>
+            <button type="button" id="browser-annot-clear" class="subtle small">Clear</button>
+            <button type="button" id="browser-annot-ask" class="primary small">Ask AI</button>
+            <button type="button" id="browser-annot-done" class="subtle small">Done</button>
+          </div>
+        </div>
+        <p id="browser-annot-status" class="browser-annot-status" role="status" hidden></p>
+        <div id="web-surface" class="surface">
+          <div class="empty"><h3>Open a page</h3><p>Gemma can read it, open multiple tabs, highlight text, and see your annotations.</p></div>
+        </div>
+        <p id="browser-error" class="error" role="status" hidden></p>
+
+      </div>
+      <div id="code" class="panel" hidden></div>
+      <div id="computer-use" class="panel computer-use" hidden>
+        <div class="computer-controls">
+          <label for="computer-target">Target desktop</label>
+          <select id="computer-target"><option value="vm">Ubuntu VM</option><option value="windows">This Windows desktop</option></select>
+          <button id="computer-take" class="primary" type="button" hidden>Take control</button>
+          <button id="computer-return" class="subtle" type="button" hidden>Return control</button>
+          <button id="computer-connect" class="subtle" type="button" hidden>Connections</button>
+        </div>
+        <p id="computer-status" role="status"></p>
+        <div class="computer-preview" id="computer-preview">
+          <img id="computer-frame" alt="Live preview of the Ubuntu VM desktop" hidden>
+          <canvas id="computer-canvas" aria-label="Live Ubuntu VM console" tabindex="-1" hidden></canvas>
+          <textarea id="computer-input" aria-label="VM keyboard input" autocomplete="off" spellcheck="false" tabindex="-1" hidden></textarea>
+        </div>
+      </div>
+      <div id="dashboard" class="panel dashboard" hidden>
+        <div class="dash-top">
+          <div class="dash-views" role="tablist" aria-label="Dashboard views">
+            <button type="button" role="tab" id="dash-tab-overview" data-dash-view="overview" aria-selected="true" aria-controls="dash-overview">Overview</button>
+            <button type="button" role="tab" id="dash-tab-models" data-dash-view="models" aria-selected="false" aria-controls="dash-models" tabindex="-1">Models</button>
+            <button type="button" role="tab" id="dash-tab-model-settings" data-dash-view="model-settings" aria-selected="false" aria-controls="dash-model-settings" tabindex="-1">Model settings</button>
+          </div>
+          <span id="dash-live" class="dash-live" role="status"></span>
+        </div>
+        <div id="dash-scroll" class="dash-scroll">
+        <section id="dash-overview" class="dash-pane" data-dash-pane="overview" role="tabpanel" aria-labelledby="dash-tab-overview"></section>
+        <div id="dash-model-views">
+        <section id="dash-models" class="settings-section dash-pane" data-dash-pane="models" role="tabpanel" aria-labelledby="dash-tab-models" hidden>
+          <div class="setup-block">
+            <div class="settings-group-head"><h4 id="library-title">Shared model library</h4><button id="refresh-models" class="subtle" type="button">Refresh downloaded models</button></div>
+            <p id="model-options-status" class="context-note" role="status"></p>
+            <div id="library-repairs"></div>
+            <h4 id="setup-model-picker-heading">Gemma models</h4>
+            <label class="check" for="setup-more-versions"><input id="setup-more-versions" type="checkbox"> Show more versions (smaller, higher quality, full precision)</label>
+            <p id="setup-downloaded-note" class="context-note" role="status"></p>
+            <p class="context-note">Pick a <strong>Smart</strong> model (careful answers, tools) and a <strong>Fast</strong> model (quick replies and voice). The fit is an estimate for this PC. Yellow choices switch an all-GPU setting to automatic placement so they can use GPU and system memory.</p>
+            <div class="setup-table-wrap"><table class="setup-table">
+              <thead><tr><th scope="col">Model</th><th scope="col">Download</th><th scope="col">GPU fit</th><th scope="col">Smart</th><th scope="col">Fast</th></tr></thead>
+              <tbody id="setup-model-rows"></tbody>
+            </table></div>
+            <h4>Qwen &amp; Muse models</h4>
+            <p class="context-note">Choose Quality for reviews and second opinions, and CPU assistant for desktop tasks. Fit is an estimate for GPU and system memory. Small models are faster on CPU.</p>
+            <div class="setup-table-wrap"><table class="setup-table"><thead><tr><th scope="col">Model</th><th scope="col">Download</th><th scope="col">PC fit</th><th scope="col">Quality</th><th scope="col">CPU assistant</th></tr></thead><tbody id="setup-cpu-model-rows"></tbody></table></div>
+            <div class="toolbar"><button id="setup-models-apply" class="primary" type="button">Apply model settings</button><button id="setup-models-suggested" class="subtle" type="button">Pick for me</button><span id="setup-models-note" class="context-note" role="status"></span></div>
+          </div>
+          <div class="setup-block" id="model-manager-block">
+            <div class="settings-group-head"><h4>Model &amp; download manager</h4><span id="manager-total-size" class="settings-scope-badge"></span></div>
+            <p class="settings-group-summary">Ollama manages downloads and GGUF imports. Compatible models in this folder are available to both local backends.</p>
+            <div class="manager-storage">
+              <span class="manager-storage-label">Saved in:</span>
+              <code id="manager-models-dir" class="manager-path">Checking…</code>
+              <button id="manager-open-dir" class="subtle" type="button">Open models folder</button>
+              <button id="manager-refresh" class="subtle" type="button">Refresh</button>
+            </div>
+            <div hidden class="setup-table-wrap"><table class="setup-table manager-table">
+              <thead><tr><th scope="col">Downloaded model</th><th scope="col">Size</th><th scope="col">Role</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="manager-installed-rows"></tbody>
+            </table></div>
+            <div class="manager-subcard">
+              <h5>Download a model from Ollama</h5>
+              <div class="toolbar manager-inline">
+                <label class="sr-only" for="manager-pull-name">Ollama model tag</label>
+                <input id="manager-pull-name" maxlength="100" spellcheck="false" placeholder="e.g. gemma4:12b-it-q8_0 or qwen3.5:27b-q4_K_M">
+                <button id="manager-pull-btn" class="subtle" type="button">Download model</button>
+              </div>
+            </div>
+            <div class="manager-subcard">
+              <h5>Import a local GGUF model</h5>
+              <p class="settings-group-summary">Import a downloaded <code>.gguf</code> file (and optional vision projector <code>mmproj.gguf</code>) straight into Ollama so Nebula can use it.</p>
+              <div class="settings-grid">
+                <label>GGUF file</label><div class="toolbar manager-inline"><button id="manager-import-pick" class="subtle" type="button">Choose .gguf file…</button><span id="manager-import-file" class="context-note">No file selected</span></div>
+                <label>Vision projector</label><div class="toolbar manager-inline"><button id="manager-import-proj-pick" class="subtle" type="button">Optional mmproj .gguf…</button><button id="manager-import-proj-clear" class="subtle" type="button" hidden>Clear</button><span id="manager-import-proj-file" class="context-note">None</span></div>
+                <label for="manager-import-name">Model name</label><input id="manager-import-name" maxlength="100" spellcheck="false" placeholder="my-model:local">
+                <label for="manager-import-preset">Capabilities preset</label><select id="manager-import-preset"><option value="auto">Auto (from GGUF metadata)</option><option value="qwen4">Qwen 4 (tools + thinking + MTP)</option><option value="gemma4">Gemma 4 (tools + thinking)</option></select>
+              </div>
+              <div class="toolbar"><button id="manager-import-btn" class="primary" type="button">Import into Ollama</button><span id="manager-import-status" class="context-note" role="status"></span></div>
+            </div>
+          </div>
+          <div class="setup-block"><h4>Image &amp; 3D models</h4><ul id="setup-images" class="setup-list" aria-label="Image models"></ul></div>
+        </section>
+        <section id="dash-model-settings" class="settings-section dash-pane" data-dash-pane="model-settings" role="tabpanel" aria-labelledby="dash-tab-model-settings" hidden>
+          <div class="dash-settings-grid">
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Smart &amp; Fast models</h4><span class="settings-scope-badge">Smart / Fast buttons</span></div>
+
+            <p class="settings-group-summary">Controls the Smart and Fast chat models, their context window, thinking style, GPU placement, and Fast-model swarm workers.</p>
+            <div class="settings-grid">
+              <label for="setting-model" hidden>Smart model</label><select hidden id="setting-model"></select>
+              <label for="setting-fast-model" hidden>Fast model</label><select hidden id="setting-fast-model"></select>
+              <label for="setting-context">Context size</label><div class="token-control"><select id="setting-context"></select><span id="setting-context-fit" class="fit token-fit"></span></div>
+              <label for="setting-context-custom" id="setting-context-custom-label" hidden>Custom tokens</label><input id="setting-context-custom" type="number" min="8192" max="131072" step="1" required placeholder="45000" title="Enter a whole number from 8,192 to 131,072 tokens." hidden disabled>
+              <label for="setting-fast-context">Fast context</label><select id="setting-fast-context"><option value="0">Same as Smart</option><option value="8192">8K</option><option value="16384">16K</option><option value="32768">32K</option><option value="65536">65K</option><option value="131072">128K</option></select>
+              <label for="setting-fast-placement">Fast placement</label><select id="setting-fast-placement"><option value="inherit">Same as Smart</option><option value="999">All layers on GPU</option><option value="24">24 GPU layers</option><option value="16">16 GPU layers</option><option value="8">8 GPU layers</option><option value="0">CPU only</option></select>
+              <label class="check" for="setting-keep-warm"><input id="setting-keep-warm" type="checkbox"> Keep Smart and Fast loaded when memory allows</label>
+              <label class="check" for="setting-preload-start"><input id="setting-preload-start" type="checkbox"> Load the selected model on startup when idle</label>
+              <label class="check" for="setting-compact-chat"><input id="setting-compact-chat" type="checkbox"> Faster simple replies (shorter guidance; normal guidance for tasks)</label>
+              <label for="setting-thinking">Thinking</label><select id="setting-thinking"><option value="auto">Auto: brief for quick questions, full for tasks</option><option value="full">Full: reasons as long as it needs</option><option value="concise">Concise: brief reasoning, faster tool turns</option><option value="off">Off: answers straight away</option></select>
+              <label for="setting-placement">Main model placement</label><select id="setting-placement"><option value="auto">Automatic</option><option value="999">All layers on GPU (requires enough VRAM)</option><option value="0">CPU only</option></select>
+              <label for="setting-swarm">Swarm workers</label><input id="setting-swarm" type="number" min="0" max="12" title="How many copies of the Fast model work at once on many small jobs. 0 turns the swarm off. 8 was fastest on a 16 GB card.">
+            </div>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Qwen &amp; Quality mode</h4><span id="quality-mode-badge" class="settings-scope-badge"></span></div>
+            <p class="settings-group-summary">Controls the Qwen model, its Quality mode context and reasoning budgets, and exclusive GPU/RAM handoff (reclaiming idle ComfyUI and previous models).</p>
+            <div class="settings-grid">
+              <label for="setting-cpu-model" hidden>Qwen model</label><select hidden id="setting-cpu-model"></select>
+              <label class="check" for="setting-quality"><input id="setting-quality" type="checkbox"> Quality mode (exclusive GPU + MoE expert cache)</label>
+              <label for="setting-qwen-context-preset">Qwen context tokens</label><div class="token-control"><select id="setting-qwen-context-preset"></select><span id="setting-qwen-context-fit" class="fit token-fit"></span></div>
+              <label for="setting-qwen-context" id="setting-qwen-context-label" hidden>Custom Qwen context tokens</label><input id="setting-qwen-context" type="number" min="8192" max="131072" step="1" required placeholder="49152" title="Enter a whole number from 8,192 to 131,072 tokens." hidden disabled>
+              <label for="setting-qwen-output-preset">Qwen reply + thinking tokens</label><div class="token-control"><select id="setting-qwen-output-preset"></select><span id="setting-qwen-output-fit" class="fit token-fit"></span></div>
+              <label for="setting-qwen-output" id="setting-qwen-output-label" hidden>Custom Qwen reply tokens</label><input id="setting-qwen-output" type="number" min="2048" max="32768" step="1" required placeholder="20480" title="Enter a whole number from 2,048 to 32,768 tokens." hidden disabled>
+              <label for="setting-qwen-effort">Quality reasoning</label><select id="setting-qwen-effort"><option value="high">High (recommended)</option><option value="xhigh">Extra high</option><option value="medium">Medium</option><option value="low">Low</option></select>
+            </div>
+            <p class="context-note">Quality mode gives the selected model the GPU. A second opinion switches models, then restores the main model. Loading can take several minutes. Supported MoE models use CPU-resident experts with an 8 GB GPU expert cache. The context and reply budgets above are separate from CPU fallback. Custom Ollama servers keep their own runtime policy; Unsloth requires model-management access.</p>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Second opinions</h4><span class="settings-scope-badge">Saves immediately</span></div>
+            <p class="settings-group-summary">Lets the active model ask the configured peer model for an independent review.</p>
+            <div class="settings-grid">
+              <label class="check" for="setting-cpu-advisor"><input id="setting-cpu-advisor" type="checkbox"> Enable second opinions</label>
+            </div>
+            <p>Use the chat model buttons to choose who answers. With second opinions enabled, Smart or Fast consults the review model; the review model consults Smart. The consultant receives only the supplied question and excerpts, with no tools.</p>
+          </div>
+          <div id="settings-cpu-fallback-group" class="settings-group">
+            <div class="settings-group-head"><h4>Qwen CPU fallback</h4><span id="cpu-fallback-badge" class="settings-scope-badge"></span></div>
+            <p class="settings-group-summary">Only used when Quality mode is off. Runs Qwen strictly on the CPU with a smaller context budget.</p>
+            <div class="settings-grid">
+              <label for="setting-cpu-context-preset">CPU fallback context</label><div class="token-control"><select id="setting-cpu-context-preset"></select><span id="setting-cpu-context-fit" class="fit token-fit"></span></div>
+              <label for="setting-cpu-context" id="setting-cpu-context-label" hidden>Custom CPU context tokens</label><input id="setting-cpu-context" type="number" min="4096" max="16384" step="1" required placeholder="10240" title="Enter a whole number from 4,096 to 16,384 tokens." hidden disabled>
+              <label class="check" for="setting-cpu-paging"><input id="setting-cpu-paging" type="checkbox"> Allow SSD paging beyond the RAM budget</label>
+            </div>
+            <p class="context-note">With Quality mode off, the review model runs on CPU with this smaller context budget. Choose a model that fits system RAM. Ollama uses its separate CPU server; Unsloth loads the selected GGUF with zero GPU layers and disables speculative decoding.</p>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Runtime &amp; agent limits</h4><span class="settings-scope-badge">Shared</span></div>
+            <p class="settings-group-summary">Controls agent tool turns, the active backend’s runtime connection, and KV cache compression.</p>
+            <div class="settings-grid">
+              <label for="setting-steps">Tool turn budget</label><input id="setting-steps" type="number" min="4" max="200">
+
+
+              <label class="check" for="setting-long-context"><input id="setting-long-context" type="checkbox"> Memory-saving long context</label>
+            </div>
+            <p class="context-note">Changing the model or context can reload the model. Memory-saving long context uses an 8-bit KV cache. For an app-started Ollama, restart it after changing this option; your environment overrides win. Unsloth applies it on model load.</p>
+          </div>
+          <div class="settings-group" id="unsloth-training-settings"><h4>Local training</h4>              <div class="toolbar"><button id="unsloth-export-training" class="subtle" type="button">Export 👍 runs for training</button></div>
+              <p class="context-note">Exports only positively rated runs as chat JSONL. Review the file, then import it as a dataset in Unsloth’s training screen. Start with LoRA/QLoRA; export the trained model and select its API model ID here.</p></div>
+          <div class="settings-group" id="unsloth-model-helpers"><h4>Assistant &amp; embeddings</h4><div class="settings-grid">                <label for="setting-unsloth-assistant" hidden>Desktop assistant model</label><select hidden id="setting-unsloth-assistant"></select>                <label for="setting-unsloth-embedding">Embedding model</label><select id="setting-unsloth-embedding"></select></div></div>
+          </div>
+          <div class="settings-model-actions">
+            <div class="toolbar"><button id="dual-model-profile" class="subtle" type="button">Use quality-first 64K profile</button><button id="save-settings" class="primary" type="button">Apply model settings</button></div>
+            <span id="settings-status" class="context-note" role="status"></span>
+          </div>
+        </section>
+        </div>
+        </div>
+      </div>
+      <div id="margin" class="panel" hidden><span id="margin-status" class="sr-only" role="status"></span><iframe id="margin-frame" title="Margin Markdown editor" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></div>
+      <div id="pdf" class="panel" hidden></div>
+      <div id="photoshoot" class="panel" hidden><span id="photoshoot-status" class="sr-only" role="status"></span><iframe id="photoshoot-frame" title="Margin Photoshoot photo editor" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></div>
+      <div id="video" class="panel" hidden><span id="video-status" class="sr-only" role="status"></span><iframe id="video-frame" title="Margin Videoshoot editor" sandbox="allow-scripts allow-same-origin allow-modals" allow="fullscreen; clipboard-read; clipboard-write"></iframe></div>
+      <div id="word" class="panel" hidden><span id="word-status" class="sr-only" role="status"></span><iframe id="word-frame" title="Margin Word word processor" sandbox="allow-scripts allow-same-origin allow-modals" allow="fullscreen; clipboard-read; clipboard-write"></iframe></div>
+      <div id="ebooks" class="panel" hidden><span id="ebooks-status" class="sr-only" role="status"></span><iframe id="ebooks-frame" title="Margin E-Books reader" sandbox="allow-scripts allow-same-origin" allow="fullscreen; autoplay"></iframe></div>
+      <div id="sdk-app" class="panel" hidden><div class="toolbar sdk-app-toolbar"><label for="sdk-app-select" class="sr-only">Installed app</label><select id="sdk-app-select" aria-label="Installed app"></select><button id="sdk-reload" class="subtle" type="button">Reload</button><button id="sdk-stop" class="subtle" type="button">Stop app tasks</button></div><p id="sdk-app-status" class="context-note" role="status"></p><div id="sdk-app-frames"></div></div>
+      <div id="office" class="panel" hidden>
+        <div id="office-surface" class="surface">
+          <div class="empty" id="office-empty"><h3 id="office-empty-title">Agent Office</h3><p id="office-empty-text">Delegate work to Claude, Codex and other agents, and watch them in the office.</p>
+            <div class="toolbar office-empty-actions"><button type="button" class="primary" id="office-start">Start Agent Office</button><button type="button" class="subtle" id="office-pick" hidden>Choose its folder…</button></div></div>
+        </div>
+      </div>
+      <div id="wallet" class="panel" hidden>
+        <section id="wallet-dapp-requests" class="wallet-dapp-requests" aria-label="Agent Wallet owner requests" aria-live="polite" hidden></section>
+        <div id="wallet-surface" class="surface">
+          <div class="empty" id="wallet-empty"><h3>Agent Wallet</h3><p id="wallet-empty-text">Starting the Agent Wallet…</p>
+            <div class="toolbar"><button type="button" class="subtle" id="wallet-retry">Start it again</button></div></div>
+        </div>
+      </div>
+      <div id="preview" class="panel scroll-panel" hidden>
+        <section id="chat-downloads" hidden><div class="toolbar"><h3>Downloadable files</h3><button id="chat-download-refresh" class="subtle" type="button">Refresh</button></div><div id="chat-download-list"></div></section>
+        <p id="preview-empty" class="empty-small">Files Gemma changes in this chat's last task, and code blocks from its replies, will appear here.</p>
+        <div id="changes-content"></div>
+        <div id="preview-content"></div>
+      </div>
+      <div id="activity" class="panel scroll-panel" hidden>
+        <details id="intelligence" class="agent-board">
+          <summary>Agent performance</summary>
+          <p id="agent-overview" aria-live="polite"></p>
+          <div id="agent-scores"></div>
+          <label><input type="checkbox" id="agent-adaptive"> Adaptive model selection</label>
+          <p>Smart can use Fast for simple requests or Quality for difficult tasks when configured. Manual Fast and Qwen selections stay fixed.</p>
+          <button type="button" id="agent-refresh">Refresh</button>
+        </details>
+        <details id="agent-jobs" class="agent-board">
+          <summary>Queue and recovery <span id="job-count"></span></summary>
+          <div id="job-recovery"></div>
+          <textarea id="job-input" placeholder="Task for this chat…" aria-label="Task for this chat" maxlength="20000" rows="3"></textarea>
+          <label><input type="checkbox" id="job-isolate"> Use an isolated worktree</label>
+          <p>Runs in order with normal approvals. Pauses for blocked tasks and pending worktree review.</p>
+          <div class="job-actions"><button type="button" id="job-add">Add task</button><button type="button" id="job-run" class="primary">Run queue</button><button type="button" id="job-pause">Pause after current</button></div>
+          <p role="status" id="job-status"></p>
+          <div id="job-list"></div>
+        </details>
+        <p id="no-activity" class="empty-small">Tool calls and results will appear here during a task.</p>
+        <div id="receipts"></div>
+      </div>
+      <div id="skills" class="panel scroll-panel" hidden>
+        <div class="toolbar"><label for="edit-skill">Choose a skill</label><select id="edit-skill"></select></div>
+        <label for="skill-name">Skill name</label>
+        <input id="skill-name" spellcheck="false" placeholder="my-skill" maxlength="40">
+        <label for="skill-body">Instructions</label>
+        <textarea id="skill-body" rows="12" maxlength="12000" placeholder="# What this skill does"></textarea>
+        <div class="toolbar skill-actions"><button type="button" id="save-skill" class="primary">Save skill</button><span id="skill-status" role="status"></span></div>
+      </div>
+
+    </section>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <header class="settings-header">
+      <h2 id="settings-title">Settings</h2>
+      <form method="dialog"><button class="subtle" aria-label="Close settings">×</button></form>
+    </header>
+    <div class="settings-layout">
+      <nav id="settings-nav" aria-label="Settings sections">
+        <button class="subtle" type="button" data-settings-tab="programs">Backend</button>
+        <button class="subtle" type="button" data-settings-tab="appearance">Appearance</button>
+        <button class="subtle settings-nav-link" type="button" data-open-dashboard="models" title="Models are in the Dashboard">Models<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h6.5V10M12.5 3.5 4 12"/></svg></button>
+        <button class="subtle" type="button" data-settings-tab="desktop">Desktop tools</button>
+        <button class="subtle" type="button" data-settings-tab="outputs">Output folders</button>
+        <button class="subtle" type="button" data-settings-tab="media">Images &amp; voice</button>
+        <button class="subtle" type="button" data-settings-tab="connections">Connections</button>
+        <button class="subtle" type="button" data-settings-tab="permissions">Permissions</button>
+        <button class="subtle" type="button" data-settings-tab="tools">Built-in tools</button>
+        <button class="subtle" type="button" data-settings-tab="learning">Learning</button>
+        <button class="subtle" type="button" data-settings-tab="browser-data">Browser data</button>
+        <button class="subtle" type="button" data-settings-tab="phone">Phone</button>
+        <button class="subtle" type="button" data-settings-tab="addons">Add-ons</button>
+        <button class="subtle" type="button" data-settings-tab="updates">Updates</button>
+      </nav>
+      <div class="settings-content">
+        <section class="settings-section setup-pane" data-settings-pane="programs" hidden><h3>Backend</h3><div>
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Inference backend</h4></div>
+            <div class="settings-grid">
+              <label for="setting-backend">Run chat with</label><select id="setting-backend"><option value="ollama">Ollama</option><option value="unsloth">Unsloth</option></select>
+            </div>
+            <p id="unsloth-status" class="context-note" role="status"></p>
+            <details id="unsloth-settings" hidden>
+              <summary>Unsloth connection</summary>
+              <p>Local Unsloth and Ollama share downloaded GGUF models. Create a key in Unsloth Settings → API.</p>
+              <label class="check"><input type="checkbox" id="setting-studio-start"> Start the bundled Unsloth server when needed</label>
+              <div class="settings-grid">
+                <label for="setting-unsloth-url">Unsloth address</label><input id="setting-unsloth-url" maxlength="500" spellcheck="false" placeholder="http://127.0.0.1:8888">
+                <label for="setting-unsloth-key">API key</label><input id="setting-unsloth-key" type="password" maxlength="1000" autocomplete="off" spellcheck="false" placeholder="Paste an Unsloth API key">
+
+              </div>
+
+              <p id="unsloth-connection-help" class="context-note">Use a full-access Unsloth API key for automatic model switching, CPU placement and GPU release. The shared model controls below keep a separate selection for each backend because model IDs differ.</p>
+              <div class="toolbar"><button id="unsloth-check" class="primary" type="button">Check connection</button><button id="unsloth-open" class="subtle" type="button">Open Unsloth / training</button><button id="unsloth-download" class="subtle" type="button">Get Unsloth</button><button id="unsloth-clear-key" class="subtle" type="button">Remove saved key</button></div>
+
+              <p class="context-note">Use a full access API key from a current Unsloth version for automatic loading, CPU placement and GPU handoff. Choose chat models under Models. The desktop assistant uses a small GGUF on CPU. Configure a local embedding model in Unsloth. Nebula keeps control of agent tools and permissions.</p>
+
+            </details>
+          </div>
+          <button id="apply-backend" class="primary" type="button">Apply backend</button><p id="backend-status" role="status"></p>
+          <p id="setup-programs-summary" class="context-note">Ollama runs chat models and ComfyUI makes images. Use copies you already have, or let the app install them into its runtime folder.</p>
+          <p id="setup-hardware" class="setup-hardware">Checking this PC…</p>
+          <div class="setup-progress setup-job-sticky" id="setup-job" hidden><span class="rt-bar"><i id="setup-job-bar"></i></span><span id="setup-job-text" role="status"></span><button type="button" id="setup-job-cancel" class="subtle">Cancel</button></div>
+          <div class="setup-block" id="setup-ollama-block">
+            <h4>Ollama <span class="setup-tag">runs Gemma · required</span></h4>
+            <p id="setup-ollama-status" class="setup-status">Checking…</p>
+            <div class="toolbar">
+              <button id="setup-ollama-find" class="subtle" type="button">Use my Ollama…</button>
+              <button id="setup-ollama-install" class="subtle" type="button">Install for me</button>
+              <button id="setup-ollama-auto" class="subtle" type="button" hidden>Find it automatically</button>
+            </div>
+            <div class="settings-grid">              <label for="setting-ollama-url">Ollama address</label><input id="setting-ollama-url" maxlength="200" spellcheck="false" placeholder="http://127.0.0.1:11434 (this PC)"></div>
+            <div class="settings-grid">              <label for="setting-cpu-path">Qwen / quality runtime</label><input id="setting-cpu-path" maxlength="500" spellcheck="false" placeholder="Optional compatible Ollama executable (0.40.21+)"></div>
+            <label class="check" for="setup-ollama-autostart"><input id="setup-ollama-autostart" type="checkbox"> Start Ollama in the background when the app opens (and stop it when the app closes, if the app started it)</label>
+          </div>
+          <div class="setup-block">
+            <h4>ComfyUI <span class="setup-tag">makes images · optional</span></h4>
+            <p id="setup-comfy-status" class="setup-status">Checking…</p>
+            <div class="toolbar">
+              <button id="setup-comfy-find" class="subtle" type="button">Use my ComfyUI folder…</button>
+              <button id="setup-comfy-install" class="subtle" type="button">Install for me</button>
+              <button id="setup-comfy-auto" class="subtle" type="button" hidden>Find it automatically</button>
+            </div>
+
+          </div>
+          <div class="toolbar"><button id="setup-finish" class="subtle" type="button">Done</button></div>
+        </div></section>
+<section id="desktop-tools-panel" class="settings-section" data-settings-pane="desktop" hidden><h3>Desktop tools</h3><div class="desktop-tools-content">
+<label><input id="pc-assistant-enabled" type="checkbox"> Keep the Desktop Assistant ready on the CPU</label><p id="pc-assistant-description" class="context-note">Starts with Nebula, stays in RAM and stops when Nebula closes. First use downloads a 1.9 GB model. No GPU offload.</p><p id="desktop-tools-status" role="status"></p><h4>Clock &amp; timers</h4><p id="desktop-clock"></p><p id="desktop-lifecycle" class="context-note"></p>
+<form id="timer-form"><label>Timer name <input id="timer-title" required maxlength="200" value="Timer"></label><label>Seconds <input id="timer-seconds" type="number" min="1" max="2678400" value="60" required></label><button type="submit">Start timer</button></form><div id="desktop-timers"></div>
+<h4>Personal calendar</h4><div id="desktop-events"></div><form id="calendar-form"><input id="calendar-id" type="hidden"><label>Title <input id="calendar-title" required maxlength="200"></label><label>Start (ISO date/time) <input id="calendar-start" spellcheck="false" required placeholder="2026-12-06T15:00"></label><label>End (optional) <input id="calendar-end" spellcheck="false" placeholder="2026-12-06T16:00"></label><label>IANA time zone <input id="calendar-zone" spellcheck="false" required></label><label>Remind before (minutes) <input id="calendar-reminder" type="number" min="0" max="10080" value="15" required></label><label>Notes <textarea id="calendar-notes" maxlength="4000"></textarea></label><button type="submit">Save event</button> <button id="calendar-new" type="button" class="subtle">Clear / new event</button></form>
+<h4>Applications</h4><label>App name <input id="desktop-app-query" type="search" maxlength="200"></label><button id="desktop-app-search" type="button">Search installed apps</button> <button id="desktop-app-add" type="button" class="subtle">Choose an app…</button><div id="desktop-app-results"></div>
+<h4>Audio</h4><button id="desktop-audio-read" type="button" class="subtle">Read current audio</button><label>Output volume <input id="desktop-volume" type="range" min="0" max="100" value="50"><span id="desktop-audio-value">50%</span></label><label><input id="desktop-muted" type="checkbox"> Mute output</label><button id="desktop-audio-set" type="button">Apply audio</button>
+<h4>Files &amp; folders - Everything</h4><p id="everything-state" class="context-note" role="status"></p><label>Name <input id="everything-query" spellcheck="false" maxlength="300" placeholder="Filename or folder name"></label><label>Type <select id="everything-kind"><option value="any">Files and folders</option><option value="file">Files</option><option value="folder">Folders</option></select></label><button id="everything-search" type="button">Find on this PC</button><div id="everything-results"></div><p class="context-note">Requires the normal edition of Everything running with its index loaded. Queries filenames and paths, not file contents. Executables and scripts use the app/workspace tools.</p>
+<h4>The Nexus</h4><p class="context-note">Enable the local assistant connector in The Nexus settings, then connect here. Game launches can release model VRAM.</p><button id="desktop-nexus-connect" type="button">Connect Nexus</button><button id="desktop-nexus-choose" class="subtle" type="button">Choose connector file…</button><p id="desktop-nexus-status" role="status"></p>
+</div></section>
+        <section class="settings-section" data-settings-pane="outputs" hidden>
+          <h3>Output folders</h3>
+          <p class="context-note">Generated images and files are saved automatically. Open these folders to browse or delete files in File Explorer. Saved outputs stay when you delete a chat.</p>
+          <h4>Images</h4>
+          <p id="output-images-path" class="context-note" style="overflow-wrap:anywhere"></p>
+          <button id="output-open-images" class="subtle" type="button">Open Images folder</button>
+          <p class="context-note">Images are grouped by chat. Older images move here automatically when Nebula opens.</p>
+          <h4>Files</h4>
+          <p id="output-files-path" class="context-note" style="overflow-wrap:anywhere"></p>
+          <div class="toolbar"><button id="output-open-files" class="subtle" type="button">Open Files folder</button><button id="output-choose-files" class="subtle" type="button">Choose Files folder…</button></div>
+          <p class="context-note">Chats without a chosen project folder get a separate folder here. Work in a selected repo or project stays there. Changing this default affects new chats; existing projects keep their folders.</p>
+          <h4>Older outputs &amp; ComfyUI copies</h4>
+          <p class="context-note">Existing projects in Gemma Artifacts stay in place. ComfyUI can also keep its own copies in its output folder.</p>
+          <div class="toolbar"><button id="output-open-legacyFiles" class="subtle" type="button">Open Gemma Artifacts</button><button id="output-open-legacyImages" class="subtle" type="button">Open older image storage</button><button id="output-open-comfy" class="subtle" type="button">Open ComfyUI output folder</button></div>
+          <p id="output-folder-status" class="context-note" role="status"></p>
+        </section>
+        <section class="settings-section" data-settings-pane="appearance" id="theme-panel" aria-label="Theme settings">
+          <h3>Appearance</h3>
+          <div class="settings-group">
+            <label><input id="advanced-customization" type="checkbox"> Advanced customization</label>
+            <p class="settings-group-summary">Open apps together in tabbed panels. Drag an app or chat header to the top, bottom, left or right, or use its Move to menu. Panel positions are remembered. Turn this off to return to the standard layout.</p>
+            <button id="advanced-layout-reset" type="button" class="subtle" hidden>Reset panel layout</button>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-head">
+              <h4>Theme templates</h4>
+              <span id="theme-active-badge" class="settings-scope-badge" data-state="active">Nebula Midnight</span>
+            </div>
+            <p class="settings-group-summary">Pick a color template to restyle Nebula and its built-in apps immediately.</p>
+            <div id="theme-templates" class="theme-template-grid" role="group" aria-label="Theme templates"></div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-head">
+              <h4>Customize &amp; save</h4>
+              <button type="button" id="theme-reset" class="subtle theme-reset-btn">Reset to default</button>
+            </div>
+            <p class="settings-group-summary">Tune any color below, then name and save it into one of your 10 custom theme slots.</p>
+            <div class="theme-picker-row">
+              <label class="theme-picker-card" for="theme-background">
+                <span class="theme-picker-meta">
+                  <span class="theme-picker-label">Background</span>
+                  <code id="theme-background-hex" class="theme-hex">#000005</code>
+                </span>
+                <input id="theme-background" type="color" aria-label="Background color">
+              </label>
+              <label class="theme-picker-card" for="theme-surface">
+                <span class="theme-picker-meta">
+                  <span class="theme-picker-label">Panels</span>
+                  <code id="theme-surface-hex" class="theme-hex">#000614</code>
+                </span>
+                <input id="theme-surface" type="color" aria-label="Panels color">
+              </label>
+              <label class="theme-picker-card" for="theme-accent">
+                <span class="theme-picker-meta">
+                  <span class="theme-picker-label">Accent</span>
+                  <code id="theme-accent-hex" class="theme-hex">#3678fd</code>
+                </span>
+                <input id="theme-accent" type="color" aria-label="Accent color">
+              </label>
+            </div>
+            <div class="theme-save-bar">
+              <input id="theme-slot-name" type="text" maxlength="32" placeholder="Name your custom theme…" aria-label="Custom theme name" spellcheck="false">
+              <select id="theme-slot-select" aria-label="Target custom theme slot"></select>
+              <button type="button" id="theme-slot-save" class="primary">Save theme</button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-head">
+              <h4>Custom theme slots</h4>
+              <span id="theme-slots-count" class="settings-scope-badge">0 / 10 saved</span>
+            </div>
+            <p class="settings-group-summary">Click a saved theme to apply it, or click an empty slot to pick it for saving.</p>
+            <div id="theme-slots" class="theme-slot-grid" role="group" aria-label="Saved custom theme slots"></div>
+          </div>
+
+          <p id="theme-status" class="context-note" role="status"></p>
+        </section>
+        <section class="settings-section" data-settings-pane="media" hidden><h3>Images &amp; voice</h3><div>
+          <h4>Image generation (ComfyUI)</h4>
+          <div class="settings-grid">
+            <label for="setting-comfy-url">ComfyUI address</label><input id="setting-comfy-url" maxlength="200" spellcheck="false">
+            <label class="check" for="setting-free-gpu"><input id="setting-free-gpu" type="checkbox"> Unload chat models from the GPU while an image renders</label>
+            <label class="check" for="setting-use-reference"><input id="setting-use-reference" type="checkbox"> Pass attached images to the generator as real references (FLUX.2 Klein 4B)</label>
+            <label class="check" for="setting-comfy-autostart"><input id="setting-comfy-autostart" type="checkbox"> Start ComfyUI in the background when an image is requested</label>
+            <label for="setting-comfy-idle">Stop it after idle (minutes, 0 = when the app closes)</label><input id="setting-comfy-idle" type="number" min="0" max="240">
+          </div>
+          <p id="comfy-status" class="context-note" role="status">Not checked yet.</p>
+          <p id="workflow-status" class="context-note"></p>
+          <div class="toolbar">
+            <button id="check-comfy" class="subtle" type="button">Check ComfyUI</button>
+            <button id="start-comfy" class="subtle" type="button">Start now</button>
+            <button id="stop-comfy" class="subtle" type="button" hidden>Stop background ComfyUI</button>
+            <button id="import-workflow" class="subtle" type="button">Import workflow…</button>
+            <button id="reset-workflow" class="subtle" type="button">Use built-in Z-Image Turbo</button>
+          </div>
+          <p class="context-note">Gemma writes the image brief, then the app frees GPU memory, ComfyUI renders, and Gemma checks the result. A custom workflow must be exported from ComfyUI with Workflow → Export (API) and contain {{prompt}}; it may also use {{width}}, {{height}}, {{seed}} and {{steps}}.</p>
+          <h4>Voice &amp; Read Aloud</h4>
+          <div class="settings-grid">
+            <label for="setting-voice-model">Voice input model (mic)</label><input id="setting-voice-model" maxlength="100" spellcheck="false" placeholder="Same as chat model">
+            <label class="check" for="setting-read-aloud"><input id="setting-read-aloud" type="checkbox"> Read replies aloud automatically</label>
+            <label for="setting-tts-engine">Speech engine</label><select id="setting-tts-engine"><option value="kokoro">Kokoro-82M Neural Voice (Local CPU · human-like)</option><option value="system">Windows System Voices (Built-in)</option></select>
+            <label for="setting-tts-voice">Voice</label><select id="setting-tts-voice"></select>
+            <label for="setting-tts-speed">Speaking speed <span id="tts-speed-label" class="tts-speed-label">1.00×</span></label><input id="setting-tts-speed" type="range" min="0.6" max="1.6" step="0.05" value="1">
+            <label for="setting-tts-quality" id="tts-quality-label">Kokoro model quality</label><select id="setting-tts-quality"><option value="fp32">Full quality · faster on desktop CPU (fp32, ~310 MB)</option><option value="q8">Compact download (q8, ~86 MB)</option></select>
+          </div>
+          <div id="tts-kokoro-box" class="tts-kokoro-box">
+            <p id="tts-status-text" class="context-note" role="status">Checking Kokoro-82M voice status…</p>
+            <div id="tts-progress" class="tts-progress" hidden><span class="rt-bar"><i id="tts-progress-bar"></i></span><span id="tts-progress-text" class="context-note"></span></div>
+            <div class="toolbar">
+              <button id="tts-download" class="primary" type="button">Download Kokoro-82M (~310 MB)</button>
+              <button id="tts-cancel" class="subtle" type="button" hidden>Cancel</button>
+              <button id="tts-test" class="subtle" type="button">Test voice</button>
+              <button id="tts-open-folder" class="subtle" type="button" hidden>Open folder</button>
+              <button id="tts-uninstall" class="subtle" type="button" hidden>Uninstall Kokoro</button>
+            </div>
+          </div>
+          <p class="context-note settings-group-summary">Kokoro-82M (Apache 2.0) runs locally on your CPU with 0 GB VRAM so it never competes with Gemma, Qwen, or ComfyUI. Gemma 4 hears microphone recordings directly (split into 25-second clips).</p>
+          <div class="toolbar"><button id="save-media" class="primary" type="button">Apply</button><span id="media-status" role="status"></span></div>
+        </div></section>
+        <section class="settings-section" data-settings-pane="connections" hidden><h3>Connections (MCP)</h3><div>
+          <article id="office-card" class="tool office-card" aria-labelledby="office-title">
+            <div class="mcp-head"><h3 id="office-title">Agent Office</h3><span id="office-chip" class="chip">checking…</span></div>
+            <p class="context-note">Lets Gemma hand work that is too big for it to Claude, Codex or Gemini. Changes wait in Agent Office's Review tab for you, and each delegation asks you first.</p>
+            <p id="office-detail" class="context-note"></p>
+            <div class="toolbar">
+              <button id="office-connect" class="subtle" type="button">Connect Agent Office</button>
+              <button id="office-open" class="subtle" type="button">Open Agent Office</button>
+              <button id="office-choose" class="subtle" type="button">Choose folder…</button>
+              <span id="office-status" role="status"></span>
+            </div>
+          </article>
+          <article id="funes-card" class="tool office-card" aria-labelledby="funes-title">
+            <div class="mcp-head"><h3 id="funes-title">Funes (Cross-Agent Memory)</h3><span id="funes-chip" class="chip">checking…</span></div>
+            <p class="context-note">Hugging Face's local memory tool (LanceDB + hybrid search + neural reranking). Lets Gemma and Qwen search your past <strong>Claude Code, Codex, Antigravity, and Pi</strong> sessions locally via MCP (<code>recall</code>, <code>get</code>, <code>status</code>) with zero approval prompts.</p>
+            <p id="funes-detail" class="context-note"></p>
+            <div class="toolbar">
+              <button id="funes-install" class="primary" type="button" hidden>Install Funes</button>
+              <button id="funes-connect" class="primary" type="button" hidden>Connect Funes</button>
+              <button id="funes-index" class="subtle" type="button" hidden>Re-index sessions</button>
+              <button id="funes-disconnect" class="subtle" type="button" hidden>Disconnect</button>
+              <button id="funes-choose" class="subtle" type="button">Choose funes.exe…</button>
+              <span id="funes-status" role="status"></span>
+            </div>
+          </article>
+          <h4>Add a connection</h4>
+          <p class="context-note">Connect Gemma to your other apps. <strong>Add</strong> opens your browser to sign in; GitHub uses a token you create on GitHub. Anything a connection changes asks you first.</p>
+          <div id="connector-gallery" class="connector-gallery"></div>
+          <div class="connector-address">
+            <label for="connector-address">Another service by its connector address</label>
+            <div class="toolbar"><input id="connector-address" type="url" spellcheck="false" placeholder="https://mcp.example.com/mcp"><button id="connector-address-add" class="subtle" type="button">Add</button></div>
+          </div>
+          <p id="connector-status" class="context-note" role="status"></p>
+          <details class="connector-advanced">
+            <summary>Advanced: edit the connector settings</summary>
+            <p class="context-note">The same settings as JSON, in the <code>mcpServers</code> format Claude Desktop uses, for local servers (<code>command</code>, <code>args</code>) and anything the gallery does not cover.</p>
+            <label class="sr-only" for="mcp-config">MCP server configuration</label>
+            <textarea id="mcp-config" rows="8" spellcheck="false" placeholder='{"mcpServers": {"supabase": {"url": "https://mcp.supabase.com/mcp"}}}'></textarea>
+            <div class="toolbar"><button id="save-mcp" class="subtle" type="button">Save connectors</button><span id="mcp-status" role="status"></span></div>
+          </details>
+          <p id="mcp-storage" class="context-note"></p>
+          <div id="mcp-servers"></div>
+        </div></section>
+        <section class="settings-section" data-settings-pane="permissions" hidden><h3>Permissions</h3><div>
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Linux (WSL) for the agent</h4><span class="settings-scope-badge">Saves immediately</span></div>
+            <p class="settings-group-summary">Controls whether Gemma and Qwen can run Linux commands via WSL (<code>wsl_run</code>, <code>wsl_start</code>).</p>
+            <div class="settings-grid">
+              <label for="setting-agent-wsl">Agent Linux access</label><select id="setting-agent-wsl" aria-describedby="setting-agent-wsl-note"><option value="off">Off: PowerShell only</option><option value="ask">Ask before each Linux command</option><option value="full">Full access: run Linux commands without asking</option></select>
+            </div>
+            <p id="setting-agent-wsl-status" class="context-note" role="status"></p>
+            <p id="setting-agent-wsl-note" class="context-note">Lets Gemma and Qwen run bash in WSL (wsl_run, wsl_start) with your default Linux user. Ask works like PowerShell: each command needs approval and paths outside the workspace always ask. Full access runs every Linux command immediately, anywhere Linux can reach, including your Windows drives under /mnt. A model mistake or instructions hidden in a web page or file could then change or delete files. Plan only stays read-only. PowerShell keeps its approvals. Commands cannot answer sudo password prompts.</p>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Saved tool approvals</h4></div>
+            <p class="settings-group-summary">Tools you approved with “Always allow”. Revoke to be asked again.</p>
+            <div id="permission-list"></div>
+          </div>
+        </div></section>
+        <section class="settings-section" data-settings-pane="tools" hidden><h3>Built-in tools</h3><div>
+          <label class="tool-toggle"><input id="github-enabled" type="checkbox"> Enable public GitHub repository lookup for this session</label><div id="tool-list"></div>
+        </div></section>
+        <section class="settings-section" data-settings-pane="learning" hidden><h3>Learning</h3><div class="learning"><div class="context-heading"><h3>Learned guidance</h3><span id="guidance-source"></span></div>
+          <p class="context-note">Standing rules added to every task. <code>npm run improve</code> rewrites them only when the evaluation score goes up; you can also edit them. Clear the box and save to return to the evaluated version.</p>
+          <label class="sr-only" for="guidance-text">Learned guidance</label>
+          <textarea id="guidance-text" rows="6" maxlength="6000" spellcheck="false" placeholder="- Rule one"></textarea>
+          <div class="toolbar"><button id="save-guidance" class="subtle" type="button">Save guidance</button><button id="export-training" class="subtle" type="button">Export training data</button></div>
+          <p id="guidance-status" class="context-note" role="status"></p>
+        </div></section>
+        <section class="settings-section" data-settings-pane="browser-data" hidden><h3>Browser &amp; extensions</h3><div>
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Chrome extensions</h4><span id="browser-ext-count" class="settings-scope-badge">0 installed</span></div>
+            <p class="settings-group-summary">Load Chrome / Chromium extensions (unpacked folders, <code>.crx</code>/<code>.zip</code> archives, or 1-click import from Chrome, Brave, or Edge). Extensions run only inside Nebula's browser session.</p>
+            <div class="toolbar">
+              <button id="browser-ext-load-folder" class="primary" type="button">Load unpacked folder…</button>
+              <button id="browser-ext-load-archive" class="subtle" type="button">Install .crx / .zip…</button>
+              <button id="browser-ext-scan" class="subtle" type="button">Import from Chrome / Brave / Edge</button>
+            </div>
+            <p id="browser-ext-status" class="context-note" role="status"></p>
+            <div id="browser-ext-list" class="browser-ext-list"></div>
+            <div id="browser-ext-discovered" class="browser-ext-discovered" hidden></div>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-head"><h4>Browsing data</h4></div>
+            <p class="context-note">Clearing browser data signs you out of all sites in Nebula.</p>
+            <button id="clear-browser" class="subtle" type="button">Clear browsing data</button>
+            <p id="browser-data-status" class="context-note" role="status"></p>
+          </div>
+        </div></section>
+        <section class="settings-section" data-settings-pane="phone" hidden><h3>Phone</h3><div class="phone-pane">
+          <p class="context-note">Chat with Gemma from your Android phone anywhere, not just on home Wi-Fi. The phone connects through <strong>Tailscale</strong>, a free private network between your own devices: install it on this PC and on the phone and sign in to the same account on both. Nothing is opened to the internet.</p>
+          <label class="tool-toggle"><input id="phone-enabled" type="checkbox"> Allow my paired phone to use Nebula</label>
+          <label class="tool-toggle"><input id="phone-awake" type="checkbox"> Keep this PC awake while phone access is on</label>
+          <p id="phone-state" class="context-note" role="status"></p>
+          <div class="toolbar"><button id="phone-pair" class="subtle" type="button">Pair a phone…</button><button id="phone-tailscale" class="subtle" type="button">Get Tailscale</button></div>
+          <div id="phone-qr" hidden>
+            <div id="phone-qr-image" aria-label="Pairing QR code"></div>
+            <p class="context-note">Open the Nebula app on your phone and tap <strong>Scan QR</strong>. The code works once and expires <span id="phone-qr-expires">in 5 minutes</span>.</p>
+            <button id="phone-pair-cancel" class="subtle" type="button">Cancel</button>
+          </div>
+          <h3>Paired phones</h3>
+          <div id="phone-devices"></div>
+        </div></section>
+        <section id="update-pane" class="settings-section" data-settings-pane="updates" hidden><h3>Updates</h3><div>
+          <p role="status"><strong data-update="version">Nebula</strong></p>
+          <p class="context-note" data-update="text" role="status"></p>
+          <div class="setup-progress" data-update="progress" hidden><span class="rt-bar"><i></i></span></div>
+          <div class="toolbar"><button class="subtle" type="button" data-update="action">Check for updates</button><button class="subtle" type="button" data-update="notes" hidden>What’s new</button></div>
+          <label class="tool-toggle"><input type="checkbox" data-update="auto"> Look for a new version when Nebula opens and once a day</label>
+          <p class="context-note">Updates come from Nebula’s releases on GitHub. Each download is checked against the checksum published there before anything is replaced.</p>
+        </div></section>
+        <section class="settings-section" data-settings-pane="addons" hidden><h3>Add-ons</h3><div>
+          <p class="context-note">Optional extras that Nebula does not include until you add them. Each one is checked against its publisher's signature before it is installed.</p>
+          <div id="nebula-apps"></div>
+          <article id="wallet-card" class="tool office-card" aria-labelledby="wallet-title">
+            <div class="mcp-head"><h3 id="wallet-title">Agent Wallet</h3><span id="wallet-chip" class="chip">checking…</span></div>
+            <p class="context-note">Gives Gemma its own crypto wallet from Magic Money Wallet, on mainnet. It has its own seed, separate from your wallets, and can send and swap with real funds without asking each time; Stop in its tab is the limit. Back up its seed phrase there. You watch it work in the Agent Wallet tab.</p>
+            <p id="wallet-detail" class="context-note"></p>
+            <p class="context-note">To install or update, put the signed <code>.nbaddon</code> file in the Add-ons folder (or choose it here). Nebula checks its signature and installs it; your wallet is kept.</p>
+            <p id="wallet-addon-note" class="context-note" role="status"></p>
+            <div class="toolbar">
+              <button id="wallet-install-file" class="subtle" type="button">Install add-on file…</button>
+              <button id="wallet-open-addons" class="subtle" type="button">Open Add-ons folder</button>
+              <button id="wallet-install" class="subtle" type="button">Install from folder…</button>
+              <button id="wallet-open" class="subtle" type="button" hidden>Open Agent Wallet</button>
+              <button id="wallet-uninstall" class="subtle" type="button" hidden>Uninstall…</button>
+              <span id="wallet-status-text" role="status"></span>
+            </div>
+            <div id="wallet-confirm" class="wallet-confirm" hidden>
+              <p id="wallet-confirm-text" class="error"></p>
+              <p class="context-note">Pay out what you want to keep from the Agent Wallet tab, or show and write down its seed there. Or remove the add-on and keep the wallet's files, so you can install it again later and find the wallet as it was.</p>
+              <label class="check" for="wallet-confirm-check"><input id="wallet-confirm-check" type="checkbox"> I paid out what I want to keep, or I wrote down the agent wallet's seed.</label>
+              <div class="toolbar">
+                <button id="wallet-delete" class="subtle" type="button" disabled>Uninstall and delete the agent wallet</button>
+                <button id="wallet-keep" class="subtle" type="button">Uninstall, keep the wallet's files</button>
+                <button id="wallet-cancel" class="subtle" type="button">Cancel</button>
+              </div>
+            </div>
+          </article>
+        </div></section>
+      </div>
+    </div>
+  </dialog>
+<dialog id="assistant-dialog" aria-labelledby="assistant-title"><header class="assistant-heading"><div><h2 id="assistant-title">Desktop Assistant</h2><span id="assistant-model">CPU</span></div><button id="assistant-settings" type="button" class="subtle">Tools &amp; settings</button><button id="assistant-close" type="button" class="subtle" aria-label="Close Desktop Assistant">X</button></header><nav class="assistant-tabs" aria-label="Assistant sections"><button type="button" class="subtle" data-assistant-tab="chat" aria-selected="true">Chat</button><button type="button" class="subtle" data-assistant-tab="notifications">Reminders</button><button id="assistant-output-folder" type="button" class="subtle">Converted file outputs</button><button id="assistant-clear" type="button" class="subtle">Clear chat</button></nav><section data-assistant-pane="chat" class="assistant-chat-pane"><div id="assistant-messages" aria-live="polite"></div><div id="assistant-approvals"></div><p id="assistant-status" role="status"></p><div id="assistant-files"></div><form id="assistant-form"><label class="sr-only" for="assistant-prompt">Desktop assistant request</label><textarea id="assistant-prompt" rows="3" placeholder="Open an app, launch a game, set a reminder, or drop an image to remove its background, upscale or convert..."></textarea><div class="assistant-compose-actions"><button id="assistant-add-files" type="button" class="subtle">Add files</button><span>Drop files to remove backgrounds, upscale or convert</span><button id="assistant-stop" type="button" class="subtle" hidden>Stop</button><button id="assistant-send" type="submit" class="primary">Send</button></div></form></section><section data-assistant-pane="notifications" hidden><div class="assistant-notification-heading"><h3>Reminder inbox</h3><button id="assistant-read-all" type="button" class="subtle">Mark all read</button></div><p class="context-note">Desktop popups and this inbox work while Nebula is running or minimized. Upcoming entries can be deleted to cancel them. Delete history permanently removes old alerts. Missed reminders are checked when you reopen Nebula.</p><div id="assistant-notifications"></div></section></dialog><aside id="assistant-toast" class="assistant-toast" role="alert" hidden></aside>
+<p id="panel-layout-status" role="status" hidden></p>
+</body>
+</html>

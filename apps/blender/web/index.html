@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blender Studio</title>
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <main>
+    <h1 class="studio-title"><img src="./blender-logo.png" width="28" height="28" alt="">Blender Studio</h1>
+    <p id="status" role="status">Loading Blender Studio…</p>
+    <button id="connect" type="button" disabled>Choose Blender</button>
+    <button id="connect-project" type="button" disabled>Connect with project folder</button>
+    <button id="disconnect" type="button" disabled>Disconnect</button>
+    <fieldset id="portable-controls" hidden>
+      <legend>Portable Blender</legend>
+      <button id="install-portable" type="button" hidden>Download Blender</button>
+      <button id="cancel-portable" type="button" hidden>Cancel download</button>
+      <button id="connect-portable" type="button" hidden>Use portable Blender</button>
+      <button id="connect-portable-project" type="button" hidden>Use portable Blender with project folder</button>
+      <p id="portable-progress" role="status" hidden></p>
+    </fieldset>
+    <fieldset id="session-controls" hidden>
+      <legend>Blender session</legend>
+      <label for="mode">Mode</label>
+      <select id="mode">
+        <option value="background">Background</option>
+        <option value="gui">Blender window</option>
+      </select>
+      <button id="start" type="button">Start</button>
+      <button id="transfer" type="button">Switch mode</button>
+      <button id="checkpoint" type="button" hidden>Save checkpoint</button>
+      <button id="stop" type="button">Stop</button>
+      <button id="refresh" type="button">Refresh status</button>
+    </fieldset>
+    <fieldset id="scene-controls" hidden>
+      <legend>Scene</legend>
+      <button id="recover" type="button">Recover checkpoint</button>
+      <button id="new" type="button">New scene</button>
+      <button id="open" type="button">Open .blend</button>
+      <button id="save" type="button">Save Copy</button>
+      <button id="render" type="button">Render CPU preview</button>
+      <button id="render-gpu" type="button">Render GPU still</button>
+      <label for="agent-mode">Agent access</label>
+      <select id="agent-mode">
+        <option value="inspect">Inspect</option>
+        <option value="edit">Edit scene</option>
+        <option value="python">Full Python</option>
+      </select>
+    </fieldset>
+    <p id="job-status" role="status" hidden></p>
+    <button id="cancel-render" type="button" hidden>Cancel render</button>
+    <img id="preview" alt="Blender rendered preview" hidden>
+    <pre id="details" hidden></pre>
+  </main>
+  <script type="module" src="./studio.mjs"></script>
+</body>
+</html>

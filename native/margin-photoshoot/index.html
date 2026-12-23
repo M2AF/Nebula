@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Photoshoot</title>
+<link rel="stylesheet" href="photoshoot.css">
+<style id="theme"></style>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="ps-header">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><strong><span class="m">Margin </span><span class="p">Photoshoot</span></strong></div>
+  <div class="ps-file"><span id="doc-name"></span><span id="dirty-dot" class="dirty-dot" title="Not exported since the last change" hidden></span></div>
+  <div class="actions">
+    <button id="undo" class="icon" type="button" data-icon="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled></button>
+    <button id="redo" class="icon" type="button" data-icon="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled></button>
+    <button id="projects-btn" type="button" data-icon="folder" title="Projects (.mphoto)" aria-label="Projects" aria-pressed="false"><span class="label">Projects</span></button>
+    <button id="new" type="button" data-icon="plus" title="New blank design" aria-label="New"><span class="label">New</span></button>
+    <button id="open" type="button" data-icon="image" title="Open a photo or project (Ctrl+O)" aria-label="Open"><span class="label">Open</span></button>
+    <button id="save-project" type="button" data-icon="save" title="Save layered project (.mphoto, Ctrl+S)" aria-label="Save project" disabled><span class="label">Save</span></button>
+    <button id="export" class="primary" type="button" data-icon="download" title="Export (Ctrl+E)" aria-label="Export" disabled><span class="label">Export</span></button>
+    <button id="ps-minimize" class="icon host-button" type="button" data-icon="minus" title="Minimize Photoshoot (keep running)" aria-label="Minimize Photoshoot" hidden></button>
+    <button id="ps-expand" class="icon host-button" type="button" data-icon="expand" title="Expand Photoshoot" aria-label="Expand Photoshoot" hidden></button>
+    <button id="ps-close" class="icon host-button" type="button" data-icon="close" title="Close Photoshoot" aria-label="Close Photoshoot" hidden></button>
+  </div>
+</header>
+<nav id="tabs" class="ps-tabs" role="tablist" aria-label="Open designs" hidden></nav>
+<div class="ps-body">
+  <div id="tools" class="ps-tools" role="toolbar" aria-label="Tools" aria-orientation="vertical">
+    <button type="button" data-tool="move" data-icon="move" title="Move (V)" aria-label="Move tool"></button>
+    <button type="button" data-tool="crop" data-icon="crop" title="Crop (C)" aria-label="Crop tool"></button>
+    <button type="button" data-tool="brush" data-icon="brush" title="Brush (B)" aria-label="Brush tool"></button>
+    <button type="button" data-tool="eraser" data-icon="eraser" title="Eraser (E)" aria-label="Eraser tool"></button>
+    <button type="button" data-tool="text" data-icon="text" title="Text (T)" aria-label="Text tool"></button>
+    <button type="button" data-tool="eyedropper" data-icon="eyedropper" title="Eyedropper (I)" aria-label="Eyedropper tool"></button>
+    <span class="tool-sep" aria-hidden="true"></span>
+    <button type="button" data-tool="hand" data-icon="hand" title="Hand (H, or hold Space)" aria-label="Hand tool"></button>
+    <button type="button" data-tool="zoom" data-icon="zoom" title="Zoom (Z, Alt-click to zoom out)" aria-label="Zoom tool"></button>
+    <span class="tool-grow" aria-hidden="true"></span>
+    <button id="toggle-easy" type="button" data-icon="panel-left" title="Show or hide the edit panel" aria-label="Edit panel" aria-pressed="true"></button>
+    <button id="toggle-pro" type="button" data-icon="layers" title="Show or hide Layers and Properties" aria-label="Layers and properties" aria-pressed="true"></button>
+  </div>
+  <aside id="easy" class="ps-easy" aria-label="Edit panel">
+    <div class="ps-easy-tabs" role="tablist" aria-label="Edit panel sections">
+      <button type="button" role="tab" data-easy="edit" data-icon="sparkle">Edit</button>
+      <button type="button" role="tab" data-easy="adjust" data-icon="sliders">Adjust</button>
+      <button type="button" role="tab" data-easy="filters" data-icon="filters">Filters</button>
+      <button type="button" role="tab" data-easy="text" data-icon="text">Text</button>
+      <button type="button" role="tab" data-easy="elements" data-icon="shapes">Elements</button>
+      <button type="button" role="tab" data-easy="resize" data-icon="resize">Resize</button>
+    </div>
+    <div id="easy-body" class="ps-easy-body" role="tabpanel"></div>
+  </aside>
+  <section id="stage" class="ps-stage" aria-label="Canvas">
+    <div id="options" class="ps-options" aria-label="Tool options"></div>
+    <div class="ps-workarea">
+    <div id="viewport" class="ps-viewport">
+      <canvas id="view" aria-label="Design canvas" role="img"></canvas>
+      <div id="float-bar" class="ps-float" role="toolbar" aria-label="Selected layer" hidden></div>
+      <textarea id="text-edit" class="ps-text-edit" aria-label="Edit text" hidden spellcheck="true"></textarea>
+      <div id="start" class="ps-start">
+        <img src="logo.png" alt="" width="96" height="96">
+        <h1>Drop a photo to start</h1>
+        <p>Or open a photo or layered .mphoto project from your computer. You can also paste an image.</p>
+        <div class="ps-start-actions">
+          <button id="start-open" class="primary big" type="button" data-icon="image">Open a photo or project</button>
+          <button id="start-projects" class="big" type="button" data-icon="folder">View projects</button>
+        </div>
+        <h2>Start from a blank design</h2>
+        <div id="start-presets" class="ps-presets"></div>
+      </div>
+      <div id="projects-page" class="ps-projects" role="region" aria-label="Projects" hidden></div>
+      <div id="drop-hint" class="ps-drop" hidden><span>Drop to add</span></div>
+      <div id="busy" class="ps-busy" hidden><span class="spinner" aria-hidden="true"></span><span id="busy-text">Working…</span><button id="busy-stop" type="button">Stop</button></div>
+    </div>
+    <div id="pan-x" class="ps-pan ps-pan-x" tabindex="0" aria-label="Scroll canvas horizontally" aria-controls="view"><div></div></div>
+    <div id="pan-y" class="ps-pan ps-pan-y" tabindex="0" aria-label="Scroll canvas vertically" aria-controls="view"><div></div></div>
+    <div class="ps-pan-corner" aria-hidden="true"></div>
+    </div>
+    <div class="ps-statusbar">
+      <span id="doc-size"></span>
+      <span class="grow"></span>
+      <button id="zoom-out" class="icon" type="button" data-icon="minus" title="Zoom out (Ctrl+−)" aria-label="Zoom out"></button>
+      <button id="zoom-level" type="button" title="Fit on screen (Ctrl+0)">100%</button>
+      <button id="zoom-in" class="icon" type="button" data-icon="plus" title="Zoom in (Ctrl+=)" aria-label="Zoom in"></button>
+    </div>
+    <div id="toast" class="ps-toast" role="status" aria-live="polite"></div>
+  </section>
+  <aside id="pro" class="ps-pro" aria-label="Layers and properties">
+    <section class="ps-section" aria-labelledby="props-title"><h2 id="props-title">Properties</h2><div id="props"></div></section>
+    <section class="ps-section ps-layers-section" aria-labelledby="layers-title">
+      <h2 id="layers-title">Layers</h2>
+      <ol id="layers" class="ps-layers" aria-label="Layers, top first"></ol>
+      <div class="ps-layer-actions">
+        <button id="layer-up" class="icon" type="button" data-icon="up" title="Bring forward (Ctrl+])" aria-label="Bring forward"></button>
+        <button id="layer-down" class="icon" type="button" data-icon="down" title="Send backward (Ctrl+[)" aria-label="Send backward"></button>
+        <button id="layer-dup" class="icon" type="button" data-icon="copy" title="Duplicate (Ctrl+J)" aria-label="Duplicate layer"></button>
+        <button id="layer-del" class="icon" type="button" data-icon="trash" title="Delete (Del)" aria-label="Delete layer"></button>
+      </div>
+    </section>
+  </aside>
+</div>
+<dialog id="export-dialog" class="ps-dialog" aria-labelledby="export-title">
+  <div class="ps-form">
+    <h2 id="export-title">Export</h2>
+    <label>File name<input id="export-name" maxlength="120" required></label>
+    <div class="ps-seg" role="radiogroup" aria-label="Format">
+      <label><input type="radio" name="format" value="image/png" checked> PNG</label>
+      <label><input type="radio" name="format" value="image/jpeg"> JPEG</label>
+      <label><input type="radio" name="format" value="image/webp"> WebP</label>
+    </div>
+    <div id="export-more" class="ps-seg" role="radiogroup" aria-label="More formats, converted on this computer" hidden>
+      <label><input type="radio" name="format" value="image/tiff"> TIFF</label>
+      <label><input type="radio" name="format" value="image/bmp"> BMP</label>
+      <label><input type="radio" name="format" value="application/pdf"> PDF</label>
+    </div>
+    <label id="export-quality-row">Quality <output id="export-quality-value">92</output><input id="export-quality" type="range" min="40" max="100" value="92"></label>
+    <label>Size<select id="export-scale"><option value="1">Original</option><option value="0.5">50%</option><option value="2">200%</option></select></label>
+    <p id="export-note" class="note"></p>
+    <div class="ps-dialog-actions"><button type="button" data-close="cancel">Cancel</button><button id="export-go" class="primary" type="button" data-close="export">Export</button></div>
+  </div>
+</dialog>
+<dialog id="new-dialog" class="ps-dialog" aria-labelledby="new-title">
+  <div class="ps-form">
+    <h2 id="new-title">New design</h2>
+    <div id="new-presets" class="ps-presets compact"></div>
+    <div class="ps-row"><label>Width<input id="new-width" type="number" min="1" max="32767" value="1080"></label><label>Height<input id="new-height" type="number" min="1" max="32767" value="1080"></label></div>
+    <label>Background<select id="new-background"><option value="#ffffff">White</option><option value="#000000">Black</option><option value="">Transparent</option></select></label>
+    <div class="ps-dialog-actions"><button type="button" data-close="cancel">Cancel</button><button id="new-create" class="primary" type="button" data-close="create">Create</button></div>
+  </div>
+</dialog>
+<input id="file-input" type="file" accept="image/*" multiple hidden>
+</body>
+</html>

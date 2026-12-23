@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Word</title>
+<link rel="stylesheet" href="margin-word.css">
+<style id="theme"></style>
+<script type="module" src="margin-word.js"></script>
+</head>
+<body>
+<header class="mw-header">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><strong><span class="m">Margin </span><span class="w">Word</span></strong></div>
+  <div class="mw-file"><span id="doc-name">Starting…</span><span id="dirty-dot" class="dirty-dot" title="Unsaved changes" hidden></span><span id="job" class="job" role="status" aria-live="polite"></span></div>
+  <div class="actions">
+    <button id="new" type="button" data-icon="plus" title="New document" aria-label="New document" disabled><span class="label">New</span></button>
+    <button id="open" type="button" data-icon="folder" title="Open a document (Word, OpenDocument, RTF, HTML, Markdown, LaTeX or text)" aria-label="Open document" disabled><span class="label">Open</span></button>
+    <button id="save" type="button" data-icon="save" title="Save (Ctrl+S)" aria-label="Save document" disabled><span class="label">Save</span></button>
+    <button id="pdf" class="primary" type="button" data-icon="download" title="Export the document as PDF" aria-label="Export PDF" disabled><span class="label">PDF</span></button>
+    <button id="mw-minimize" class="icon host-button" type="button" data-icon="minimize" title="Minimize Margin Word (keep running)" aria-label="Minimize Margin Word" hidden></button>
+    <button id="mw-expand" class="icon host-button" type="button" data-icon="expand" title="Expand Margin Word" aria-label="Expand Margin Word" hidden></button>
+    <button id="mw-close" class="icon host-button" type="button" data-icon="close" title="Close Margin Word" aria-label="Close Margin Word" hidden></button>
+  </div>
+</header>
+<div class="mw-stage">
+  <canvas id="wordcraft_canvas" data-host="page"></canvas>
+  <div id="loading" class="loading" role="status">Loading the word processor…</div>
+</div>
+</body>
+</html>

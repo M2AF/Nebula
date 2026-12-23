@@ -1,0 +1,33 @@
+/* Margin Word: the Margin header around WordCraft's editor canvas. Surfaces follow the Nebula theme (sent by the host). The brand blue matches Logos/margin-word.png. */
+:root{color-scheme:dark;--bg:#111318;--surface:#1a1d24;--surface-2:#22262e;--line:#2e333c;--control-line:#454b55;--text:#eef1f5;--muted:#9aa3ad;
+  --mw:#1362ff;--mw-ink:#fff;--mw-text:color-mix(in srgb,#6f9bff,var(--text) 20%);font:13px/1.4 Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text)}
+body{display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;min-height:30px;white-space:nowrap}
+button:hover:not(:disabled){border-color:var(--control-line)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--mw-text);outline-offset:1px}
+button.primary{background:var(--mw);border-color:var(--mw);color:var(--mw-ink);font-weight:600}
+button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--mw),#fff 12%)}
+button.icon{padding:0;width:30px;justify-content:center}
+button svg{flex:none}
+.mw-header{flex:none;display:flex;align-items:center;gap:10px;padding:9px 12px;min-height:52px;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:none}
+.brand .mark{width:32px;height:26px;flex:none;background:var(--mw);mask-image:url(mark.png);mask-position:center;mask-repeat:no-repeat;mask-size:245% 208%}
+.brand strong{font-size:17px;letter-spacing:-.4px;white-space:nowrap}
+.brand strong .w{color:var(--mw-text)}
+.mw-file{flex:1;min-width:0;display:flex;align-items:center;gap:8px;color:var(--muted)}
+#doc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dirty-dot{width:7px;height:7px;border-radius:50%;background:var(--mw-text);flex:none}
+.job{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.job.error{color:#ff8a7a}
+.actions{display:flex;gap:5px;flex:none;align-items:center}
+.host-button{margin-left:2px}
+/* Narrow panes: icons only, names stay in the tooltips and accessible names. */
+@media (max-width:760px){.actions .label{display:none}.actions button:not(.icon){padding:0;width:30px;justify-content:center}.brand strong .m{display:none}}
+.mw-stage{position:relative;flex:1;min-height:0;background:#e6e6e6}
+#wordcraft_canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#4a4f57;pointer-events:none;white-space:pre-wrap;text-align:center;padding:24px}
+.loading.error{color:#b3261e;pointer-events:auto}
+.loading[hidden]{display:none}

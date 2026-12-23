@@ -1,0 +1,21 @@
+.model-presence { display: flex; align-items: center; gap: 8px; justify-self: start; min-width: 0; }
+.model-avatar { --glow: 57, 161, 255; position: relative; display: grid; place-items: center; width: 68px; height: 68px; isolation: isolate; }
+.model-avatar[data-family=qwen] { --glow: 148, 103, 255; }
+.model-avatar[data-family=muse] { --glow: 36, 132, 255; }
+.model-avatar::before { content: ''; position: absolute; inset: 10px; border-radius: 50%; z-index: -1; background: radial-gradient(circle, rgba(var(--glow), .3), transparent 72%); filter: blur(8px); opacity: .4; transition: opacity .4s ease; }
+.model-avatar img { display: block; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 52%; filter: drop-shadow(0 0 3px rgba(var(--glow), .2)); animation: model-breathe 6s ease-in-out infinite; }
+.model-avatar[data-state=thinking] img { animation: model-think 1.8s ease-in-out infinite; }
+.model-avatar[data-state=thinking]::before { animation: model-aura 1.8s ease-in-out infinite; }
+.model-avatar[data-state=loading] img { animation: model-breathe 2.6s ease-in-out infinite; opacity: .8; }
+.model-avatar[data-state=speaking] img { animation: model-speak 2.8s ease-in-out infinite; }
+.model-avatar[data-state=working]::before, .model-avatar[data-state=speaking]::before { opacity: .85; }
+.model-avatar[data-state=complete] img { animation: model-settle 1.8s ease-out; }
+.model-presence[data-dual=true] .model-avatar { width: 60px; height: 60px; }
+.model-presence[data-dual=true] .model-avatar:nth-child(2) img { animation-delay: -.55s; }
+@keyframes model-breathe { 0%,100% { transform: translateY(0) scale(.98); filter: drop-shadow(0 0 3px rgba(var(--glow), .18)); } 50% { transform: translateY(-1px) scale(1.015); filter: drop-shadow(0 0 7px rgba(var(--glow), .4)); } }
+@keyframes model-think { 0%,100% { transform: scale(.97); filter: brightness(1) drop-shadow(0 0 5px rgba(var(--glow), .5)); } 50% { transform: scale(1.045); filter: brightness(1.18) drop-shadow(0 0 13px rgba(var(--glow), .9)); } }
+@keyframes model-aura { 0%,100% { opacity: .4; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes model-speak { 0%,100% { transform: translateY(0); filter: brightness(1.08) drop-shadow(0 0 7px rgba(var(--glow), .55)); } 50% { transform: translateY(-1px); filter: brightness(1.15) drop-shadow(0 0 10px rgba(var(--glow), .7)); } }
+@keyframes model-settle { from { filter: brightness(1.3) drop-shadow(0 0 15px rgba(var(--glow), .9)); } to { filter: brightness(1) drop-shadow(0 0 3px rgba(var(--glow), .2)); } }
+@media (prefers-reduced-motion: reduce) { .model-avatar img, .model-avatar::before { animation: none !important; transition: none; } .model-avatar[data-state=thinking] img { filter: brightness(1.15) drop-shadow(0 0 10px rgba(var(--glow), .8)); } .model-avatar[data-state=thinking]::before { opacity: .9; } }
+@media (max-width: 850px) { .model-avatar { width: 52px; height: 52px; } .model-presence[data-dual=true] .model-avatar { width: 42px; height: 42px; } .model-presence { gap: 2px; } }
