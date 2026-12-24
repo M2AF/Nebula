@@ -83,6 +83,7 @@ app.whenReady().then(async () => {
   ipcMain.handle('photoshoot-list-projects', () => host.listProjects());
   ipcMain.handle('photoshoot-open-project', (_e, id) => host.openProject(id));
   ipcMain.handle('photoshoot-remove-project', (_e, id) => host.removeProject(id));
+  ipcMain.handle('photoshoot-font', (_e, req) => host.font(req));
   ipcMain.handle('photoshoot-remove-background', (_e, req) => host.removeBackground(req));
   ipcMain.handle('photoshoot-cancel-background', () => host.cancelBackground());
   const standaloneCss = standaloneDarkThemeCss +

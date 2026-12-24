@@ -1,0 +1,73 @@
+/* Font controls (js/fonts). Every rule is inside .mf-fonts; colours come from the editor's theme variables. */
+.mf-fonts{display:flex;flex-direction:column;gap:8px;min-width:0;border-radius:10px;font-size:13px}
+.mf-fonts.mf-drop{outline:2px dashed var(--ps-text,#a98bff);outline-offset:4px}
+.mf-fonts button{min-width:0}
+.mf-fonts .mf-file{display:none}
+.mf-fonts .mf-current{display:flex;justify-content:space-between;width:100%;min-height:44px;padding:6px 10px;background:var(--surface-2)}
+.mf-fonts .mf-current-name{overflow:hidden;text-overflow:ellipsis;font-size:19px;line-height:1.5}
+.mf-fonts .mf-current svg{transition:transform .15s}
+.mf-fonts .mf-current[aria-expanded=true]{border-color:var(--ps-line)}
+.mf-fonts .mf-current[aria-expanded=true] svg{transform:rotate(180deg)}
+.mf-fonts .mf-style{display:flex;align-items:flex-end;gap:8px}
+.mf-fonts .mf-weight{flex:1;min-width:0;display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.mf-fonts .mf-weight>span{display:flex;justify-content:space-between}
+.mf-fonts .mf-weight output{color:var(--text);font-variant-numeric:tabular-nums}
+.mf-fonts .mf-weight select{width:100%;min-height:30px;color:var(--text)}
+.mf-fonts .mf-weight input{min-height:24px}
+.mf-fonts .mf-italic{flex:none;width:34px;min-height:32px;padding:0;justify-content:center;font:italic 700 15px Georgia,serif}
+.mf-fonts [aria-pressed=true].mf-italic,.mf-fonts .mf-views [aria-pressed=true]{background:var(--ps-soft);border-color:var(--ps-line);color:var(--ps-text)}
+.mf-fonts .mf-notice{margin:0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.mf-fonts .mf-notice:empty{display:none}
+.mf-fonts .mf-notice.mf-error{color:color-mix(in srgb,#ff6b6b,var(--text) 25%)}
+.mf-fonts .mf-browser{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mf-fonts .mf-search{position:relative;display:block;color:var(--muted)}
+.mf-fonts .mf-search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);pointer-events:none}
+.mf-fonts .mf-search input{width:100%;min-height:34px;padding-left:32px;color:var(--text)}
+.mf-fonts .mf-views{display:flex;gap:3px}
+.mf-fonts .mf-views button{flex:1 1 auto;justify-content:center;padding:4px 5px;min-height:28px;font-size:12px;border-color:transparent;background:none}
+.mf-fonts .mf-views button:hover{background:var(--surface-2)}
+.mf-fonts .mf-cats[hidden],.mf-fonts .mf-cats:empty{display:none}
+.mf-fonts .mf-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.mf-fonts .mf-cat-grid button{justify-content:center;padding:4px 2px;min-height:34px;font-size:13px;overflow:hidden}
+.mf-fonts .mf-cat-grid [data-cat=streetwear]{font-size:11px}
+.mf-fonts .mf-cat-on{width:100%;background:var(--ps-soft);border-color:var(--ps-line);color:var(--ps-text)}
+.mf-fonts .mf-list{display:flex;flex-direction:column;gap:2px;max-height:min(46vh,440px);min-height:120px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px;padding:4px;scrollbar-width:thin;scrollbar-color:var(--control-line) transparent}
+.mf-fonts .mf-list h4{margin:10px 6px 4px;font-size:12px;font-weight:600;color:var(--muted)}
+.mf-fonts .mf-row{flex:none;display:flex;align-items:center;border-radius:8px;position:relative}
+.mf-fonts .mf-row:hover{background:var(--surface-2)}
+.mf-fonts .mf-pick{flex:1;display:grid;justify-items:stretch;gap:0;text-align:left;padding:5px 8px;min-height:54px;border-color:transparent;background:none}
+.mf-fonts .mf-pick[aria-pressed=true]{background:var(--ps-soft);border-color:var(--ps-line)}
+.mf-fonts .mf-pick:focus-visible{outline-offset:-2px}
+.mf-fonts .mf-sample{display:block;height:31px;font-size:21px;line-height:31px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.35;transition:opacity .15s}
+.mf-fonts .mf-ready .mf-sample{opacity:1}
+.mf-fonts .mf-web-name{font-size:15px;line-height:26px;overflow:hidden;text-overflow:ellipsis}
+.mf-fonts .mf-name{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;line-height:16px;color:var(--muted)}
+.mf-fonts .mf-name>span:first-child{overflow:hidden;text-overflow:ellipsis}
+.mf-fonts .mf-note{flex:none;display:inline-flex}
+.mf-fonts .mf-note svg{width:13px;height:13px}
+.mf-fonts .mf-star{flex:none;width:30px;min-height:32px;padding:0;justify-content:center;border-color:transparent;background:none;color:var(--muted)}
+.mf-fonts .mf-star:hover{color:var(--text)}
+.mf-fonts .mf-star[aria-pressed=true]{color:var(--ps-text)}
+.mf-fonts .mf-star[aria-pressed=true] svg{fill:currentColor}
+.mf-fonts .mf-star.mf-armed{width:auto;padding:0 6px;font-size:12px;color:#ff8080}
+.mf-fonts .mf-busy{opacity:.6}
+.mf-fonts .mf-more{flex:none;height:1px}
+.mf-fonts .mf-empty{margin:10px 8px;color:var(--muted)}
+.mf-fonts .mf-wide{flex:none;justify-content:center;margin:6px 4px}
+.mf-fonts .mf-missing{display:grid;gap:8px;padding:10px;border:1px solid color-mix(in srgb,#e0a030,var(--line) 45%);border-radius:10px;background:color-mix(in srgb,#e0a030,var(--surface) 90%)}
+.mf-fonts .mf-missing p{display:flex;gap:7px;margin:0;overflow-wrap:anywhere}
+.mf-fonts .mf-missing p>span{min-width:0}
+.mf-fonts .mf-missing svg{flex:none;color:#e9b454;margin-top:1px}
+.mf-fonts .mf-actions{display:flex;flex-wrap:wrap;gap:5px}
+.mf-fonts .mf-label{font-size:12px;color:var(--muted)}
+.mf-fonts .mf-details{border-top:1px solid var(--line);padding-top:8px}
+.mf-fonts .mf-details summary{cursor:pointer;color:var(--muted);font-size:12px;border-radius:5px}
+.mf-fonts .mf-details summary:focus-visible{outline:2px solid var(--ps-text);outline-offset:2px}
+.mf-fonts .mf-details p{margin:6px 0 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.mf-fonts .mf-pairs{display:grid;gap:10px;margin-top:8px}
+.mf-fonts .mf-pair{display:grid;gap:4px}
+.mf-fonts .mf-pair button{justify-content:space-between;width:100%}
+.mf-fonts .mf-pair button[aria-pressed=true]{border-color:var(--ps-line);background:var(--ps-soft)}
+.mf-fonts .mf-pair-sample{overflow:hidden;text-overflow:ellipsis;font-size:18px;line-height:28px}
+.mf-fonts .mf-pair small{flex:none;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.mf-fonts *{transition:none!important}}

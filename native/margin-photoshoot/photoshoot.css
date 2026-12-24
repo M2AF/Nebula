@@ -198,7 +198,7 @@ button.big{padding:10px 20px;font-size:15px;border-radius:10px}
   .ps-easy{position:absolute;left:46px;top:0;bottom:0;z-index:8;box-shadow:10px 0 30px #0007}
   .brand strong{font-size:15px}
 }
-@media (max-width:440px){.ps-file{display:none}.brand strong{display:none}.ps-header{gap:6px;padding:9px 8px}.actions{gap:3px}}
+@media (max-width:440px){.ps-file{display:none}.brand strong{display:none}.ps-header{gap:4px;padding:9px 6px}.actions{gap:2px}}
 
 /* Floating bar above the selected layer (Canva-style): colour, effects, transparency and quick layer actions. */
 .ps-float{position:absolute;z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;transform:translateX(-50%)}
@@ -215,23 +215,12 @@ button.big{padding:10px 20px;font-size:15px;border-radius:10px}
 .ps-float .pop input[type=range]{width:150px}
 .ps-float.below{flex-direction:column-reverse}
 
-/* Alpha-aware colour picker (swatch over checkerboard + 0–100% alpha slider) */
-.alpha-color{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;font-size:12px;color:var(--muted)}
-.alpha-color-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.alpha-color-head output{font-variant-numeric:tabular-nums;font-size:11px;color:var(--text)}
-.alpha-color-row{display:flex;align-items:center;gap:8px}
-.alpha-swatch{position:relative;width:34px;height:28px;border-radius:7px;border:1px solid var(--control-line);flex:none;overflow:hidden;background:repeating-conic-gradient(#8886 0 25%,#fff2 0 50%) 0 0/8px 8px;cursor:pointer}
-.alpha-swatch-fill{position:absolute;inset:0;pointer-events:none}
-.alpha-swatch input[type=color]{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0;cursor:pointer;border:0;padding:0}
-.alpha-range-wrap{flex:1;min-width:0;display:flex;align-items:center;height:18px;border-radius:999px;padding:0 2px;border:1px solid var(--line);background-image:linear-gradient(to right,transparent,var(--alpha-rgb,#5e18ea)),repeating-conic-gradient(#8886 0 25%,#fff2 0 50%);background-size:100% 100%,8px 8px}
-.alpha-range-wrap input[type=range]{width:100%;height:14px;margin:0;background:transparent;accent-color:#fff;cursor:pointer}
 
 /* Smart colour panel */
 .color-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .color-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .color-row .from{width:26px;height:26px;border-radius:50%;border:1px solid var(--control-line);flex:none;position:relative;overflow:hidden;background:repeating-conic-gradient(#8886 0 25%,#fff2 0 50%) 0 0/8px 8px}
 .color-row .from::after{content:'';position:absolute;inset:0;background:var(--chip-color,transparent)}
-.color-row input[type=color]{width:44px;height:28px;padding:2px;flex:none}
 .color-row .share{margin-left:auto;font-variant-numeric:tabular-nums}
 .ps-float[hidden]{display:none}
 

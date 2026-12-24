@@ -1,0 +1,809 @@
+{
+  "category": "arrows-lines",
+  "name": "Arrows & Lines",
+  "items": [
+    {
+      "id": "arr-thin-right",
+      "name": "Thin right arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "right",
+        "next",
+        "line"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Thin right arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M12 50 L84 50 M62 28 L86 50 L62 72",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-thin-left",
+      "name": "Thin left arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "left",
+        "back",
+        "line"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Thin left arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M88 50 L16 50 M38 28 L14 50 L38 72",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-thin-up",
+      "name": "Thin up arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "up",
+        "top",
+        "north"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Thin up arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 88 L50 16 M28 38 L50 14 L72 38",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-thin-down",
+      "name": "Thin down arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "down",
+        "bottom",
+        "south"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Thin down arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 12 L50 84 M28 62 L50 86 L72 62",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-double-horiz",
+      "name": "Double arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "double",
+        "bidirectional",
+        "width"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Double arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M16 50 L84 50 M32 34 L14 50 L32 66 M68 34 L86 50 L68 66",
+            "fill": "none",
+            "stroke": "#a78bfa",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-diag-ne",
+      "name": "Diagonal up-right",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "diagonal",
+        "growth",
+        "external",
+        "link"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Diagonal up-right",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M20 80 L78 22 M44 20 L80 20 L80 56",
+            "fill": "none",
+            "stroke": "#34d399",
+            "strokeWidth": 7,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-curved-right",
+      "name": "Curved arc arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "curved",
+        "arc",
+        "callout",
+        "swoosh"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Curved arc arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M14 76 C24 30 58 24 84 36 M68 20 L86 37 L64 46",
+            "fill": "none",
+            "stroke": "#fbbf24",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-curved-down",
+      "name": "Curved drop arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "curved",
+        "down",
+        "point",
+        "callout"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Curved drop arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M22 18 C62 18 76 44 72 82 M56 66 L72 84 L86 66",
+            "fill": "none",
+            "stroke": "#f472b6",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-loop",
+      "name": "Loop-de-loop arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "loop",
+        "handdrawn",
+        "playful",
+        "swoosh"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Loop-de-loop arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M12 72 C24 72 48 64 50 44 C52 28 36 24 34 38 C32 54 62 56 86 30 M70 28 L88 28 L84 46",
+            "fill": "none",
+            "stroke": "#c084fc",
+            "strokeWidth": 5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-u-turn",
+      "name": "U-Turn arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "uturn",
+        "return",
+        "undo",
+        "back"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "U-Turn arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M78 78 L36 78 C20 78 16 64 16 52 C16 38 24 26 42 26 L82 26 M66 12 L84 26 L66 40",
+            "fill": "none",
+            "stroke": "#38bdf8",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-elbow",
+      "name": "Elbow connector",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "elbow",
+        "step",
+        "flow",
+        "diagram"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Elbow connector",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M14 24 L50 24 L50 76 L84 76 M70 62 L86 76 L70 90",
+            "fill": "none",
+            "stroke": "#818cf8",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-chevron-triple",
+      "name": "Triple chevrons",
+      "category": "arrows-lines",
+      "keywords": [
+        "chevron",
+        "fast",
+        "forward",
+        "arrows"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Triple chevrons",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M16 24 L40 50 L16 76 M42 24 L66 50 L42 76 M68 24 L92 50 L68 76",
+            "fill": "none",
+            "stroke": "#a855f7",
+            "strokeWidth": 7,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-block-up",
+      "name": "Block up arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "block",
+        "bold",
+        "upload",
+        "up"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Block up arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 10 L88 48 L66 48 L66 90 L34 90 L34 48 L12 48 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-block-curved",
+      "name": "Bold curved arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "arrow",
+        "bold",
+        "curved",
+        "share",
+        "forward"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Bold curved arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M14 78 C16 42 36 28 60 28 L60 12 L90 38 L60 64 L60 48 C42 48 28 56 14 78 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-cycle",
+      "name": "Cycle arrows",
+      "category": "arrows-lines",
+      "keywords": [
+        "cycle",
+        "refresh",
+        "sync",
+        "loop",
+        "arrows"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Cycle arrows",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M22 44 C26 24 44 14 64 18 C74 20 82 28 84 36 M70 34 L86 38 L86 22",
+            "fill": "none",
+            "stroke": "#34d399",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M78 56 C74 76 56 86 36 82 C26 80 18 72 16 64 M30 66 L14 62 L14 78",
+            "fill": "none",
+            "stroke": "#38bdf8",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-split",
+      "name": "Branching arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "branch",
+        "split",
+        "fork",
+        "flow",
+        "diagram"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Branching arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M14 50 L46 50 L78 24 M46 50 L78 76 M64 20 L82 22 L76 38 M64 80 L82 78 L76 62",
+            "fill": "none",
+            "stroke": "#fbbf24",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-expand",
+      "name": "Expand 4-way",
+      "category": "arrows-lines",
+      "keywords": [
+        "expand",
+        "resize",
+        "fullscreen",
+        "arrows"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Expand 4-way",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M14 14 L38 38 M14 34 L14 14 L34 14 M86 14 L62 38 M66 14 L86 14 L86 34 M14 86 L38 62 M14 66 L14 86 L34 86 M86 86 L62 62 M66 86 L86 86 L86 66",
+            "fill": "none",
+            "stroke": "#c084fc",
+            "strokeWidth": 5.5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-target-dart",
+      "name": "Dart arrow",
+      "category": "arrows-lines",
+      "keywords": [
+        "dart",
+        "pointer",
+        "cursor",
+        "arrow"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Dart arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M14 16 L88 50 L14 84 L30 50 Z",
+            "fill": "#f97316",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-curly-brace-l",
+      "name": "Left curly brace",
+      "category": "arrows-lines",
+      "keywords": [
+        "brace",
+        "bracket",
+        "curly",
+        "group",
+        "line"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Left curly brace",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M66 10 C48 10 46 20 46 32 C46 44 40 50 28 50 C40 50 46 56 46 68 C46 80 48 90 66 90",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-curly-brace-r",
+      "name": "Right curly brace",
+      "category": "arrows-lines",
+      "keywords": [
+        "brace",
+        "bracket",
+        "curly",
+        "group",
+        "line"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Right curly brace",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M34 10 C52 10 54 20 54 32 C54 44 60 50 72 50 C60 50 54 56 54 68 C54 80 52 90 34 90",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-dashed-line",
+      "name": "Dashed connector",
+      "category": "arrows-lines",
+      "keywords": [
+        "dashed",
+        "line",
+        "connector",
+        "dot"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Dashed connector",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M8 50 L20 50 M30 50 L42 50 M52 50 L64 50 M74 50 L86 50",
+            "fill": "none",
+            "stroke": "#94a3b8",
+            "strokeWidth": 5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M92 45 C94.76 45 97 47.24 97 50 C97 52.76 94.76 55 92 55 C89.24 55 87 52.76 87 50 C87 47.24 89.24 45 92 45 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-callout-line",
+      "name": "Callout pointer",
+      "category": "arrows-lines",
+      "keywords": [
+        "callout",
+        "annotation",
+        "leader",
+        "line"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Callout pointer",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M18 71 C21.87 71 25 74.13 25 78 C25 81.87 21.87 85 18 85 C14.13 85 11 81.87 11 78 C11 74.13 14.13 71 18 71 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M22 72 L46 34 L90 34",
+            "fill": "none",
+            "stroke": "#ec4899",
+            "strokeWidth": 5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-squiggle",
+      "name": "Hand-drawn underline",
+      "category": "arrows-lines",
+      "keywords": [
+        "underline",
+        "squiggle",
+        "brush",
+        "accent",
+        "line"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Hand-drawn underline",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M8 62 C26 42 42 74 62 52 C74 38 84 44 92 48",
+            "fill": "none",
+            "stroke": "#fbbf24",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arr-spiral",
+      "name": "Spiral flourish",
+      "category": "arrows-lines",
+      "keywords": [
+        "spiral",
+        "swirl",
+        "curl",
+        "line",
+        "playful"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Spiral flourish",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 50 C50 42 60 42 60 50 C60 62 40 64 38 50 C36 30 68 26 72 50 C76 76 28 82 22 50 C18 24 44 10 68 14",
+            "fill": "none",
+            "stroke": "#a78bfa",
+            "strokeWidth": 4.5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "category": "dividers",
+  "name": "Dividers",
+  "items": [
+    {
+      "id": "div-diamond",
+      "name": "Diamond divider",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "diamond",
+        "line",
+        "separator",
+        "elegant"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Diamond divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 20 L66 20 M94 20 L152 20",
+            "fill": "none",
+            "stroke": "#c084fc",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M80 8 L92 20 L80 32 L68 20 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-triple-dot",
+      "name": "Triple dot divider",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "dots",
+        "minimal",
+        "separator"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Triple dot divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M10 20 L58 20 M102 20 L150 20",
+            "fill": "none",
+            "stroke": "#94a3b8",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M70 16.5 C71.93 16.5 73.5 18.07 73.5 20 C73.5 21.93 71.93 23.5 70 23.5 C68.07 23.5 66.5 21.93 66.5 20 C66.5 18.07 68.07 16.5 70 16.5 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M80 15 C82.76 15 85 17.24 85 20 C85 22.76 82.76 25 80 25 C77.24 25 75 22.76 75 20 C75 17.24 77.24 15 80 15 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M90 16.5 C91.93 16.5 93.5 18.07 93.5 20 C93.5 21.93 91.93 23.5 90 23.5 C88.07 23.5 86.5 21.93 86.5 20 C86.5 18.07 88.07 16.5 90 16.5 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-star",
+      "name": "Star divider",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "star",
+        "sparkle",
+        "separator"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Star divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 20 L62 20 M98 20 L152 20",
+            "fill": "none",
+            "stroke": "#fbbf24",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M80 7 L83.23 15.55 L92.36 15.98 L85.23 21.7 L87.64 30.52 L80 25.5 L72.36 30.52 L74.77 21.7 L67.64 15.98 L76.77 15.55 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-wave",
+      "name": "Sine wave divider",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "wave",
+        "curve",
+        "wavy",
+        "line"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Sine wave divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 20 Q20 6 32 20 Q44 34 56 20 Q68 6 80 20 Q92 34 104 20 Q116 6 128 20 Q140 34 152 20",
+            "fill": "none",
+            "stroke": "#38bdf8",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-zigzag",
+      "name": "Zigzag divider",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "zigzag",
+        "chevron",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Zigzag divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 26 L20 14 L32 26 L44 14 L56 26 L68 14 L80 26 L92 14 L104 26 L116 14 L128 26 L140 14 L152 26",
+            "fill": "none",
+            "stroke": "#f472b6",
+            "strokeWidth": 3.5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-tapered",
+      "name": "Tapered rule",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "tapered",
+        "elegant",
+        "classic",
+        "line"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Tapered rule",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 20 L80 15 L152 20 L80 25 Z",
+            "fill": "#e2e8f0",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-double-bar",
+      "name": "Double rule",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "double",
+        "editorial",
+        "bar"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Double rule",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 14 L152 14",
+            "fill": "none",
+            "stroke": "#a78bfa",
+            "strokeWidth": 3.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M24 24 L136 24",
+            "fill": "none",
+            "stroke": "#6366f1",
+            "strokeWidth": 2,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-leaf",
+      "name": "Botanical divider",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "leaf",
+        "floral",
+        "nature",
+        "wedding"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Botanical divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M10 20 L62 20 M98 20 L150 20",
+            "fill": "none",
+            "stroke": "#34d399",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M80 20 C72 10 62 10 58 20 C62 30 72 30 80 20 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M80 20 C88 10 98 10 102 20 C98 30 88 30 80 20 Z",
+            "fill": "#34d399",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-heart",
+      "name": "Heart divider",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "heart",
+        "love",
+        "wedding",
+        "separator"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Heart divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 20 L64 20 M96 20 L152 20",
+            "fill": "none",
+            "stroke": "#f472b6",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M80 31 C78 29 68 22 68 16 C68 12 71 9 75 9 C77 9 79 11 80 13 C81 11 83 9 85 9 C89 9 92 12 92 16 C92 22 82 29 80 31 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-art-deco",
+      "name": "Art Deco divider",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "deco",
+        "vintage",
+        "luxury",
+        "gold"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Art Deco divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 20 L54 20 M106 20 L152 20",
+            "fill": "none",
+            "stroke": "#fbbf24",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M54 20 L66 12 L94 12 L106 20 L94 28 L66 28 Z",
+            "fill": "none",
+            "stroke": "#fbbf24",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M72 20 L80 14 L88 20 L80 26 Z",
+            "fill": "#fde68a",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-arrows",
+      "name": "Opposing arrows",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "arrows",
+        "pointer",
+        "separator"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Opposing arrows",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M14 20 L146 20",
+            "fill": "none",
+            "stroke": "#8b5cf6",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M8 20 L20 12 L20 28 Z",
+            "fill": "#8b5cf6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M152 20 L140 12 L140 28 Z",
+            "fill": "#8b5cf6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-swirl",
+      "name": "Flourish swirl",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "flourish",
+        "ornament",
+        "swirl",
+        "vintage"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Flourish swirl",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M10 20 C28 20 34 8 50 12 C62 15 64 28 80 20 C96 12 98 25 110 28 C126 32 132 20 150 20",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M80 16 C82.21 16 84 17.79 84 20 C84 22.21 82.21 24 80 24 C77.79 24 76 22.21 76 20 C76 17.79 77.79 16 80 16 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-dotted-fade",
+      "name": "Dotted fade",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "dots",
+        "dotted",
+        "fade",
+        "modern"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Dotted fade",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M16 18 C17.1 18 18 18.9 18 20 C18 21.1 17.1 22 16 22 C14.9 22 14 21.1 14 20 C14 18.9 14.9 18 16 18 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M32 17 C33.66 17 35 18.34 35 20 C35 21.66 33.66 23 32 23 C30.34 23 29 21.66 29 20 C29 18.34 30.34 17 32 17 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 16 C52.21 16 54 17.79 54 20 C54 22.21 52.21 24 50 24 C47.79 24 46 22.21 46 20 C46 17.79 47.79 16 50 16 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M70 15 C72.76 15 75 17.24 75 20 C75 22.76 72.76 25 70 25 C67.24 25 65 22.76 65 20 C65 17.24 67.24 15 70 15 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M90 15 C92.76 15 95 17.24 95 20 C95 22.76 92.76 25 90 25 C87.24 25 85 22.76 85 20 C85 17.24 87.24 15 90 15 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M110 16 C112.21 16 114 17.79 114 20 C114 22.21 112.21 24 110 24 C107.79 24 106 22.21 106 20 C106 17.79 107.79 16 110 16 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M128 17 C129.66 17 131 18.34 131 20 C131 21.66 129.66 23 128 23 C126.34 23 125 21.66 125 20 C125 18.34 126.34 17 128 17 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M144 18 C145.1 18 146 18.9 146 20 C146 21.1 145.1 22 144 22 C142.9 22 142 21.1 142 20 C142 18.9 142.9 18 144 18 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "div-brush",
+      "name": "Brush stroke",
+      "category": "dividers",
+      "keywords": [
+        "divider",
+        "brush",
+        "paint",
+        "underline",
+        "stroke"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Brush stroke",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M10 24 C40 12 110 10 150 18 C148 24 142 26 134 25 C98 20 44 22 14 29 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    }
+  ]
+}

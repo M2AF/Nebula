@@ -1,3 +1,4 @@
+import {validGradient} from './paint/gradient.js';
 // Margin Photoshoot document model: plain JSON documents, immutable bitmap assets referenced by id, and
 // snapshot undo history. Nothing here touches the DOM, so the same rules run in the editor and in node tests.
 // Transform/crop helpers are ported from AfterGlow's editor geometry.
@@ -115,13 +116,17 @@ export const selectedLayer = doc => findLayer(doc, doc?.selected);
 /** Assets every layer of the document still uses, for recovery storage and cleanup. */
 export function usedAssets(doc) {
   const out = new Set();
-  for (const layer of doc.layers) { if (layer.asset) out.add(layer.asset); if (layer.mask) out.add(layer.mask); }
+  for (const layer of doc.layers) { if (layer.asset) out.add(layer.asset); if (layer.mask) out.add(layer.mask); if (layer.textureAsset) out.add(layer.textureAsset); }
   return out;
 }
 
 export function updateLayer(doc, id, patch) {
   const layer = findLayer(doc, id); if (!layer) return doc;
   const next = {...layer, ...patch};
+  for (const field of ['color','fill','stroke']) {
+    if (field in patch && !(field+'Gradient' in patch)) delete next[field+'Gradient'];
+  }
+  if ('color' in patch && !('textureAsset' in patch)) delete next.textureAsset;
   if (patch.crop) next.crop = normalizeCrop({...layer.crop, ...patch.crop});
   if (patch.adjust) next.adjust = normalizeAdjust({...layer.adjust, ...patch.adjust});
   if ('colorMap' in patch) next.colorMap = normalizeColorMap(patch.colorMap);
@@ -469,29 +474,49 @@ export function formatHexAlpha(hex6, alpha = 1) {
   return byte >= 255 ? base : base + byte.toString(16).padStart(2, '0');
 }
 
-/** Flat colours used by text, shapes and the background, most used first. */
-export function designColors(doc) {
-  const counts = new Map(), add = color => { if (HEX_COLOR.test(color || '')) { const c = color.toLowerCase(); counts.set(c, (counts.get(c) || 0) + 1); } };
-  add(doc.background);
-  for (const layer of doc.layers) { if (layer.type === 'text') add(layer.color); if (layer.type === 'shape') { add(layer.fill); if (layer.strokeWidth > 0) add(layer.stroke); } }
-  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([color, uses]) => ({color, uses}));
+// Both listing and replacement walk the same paints, including individual stops.
+function mapPaints(item, keys, visit) {
+  const result = {...item};
+  for (const key of keys) {
+    const g = item[key+'Gradient'];
+    if (validGradient(g)) {
+      const stops = g.stops.map(stop => ({...stop,color:visit(stop.color)}));
+      result[key+'Gradient'] = {...g,stops};
+      result[key] = stops[0].color;
+    } else if (item[key]) result[key] = visit(item[key]);
+  }
+  return result;
 }
-/** Replace one flat colour everywhere in the design (text, shape fill/outline, background). Locked layers are kept. */
+function mapLayerColors(layer,visit) {
+  if (layer.type === 'text') {
+    const result = mapPaints(layer,['color'],visit);
+    if (layer.effects) result.effects = mapPaints(layer.effects,['edge','outer','glowColor','depthColor','shadowColor'],visit);
+    return result;
+  }
+  if (layer.type === 'shape') return mapPaints(layer,layer.strokeWidth>0 ? ['fill','stroke'] : ['fill'],visit);
+  if (layer.type === 'vector') return {...layer,vector:{...layer.vector,
+    paths:layer.vector.paths.map(p => mapPaints(p,['fill','stroke'],visit))}};
+  return layer;
+}
+export function designColors(doc) {
+  const counts = new Map();
+  function count(color) {
+    if (HEX_COLOR.test(color || '')) {
+      const c = color.toLowerCase();
+      counts.set(c,(counts.get(c)||0)+1);
+    }
+    return color;
+  }
+  mapPaints(doc,['background'],count);
+  for (const layer of doc.layers) mapLayerColors(layer,count);
+  return [...counts].sort((a,b)=>b[1]-a[1]).map(([color,uses])=>({color,uses}));
+}
 export function replaceDesignColor(doc, from, to) {
   if (!HEX_COLOR.test(from || '') || !HEX_COLOR.test(to || '')) return doc;
-  const f = from.toLowerCase(), same = c => typeof c === 'string' && c.toLowerCase() === f;
-  const layers = doc.layers.map(layer => {
-    if (layer.locked) return layer;
-    if (layer.type === 'text' && same(layer.color)) return {...layer, color: to};
-    if (layer.type === 'shape' && (same(layer.fill) || same(layer.stroke))) return {...layer, ...(same(layer.fill) ? {fill: to} : {}), ...(same(layer.stroke) ? {stroke: to} : {})};
-    return layer;
-  });
-  return {...doc, background: same(doc.background) ? to : doc.background, layers};
+  const swap = c => typeof c === 'string' && c.toLowerCase() === from.toLowerCase() ? to : c;
+  return {...mapPaints(doc,['background'],swap),layers:doc.layers.map(l=>l.locked ? l : mapLayerColors(l,swap))};
 }
 
-// ----- History -----
-
-/** Snapshot undo/redo. Documents are immutable values, so a snapshot is just a reference. */
 export class History {
   constructor(doc, limit = HISTORY_LIMIT) { this.past = []; this.future = []; this.present = doc; this.limit = limit; this.saved = doc; }
   push(doc) {

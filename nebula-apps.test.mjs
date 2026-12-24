@@ -56,3 +56,29 @@ test('GitHub catalog selects newest stable app assets only; download is verified
     assert.equal((await appStatuses(root,key))[1].pending,null);
   }finally{await rm(root,{recursive:true,force:true});}
 });
+
+test('add-on packages hide the Windows user name without changing any file length',async()=>{
+  const {hideUserName}=await import('./nebula-apps-build.mjs');
+  const before=Buffer.from('\0C:\\Users\\sam\\.cargo C:/Users/sam/x C:\\\\Users\\\\sam\\\\y Users\\samples\0');
+  const after=hideUserName(before,'sam');
+  assert.equal(after.length,before.length);assert.equal(after.toString(),'\0C:\\Users\\xxx\\.cargo C:/Users/xxx/x C:\\\\Users\\\\xxx\\\\y Users\\samples\0');
+});
+
+test('signed Photoshoot bundle contains the offline libraries and serves only renderer resources',async()=>{
+  const {collectAppFiles}=await import('./nebula-apps-build.mjs');
+  const {photoshootAssets,photoshootOrigin}=await import('./photoshoot-protocol.mjs');
+  const root=await mkdtemp(join(tmpdir(),'nebula-photoshoot-package-'));
+  try {
+    const id='margin-photoshoot',files=await collectAppFiles(id);
+    await installAppPackage({root,text:fixture({id,files}),publicKey:key});
+    const assets=await photoshootAssets(appPaths(root,id).app);
+    const asset=name=>assets.get(photoshootOrigin+'/'+name);
+    for(const name of ['js/fonts/index.js','js/elements/index.js','js/text-effects/render.js','js/paint/panel.js',
+      'assets/fonts/files/lobster-latin-400-normal.woff2','assets/elements/manifest.json.js','assets/elements/shapes.json.js']) {
+      assert.ok(asset(name)?.[0].length,name);
+    }
+    assert.match(asset('assets/elements/manifest.json.js')[1],/javascript/);
+    assert.equal(asset('js/fonts/host.mjs'),undefined);
+    assert.equal(asset('package.json'),undefined);
+  } finally {await rm(root,{recursive:true,force:true});}
+});

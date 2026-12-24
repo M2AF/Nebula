@@ -15,9 +15,19 @@ export async function photoshootAssets(root) {
       const path = join(dir, entry.name), info = await lstat(path);
       if (info.isSymbolicLink()) continue;
       if (info.isDirectory()) { await walk(path); continue; }
+      const localPath = relative(base, path).split(sep).join('/');
+      const catalogue = /^assets\/elements\/[a-z0-9_-]+[.]json$/i.test(localPath);
+      // Electron treats JSON imports as connections. Expose only the shipped
+      // catalogue as quoted data modules so the frame can keep connect-src none.
+      if (catalogue && info.isFile()) {
+        const data = await readFile(path, 'utf8');
+        const module = 'export default JSON.parse(' + JSON.stringify(data) + ');';
+        assets.set(photoshootOrigin + '/' + localPath + '.js', [Buffer.from(module), types['.js']]);
+        continue;
+      }
       const type = types[extname(entry.name).toLowerCase()];
       if (!info.isFile() || !type) continue;
-      assets.set(photoshootOrigin + '/' + relative(base, path).split(sep).join('/'), [await readFile(path), type]);
+      assets.set(photoshootOrigin + '/' + localPath, [await readFile(path), type]);
     }
   }
   await walk(base);

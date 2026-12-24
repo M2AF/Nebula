@@ -1,0 +1,536 @@
+{
+  "category": "speech-bubbles",
+  "name": "Speech Bubbles",
+  "items": [
+    {
+      "id": "sb-rounded",
+      "name": "Rounded speech",
+      "category": "speech-bubbles",
+      "keywords": [
+        "speech",
+        "bubble",
+        "chat",
+        "talk",
+        "callout"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Rounded speech",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M20 16 L80 16 C87 16 92 21 92 28 L92 60 C92 67 87 72 80 72 L40 72 L20 88 L26 72 L20 72 C13 72 8 67 8 60 L8 28 C8 21 13 16 20 16 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-oval",
+      "name": "Oval speech",
+      "category": "speech-bubbles",
+      "keywords": [
+        "speech",
+        "oval",
+        "comic",
+        "talk",
+        "bubble"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Oval speech",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 14 C75 14 92 28 92 45 C92 62 75 76 50 76 C42 76 35 75 29 72 L12 86 L19 66 C12 60 8 53 8 45 C8 28 25 14 50 14 Z",
+            "fill": "#6366f1",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-thought",
+      "name": "Thought cloud",
+      "category": "speech-bubbles",
+      "keywords": [
+        "thought",
+        "cloud",
+        "dream",
+        "idea",
+        "bubble"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Thought cloud",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M30 62 C18 62 12 54 12 44 C12 36 18 30 25 29 C28 19 37 14 48 14 C59 14 68 20 71 29 C81 29 88 36 88 46 C88 55 81 62 70 62 Z",
+            "fill": "#a78bfa",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M30 69 C33.31 69 36 71.69 36 75 C36 78.31 33.31 81 30 81 C26.69 81 24 78.31 24 75 C24 71.69 26.69 69 30 69 Z",
+            "fill": "#a78bfa",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M18 82 C20.21 82 22 83.79 22 86 C22 88.21 20.21 90 18 90 C15.79 90 14 88.21 14 86 C14 83.79 15.79 82 18 82 Z",
+            "fill": "#a78bfa",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-shout",
+      "name": "Comic shout",
+      "category": "speech-bubbles",
+      "keywords": [
+        "shout",
+        "burst",
+        "comic",
+        "boom",
+        "exclamation"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Comic shout",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 2 L58.45 19.22 L74.87 9.3 L72.67 28.35 L91.84 28.89 L79.69 43.73 L95.53 54.55 L77.29 60.46 L84.76 78.12 L66.22 73.24 L62.96 92.14 L50 78 L37.04 92.14 L33.78 73.24 L15.24 78.12 L22.71 60.46 L4.47 54.55 L20.31 43.73 L8.16 28.89 L27.33 28.35 L25.13 9.3 L41.55 19.22 Z",
+            "fill": "#f59e0b",
+            "stroke": "#1e1b4b",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-square-sharp",
+      "name": "Sharp callout",
+      "category": "speech-bubbles",
+      "keywords": [
+        "callout",
+        "square",
+        "tooltip",
+        "box",
+        "speech"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Sharp callout",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M10 14 L90 14 L90 70 L42 70 L24 88 L24 70 L10 70 Z",
+            "fill": "#8b5cf6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-pill-right",
+      "name": "Right chat pill",
+      "category": "speech-bubbles",
+      "keywords": [
+        "chat",
+        "message",
+        "sms",
+        "pill",
+        "bubble"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Right chat pill",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M26 22 L74 22 C85 22 92 31 92 44 C92 57 85 66 74 66 L74 82 L58 66 L26 66 C15 66 8 57 8 44 C8 31 15 22 26 22 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-outline",
+      "name": "Outline speech",
+      "category": "speech-bubbles",
+      "keywords": [
+        "speech",
+        "outline",
+        "line",
+        "minimal",
+        "chat"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Outline speech",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M20 18 L80 18 C86 18 90 22 90 28 L90 58 C90 64 86 68 80 68 L38 68 L22 84 L26 68 L20 68 C14 68 10 64 10 58 L10 28 C10 22 14 18 20 18 Z",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-double-chat",
+      "name": "Double chat",
+      "category": "speech-bubbles",
+      "keywords": [
+        "chat",
+        "conversation",
+        "dialogue",
+        "messages"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Double chat",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M16 14 L64 14 C69 14 72 17 72 22 L72 44 C72 49 69 52 64 52 L28 52 L16 62 L20 52 L16 52 C11 52 8 49 8 44 L8 22 C8 17 11 14 16 14 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M36 42 L84 42 C89 42 92 45 92 50 L92 72 C92 77 89 80 84 80 L80 80 L84 90 L72 80 L36 80 C31 80 28 77 28 72 L28 50 C28 45 31 42 36 42 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-quote-card",
+      "name": "Quote bubble",
+      "category": "speech-bubbles",
+      "keywords": [
+        "quote",
+        "testimonial",
+        "speech",
+        "marks"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Quote bubble",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M22 14 L78 14 C84.63 14 90 19.37 90 26 L90 62 C90 68.63 84.63 74 78 74 L22 74 C15.37 74 10 68.63 10 62 L10 26 C10 19.37 15.37 14 22 14 Z",
+            "fill": "#5e18ea",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M42 74 L58 74 L50 88 Z",
+            "fill": "#5e18ea",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M32 34 L44 34 L44 48 L36 56 L32 52 L36 48 L32 48 Z M56 34 L68 34 L68 48 L60 56 L56 52 L60 48 L56 48 Z",
+            "fill": "#ffffff",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-tooltip-top",
+      "name": "Top pointer tag",
+      "category": "speech-bubbles",
+      "keywords": [
+        "tooltip",
+        "pointer",
+        "label",
+        "tag",
+        "top"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Top pointer tag",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 10 L62 24 L84 24 C88 24 92 28 92 32 L92 76 C92 80 88 84 84 84 L16 84 C12 84 8 80 8 76 L8 32 C8 28 12 24 16 24 L38 24 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-tooltip-bottom",
+      "name": "Bottom pointer tag",
+      "category": "speech-bubbles",
+      "keywords": [
+        "tooltip",
+        "pointer",
+        "label",
+        "pin",
+        "bottom"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Bottom pointer tag",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M16 16 L84 16 C88 16 92 20 92 24 L92 68 C92 72 88 76 84 76 L62 76 L50 90 L38 76 L16 76 C12 76 8 72 8 68 L8 24 C8 20 12 16 16 16 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-typing",
+      "name": "Typing dots bubble",
+      "category": "speech-bubbles",
+      "keywords": [
+        "typing",
+        "dots",
+        "chat",
+        "message",
+        "loading"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Typing dots bubble",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M20 18 L80 18 C87 18 92 23 92 30 L92 58 C92 65 87 70 80 70 L36 70 L18 86 L24 70 L20 70 C13 70 8 65 8 58 L8 30 C8 23 13 18 20 18 Z",
+            "fill": "#6366f1",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 39 C36.76 39 39 41.24 39 44 C39 46.76 36.76 49 34 49 C31.24 49 29 46.76 29 44 C29 41.24 31.24 39 34 39 Z",
+            "fill": "#ffffff",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 39 C52.76 39 55 41.24 55 44 C55 46.76 52.76 49 50 49 C47.24 49 45 46.76 45 44 C45 41.24 47.24 39 50 39 Z",
+            "fill": "#ffffff",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M66 39 C68.76 39 71 41.24 71 44 C71 46.76 68.76 49 66 49 C63.24 49 61 46.76 61 44 C61 41.24 63.24 39 66 39 Z",
+            "fill": "#ffffff",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-heart-bubble",
+      "name": "Love bubble",
+      "category": "speech-bubbles",
+      "keywords": [
+        "love",
+        "heart",
+        "like",
+        "comment",
+        "social"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Love bubble",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M18 16 L82 16 C88 16 92 20 92 26 L92 62 C92 68 88 72 82 72 L58 72 L50 86 L42 72 L18 72 C12 72 8 68 8 62 L8 26 C8 20 12 16 18 16 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 60 C48 58 34 48 34 38 C34 32 38 28 43 28 C46 28 49 30 50 33 C51 30 54 28 57 28 C62 28 66 32 66 38 C66 48 52 58 50 60 Z",
+            "fill": "#ffffff",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sb-comic-layered",
+      "name": "Pop-art bubble",
+      "category": "speech-bubbles",
+      "keywords": [
+        "pop",
+        "comic",
+        "retro",
+        "shadow",
+        "bubble"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Pop-art bubble",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M24 22 L84 22 C89 22 93 26 93 31 L93 61 C93 66 89 70 84 70 L44 70 L26 86 L31 70 L24 70 C19 70 15 66 15 61 L15 31 C15 26 19 22 24 22 Z",
+            "fill": "#1e1b4b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M18 16 L78 16 C83 16 87 20 87 25 L87 55 C87 60 83 64 78 64 L38 64 L20 80 L25 64 L18 64 C13 64 9 60 9 55 L9 25 C9 20 13 16 18 16 Z",
+            "fill": "#fde047",
+            "stroke": "#1e1b4b",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    }
+  ]
+}

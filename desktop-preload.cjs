@@ -59,6 +59,7 @@ contextBridge.exposeInMainWorld('workspace', {
   photoshootListProjects:()=>call('photoshoot-list-projects'),
   photoshootOpenProject:id=>call('photoshoot-open-project',id),
   photoshootRemoveProject:id=>call('photoshoot-remove-project',id),
+  photoshootFont:request=>call('photoshoot-font',request),
   photoshootRemoveBackground:request=>call('photoshoot-remove-background',request),
   photoshootCancelBackground:()=>call('photoshoot-cancel-background'),
   photoshootTheme:()=>call('photoshoot-theme'),

@@ -1,3 +1,4 @@
+import {extensions} from './paint/extensions.js';
 // Agent commands for Margin Photoshoot. Nebula's photo_* tools reach the editor through the host bridge and call
 // these, which reuse the editor's own functions, so every agent edit behaves exactly like the same click: one undo
 // step, the unsaved mark, recovery, and the same limits. Nothing here touches files; the host reads and writes them.
@@ -105,12 +106,24 @@ export function createAgent(ed) {
   const done = (t, extra = {}) => ({...detail(t), ...extra});
   const edit = (t, next, extra) => { ed.commit(next); return done(t, extra); };
 
+  async function textPatch(layer,props) {
+    if (!extensions.fonts || layer.type!=='text') return layerPatch(layer,props);
+    let patch;
+    if (props && Object.hasOwn(props,'font')) {
+      const {font:name,...other}=props;
+      const stack=await extensions.fonts.fontStackFor(name);
+      patch={...layerPatch(layer,other),font:stack||font(name)};
+    } else patch=layerPatch(layer,props);
+    const missing=await extensions.fonts.prepareFonts({layers:[{...layer,...patch}]});
+    if (missing.length && patch.font) fail('Font unavailable: '+missing.join(', '));
+    return patch;
+  }
   const ops = {
-    state({tab, catalog} = {}) {
+    async state({tab, catalog} = {}) {
       const open = ed.tabs.map(summary);
       const current = ed.tabs.length ? detail(findTab(tab)) : null;
       const out = {open, current, ui: ed.ui()};
-      if (catalog) out.catalog = {filters: M.FILTERS.map(f => ({id: f.id, name: f.name})), sizePresets: M.SIZE_PRESETS, cropRatios: M.CROP_RATIOS.map(r => r.id), fonts: fontNames(), blendModes: M.BLEND_MODES,
+      if (catalog) out.catalog = {filters: M.FILTERS.map(f => ({id: f.id, name: f.name})), sizePresets: M.SIZE_PRESETS, cropRatios: M.CROP_RATIOS.map(r => r.id), fonts: extensions.fonts ? [...new Set([...fontNames(),...await extensions.fonts.fontNames()])] : fontNames(), blendModes: M.BLEND_MODES,
         adjustLimits: M.ADJUST_LIMITS, shapes: SHAPES, exportFormats: Object.keys(M.EXPORT_FORMATS), maxCanvasSide: M.MAX_SIDE};
       return out;
     },
@@ -139,12 +152,14 @@ export function createAgent(ed) {
       fail('action must be switch, rename, close or info.');
     },
 
-    addText({tab, text, preset = 'body', x, y, props = {}}) {
+    async addText({tab, text, preset = 'body', x, y, props = {}}) {
       const t = focus(tab), d = t.history.present, base = Math.min(d.width, d.height);
       const sizes = {heading: [0.1, 800], subheading: [0.06, 600], body: [0.04, 400]}, [ratio, weight] = sizes[preset] || fail('preset must be heading, subheading or body.');
       const value = String(text ?? '').trim() ? String(text) : fail('Give the text to add.');
       let layer = M.textLayer({text: value, size: Math.round(base * ratio), weight, ...ed.textDefaults(d)});
-      const patch = layerPatch(layer, props); layer = {...layer, ...patch};
+      const patch = await textPatch(layer, props);
+      if (t.history.present!==d || ed.tab()!==t) fail('The document changed while loading the font. Try again.');
+      layer = {...layer, ...patch};
       const size = ed.measure(layer), cx = x ?? d.width / 2, cy = y ?? d.height / 2;
       Object.assign(layer, size, {x: number(cx, 'x') - size.width / 2, y: number(cy, 'y') - size.height / 2});
       if ('x' in patch) layer.x = patch.x; if ('y' in patch) layer.y = patch.y;
@@ -161,9 +176,11 @@ export function createAgent(ed) {
       return edit(t, M.addLayer(d, layer), {added: layer.id});
     },
 
-    editLayer({tab, layer, props}) {
+    async editLayer({tab, layer, props}) {
       const t = focus(tab), target = layerOf(t, layer);
-      return edit(t, ed.patchLayer(t.history.present, target.id, layerPatch(target, props)), {edited: target.id});
+      const d=t.history.present,patch=await textPatch(target,props);
+      if (t.history.present!==d || ed.tab()!==t) fail('The document changed. Try again.');
+      return edit(t, ed.patchLayer(d, target.id, patch), {edited:target.id});
     },
 
     layerAction({tab, layer, action, value}) {
@@ -214,7 +231,7 @@ export function createAgent(ed) {
         else rect = {x: number(x ?? 0, 'x', 0, d.width), y: number(y ?? 0, 'y', 0, d.height), width: number(width, 'width', 1, d.width), height: number(height, 'height', 1, d.height)};
         ed.cancelCrop(); ed.commit(M.cropCanvas(d, rect)); ed.fitView(); return done(t);
       }
-      if (action === 'background') return edit(t, {...d, background: background === null || background === 'transparent' ? null : color(background, 'background')});
+      if (action === 'background') return edit(t, {...d, backgroundGradient: null, background: background === null || background === 'transparent' ? null : color(background, 'background')});
       fail('action must be resize, crop or background.');
     },
 

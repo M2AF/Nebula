@@ -1,3 +1,4 @@
+import {usedAssets} from './model.js';
 // Recovery: open documents and the bitmaps they use are kept in this frame's IndexedDB, so closing the panel or
 // Nebula never loses work. Only the current state of each document is kept (not its undo history).
 const DB = 'margin-photoshoot', VERSION = 1;
@@ -27,7 +28,7 @@ export async function loadSession() {
  */
 export async function saveSession(records, blobFor) {
   const d = await db();
-  const needed = new Set(records.flatMap(record => record.doc.layers.filter(layer => layer.asset).map(layer => layer.asset)));
+  const needed = new Set(records.flatMap(record => [...usedAssets(record.doc)]));
   const read = d.transaction(['docs', 'assets'], 'readonly');
   const [assetKeys, docKeys] = await Promise.all([keys(read.objectStore('assets')), keys(read.objectStore('docs'))]);
   const stored = new Set(assetKeys);

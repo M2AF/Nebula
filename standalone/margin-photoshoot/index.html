@@ -29,6 +29,7 @@
       try {
         let value = null;
         if (data.action === 'pick') value = await api.pick();
+        else if (['font-download','font-installed','font-library','font-family','font-describe'].includes(data.action)) value = await api.font({action:data.action, payload:data.payload});
         else if (data.action === 'export') value = await api.export({ name: data.name, format: data.format, bytes: data.bytes });
         else if (data.action === 'save-project') value = await api.saveProject({ id: data.projectId, name: data.name, bytes: data.bytes, saveAs: data.saveAs });
         else if (data.action === 'list-projects') value = await api.listProjects();

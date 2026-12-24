@@ -14,6 +14,7 @@ import {existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {hideUserName} from './nebula-apps-build.mjs';
 import {applyBrand, applyLibsBrand, renameText, scrubTsv} from './craft-brand.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -132,7 +133,7 @@ export async function buildCraft(kind) {
   const base = join(here, pin.folder), files = {};
   await rm(join(base, 'snippets'), {recursive: true, force: true});
   await rm(join(base, 'licenses'), {recursive: true, force: true});
-  const put = async (from, to) => { await mkdir(dirname(join(base, to)), {recursive: true}); const bytes = await readFile(from); await writeFile(join(base, to), bytes); files[to.replaceAll('\\', '/')] = sha(bytes); };
+  const put = async (from, to) => { await mkdir(dirname(join(base, to)), {recursive: true}); const bytes = hideUserName(await readFile(from)); await writeFile(join(base, to), bytes); files[to.replaceAll('\\', '/')] = sha(bytes); };
   await put(join(out, pin.js), pin.js);
   await put(join(out, pin.wasm), pin.wasm);
   if (existsSync(join(out, 'snippets'))) for (const file of await filesIn(join(out, 'snippets'))) await put(file, file.slice(out.length + 1));

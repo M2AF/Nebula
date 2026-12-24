@@ -1,3 +1,7 @@
+import {drawGraphic} from './paint/vector.js';
+import {drawText} from './text-effects/render.js';
+export {fontString,textLines,measureText} from './text-effects/layout.js';
+import {paint} from './paint/gradient.js';
 // Canvas compositor. Layers are drawn bottom to top with their transform, opacity, blend mode and adjustments;
 // source bitmaps are never modified. The same function draws the on-screen view and the exported file.
 import {filterString, warmthTint, DEFAULT_CROP, MAX_SIDE} from './model.js';
@@ -10,18 +14,6 @@ function scratchCanvas(width, height) {
   if (scratch.width !== width || scratch.height !== height) { scratch.width = width; scratch.height = height; }
   const ctx = scratch.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, scratch.width, scratch.height); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   return {canvas: scratch, ctx};
-}
-
-export function textLines(layer) { return String(layer.text ?? '').split('\n'); }
-export function fontString(layer, size = layer.size) { return `${layer.italic ? 'italic ' : ''}${layer.weight || 400} ${size}px ${layer.font}`; }
-
-/** Box size of a text layer at its font size. */
-export function measureText(ctx, layer) {
-  ctx.save(); ctx.font = fontString(layer);
-  const lines = textLines(layer), width = Math.max(1, ...lines.map(line => ctx.measureText(line || ' ').width));
-  ctx.restore();
-  const pad = layer.size * 0.15;
-  return {width: Math.ceil(width + pad * 2), height: Math.ceil(lines.length * layer.size * layer.lineHeight + pad * 2)};
 }
 
 function sourceRect(layer) {
@@ -71,16 +63,6 @@ function drawRaster(ctx, layer, source, scale) {
   }
 }
 
-function drawText(ctx, layer) {
-  ctx.font = fontString(layer); ctx.fillStyle = layer.color; ctx.textBaseline = 'middle';
-  ctx.textAlign = layer.align === 'left' ? 'left' : layer.align === 'right' ? 'right' : 'center';
-  if (layer.shadow) { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = layer.size * 0.18; ctx.shadowOffsetY = layer.size * 0.06; }
-  const lines = textLines(layer), lh = layer.size * layer.lineHeight, pad = layer.size * 0.15;
-  const x = layer.align === 'left' ? -layer.width / 2 + pad : layer.align === 'right' ? layer.width / 2 - pad : 0;
-  const top = -layer.height / 2 + pad + lh / 2;
-  lines.forEach((line, i) => ctx.fillText(line, x, top + i * lh));
-}
-
 function drawShape(ctx, layer) {
   const w = layer.width, h = layer.height; ctx.beginPath();
   if (layer.shape === 'ellipse') ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
@@ -107,8 +89,8 @@ function drawShape(ctx, layer) {
     ctx.roundRect(-w / 2, -h / 2, w, h, Math.min(w, h) / 2);
   } else if (layer.shape === 'line') { ctx.rect(-w / 2, -h / 2, w, h); }
   else ctx.roundRect(-w / 2, -h / 2, w, h, Math.min(layer.radius || 0, w / 2, h / 2));
-  if (layer.fill && layer.fill !== 'none') { ctx.fillStyle = layer.fill; ctx.fill(); }
-  if (layer.strokeWidth > 0) { ctx.lineWidth = layer.strokeWidth; ctx.strokeStyle = layer.stroke; ctx.stroke(); }
+  if (layer.fill && layer.fill !== 'none') { ctx.fillStyle = paint(ctx,layer.fill,layer.fillGradient,w,h); ctx.fill(); }
+  if (layer.strokeWidth > 0) { ctx.lineWidth = layer.strokeWidth; ctx.strokeStyle = paint(ctx,layer.stroke,layer.strokeGradient,w,h); ctx.stroke(); }
 }
 
 /** Draw one layer in document coordinates. scale is document→device pixels (for blur radius and warmth buffers). */
@@ -123,15 +105,17 @@ export function drawLayer(ctx, layer, assets, scale = 1) {
     const {canvas, ctx: s} = scratchCanvas(pw, ph);
     s.save(); s.translate(pw / 2, ph / 2); s.scale(pw / layer.width, ph / layer.height);
     if (layer.type === 'image' || layer.type === 'paint') { const source = assets.get(layer.asset); if (source) drawRaster(s, layer, source, scale); }
-    else if (layer.type === 'text') drawText(s, layer);
+    else if (layer.type === 'text') drawText(s, layer, assets, scale);
     else if (layer.type === 'shape') drawShape(s, layer);
+    else if (layer.type === 'vector') drawGraphic(s,layer);
     s.restore();
     s.globalCompositeOperation = 'destination-in'; s.drawImage(maskSource, 0, 0, pw, ph);
     ctx.drawImage(canvas, 0, 0, pw, ph, -layer.width / 2, -layer.height / 2, layer.width, layer.height);
   } else {
     if (layer.type === 'image' || layer.type === 'paint') { const source = assets.get(layer.asset); if (source) drawRaster(ctx, layer, source, scale); }
-    else if (layer.type === 'text') drawText(ctx, layer);
+    else if (layer.type === 'text') drawText(ctx, layer, assets, scale);
     else if (layer.type === 'shape') drawShape(ctx, layer);
+    else if (layer.type === 'vector') drawGraphic(ctx,layer);
   }
   ctx.restore();
 }
@@ -139,7 +123,7 @@ export function drawLayer(ctx, layer, assets, scale = 1) {
 /** Composite the document. The caller sets the base transform (document units → canvas pixels). */
 export function drawDocument(ctx, doc, assets, {scale = 1, skip} = {}) {
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, doc.width, doc.height); ctx.clip();
-  if (doc.background) { ctx.fillStyle = doc.background; ctx.fillRect(0, 0, doc.width, doc.height); }
+  if (doc.background) { ctx.fillStyle = paint(ctx,doc.background,doc.backgroundGradient,doc.width,doc.height,0,0); ctx.fillRect(0, 0, doc.width, doc.height); }
   for (const layer of doc.layers) if (layer.id !== skip) drawLayer(ctx, layer, assets, scale);
   ctx.restore();
 }

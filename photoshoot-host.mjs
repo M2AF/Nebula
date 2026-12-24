@@ -33,6 +33,13 @@ export function photoExportName(name, format) {
 }
 
 export class PhotoshootHost {
+  // Only load the trusted host shipped with the application, never code from a project.
+  async font({action, payload} = {}) {
+    if (!['font-download','font-installed','font-library','font-family','font-describe'].includes(action)) throw Error('Unknown font action.');
+    this.fontService ??= import('./native/margin-photoshoot/js/fonts/host.mjs').then(module => module.createFontHost());
+    return (await this.fontService).handle(action,payload);
+  }
+
   constructor({dialogs, folder, projectsFolder, data, background, convert}) {
     Object.assign(this, {dialogs, folder, background, convert});
     this.projectsFolder = projectsFolder || (() => join(this.folder(), '..', 'Photoshoot Projects'));

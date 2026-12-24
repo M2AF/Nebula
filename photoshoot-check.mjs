@@ -64,6 +64,18 @@ try {
   assert.deepEqual(await ps(frame, () => ({node: typeof require, workspace: typeof window.workspace})), {node: 'undefined', workspace: 'undefined'});
   await assert.rejects(ps(frame, () => parent.document.title));
 
+  // Exercise real resource loading inside the sandbox, including the frame CSP.
+  results.library = await ps(frame, async () => {
+    const {extensions} = await import('./js/paint/extensions.js');
+    const categories = await extensions.elements.loadAllCategories();
+    const font = await extensions.fonts.fontStackFor('Lobster');
+    const missing = await extensions.fonts.prepareFonts({layers:[{type:'text',font,text:'Margin',weight:400}]});
+    return {items:categories.reduce((n,c)=>n+c.items.length,0),font,missing};
+  });
+  assert.ok(results.library.items >= 318);
+  assert.match(results.library.font,/Lobster/);
+  assert.deepEqual(results.library.missing,[]);
+
   // Open through the native dialog (mocked to the fixture).
   const exported = join(profile, 'generated', 'Files', 'sunset-edit'); await mkdir(join(profile, 'generated', 'Files'), {recursive: true});
   await app.evaluate(({dialog}, paths) => { globalThis.photoDialogs = []; dialog.showOpenDialog = async (_w, options) => { globalThis.photoDialogs.push(options); return {filePaths: [paths.fixture]}; }; dialog.showSaveDialog = async (_w, options) => { globalThis.photoDialogs.push(options); return {filePath: globalThis.photoSaveTarget || paths.exported}; }; }, {fixture, exported});
@@ -266,7 +278,10 @@ try {
   const rows = await frame.locator('.color-rows').first().locator('.color-row').count(); assert.ok(rows >= 2, 'photo colours detected: ' + rows);
   await agent('layerAction', {action: 'reset'}); await settle(frame); // clear the earlier mono filter so colour changes show
   const beforeColor = (await agent('pickColor', {x: 330, y: 50})).color;
-  await frame.locator('.color-rows').first().locator('input[type=color]').first().evaluate(input => { input.value = '#00ff00'; input.dispatchEvent(new Event('change', {bubbles: true})); });
+  await frame.locator('.color-rows').first().locator('.ink-solid').first().click();
+  const picker = frame.locator('.ink-dialog');
+  await picker.getByLabel('HEX',{exact:true}).fill('#00ff00');
+  await picker.getByRole('button',{name:'Apply',exact:true}).click();
   await frame.locator('#busy').waitFor({state: 'hidden'}); await settle(frame);
   const photoState = (await agent('state')).current.layers.at(-1);
   assert.equal(photoState.colorChanges.length, 1, 'one colour family recoloured');

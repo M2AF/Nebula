@@ -1588,6 +1588,7 @@ app.whenReady().then(async () => {
   const photoshootHost=new PhotoshootHost({folder:()=>artifactsRoot(),projectsFolder:()=>join(app.getPath('documents'),'Nebula','Photoshoot Projects'),data:join(userData,'margin-photoshoot'),background:backgroundRuntime,convert:photoshootConvert,dialogs:{
     open:options=>dialog.showOpenDialog(window,{title:'Open in Margin Photoshoot',properties:['openFile','multiSelections'],...options}),
     save:options=>dialog.showSaveDialog(window,{title:'Export from Margin Photoshoot',properties:['createDirectory','showOverwriteConfirmation'],...options})}});
+  handle('photoshoot-font',request=>photoshootHost.font(request));
   handle('photoshoot-pick',()=>photoshootHost.pick());
   handle('photoshoot-export',request=>photoshootHost.export(request));
   handle('photoshoot-save-project',request=>photoshootHost.saveProject(request));

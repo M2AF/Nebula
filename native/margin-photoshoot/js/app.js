@@ -1,3 +1,10 @@
+import {traceText} from './text-effects/trace.js';
+import {extensions} from './paint/extensions.js';
+import {elementLayer,vectorGeometry} from './paint/vector.js';
+import {effectsPanel} from './text-effects/panel.js';
+import {defaults as effectDefaults} from './text-effects/layout.js';
+import {paintPanel} from './paint/panel.js';
+import {validGradient, swatch, axis, moveHandle} from './paint/gradient.js';
 // Margin Photoshoot editor: easy Canva-style panels on the left, Photoshop-style tools, layers and properties
 // around a non-destructive canvas. Runs in Nebula's sandboxed frame; the host only supplies file dialogs,
 // export, background removal and the theme. Opened standalone in a browser it falls back to browser file APIs.
@@ -55,6 +62,54 @@ function toast(text, error = false) {
 const message = error => String(error?.message || error).replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
 
 // ----- Host bridge -----
+const fontRequest=(action,payload={})=>request(action,{payload});
+let panelCleanup=null,fontPreview=null;
+async function prepareDocument(d) {
+  for (const layer of d.layers) if (layer.type==='vector' && !extensions.elements?.validateVector(vectorGeometry(layer.vector))) {
+    throw Error('The project contains an invalid or unavailable vector graphic.');
+  }
+  if (!extensions.fonts) return;
+  const missing=await extensions.fonts.prepareFonts(d);
+  if (missing?.length) toast('Missing fonts: '+missing.join(', ')+'. Showing fallback text.',true);
+}
+// A change of alphabet or weight can need another cached face. Keep the
+// existing history entry, and ignore a late result after a tab switch or edit.
+async function refreshFace(before,after) {
+  if (!extensions.fonts || !after) return;
+  const layer=M.selectedLayer(after);
+  if (layer?.type!=='text') return;
+  const previous=M.findLayer(before,layer.id);
+  if (previous && ['text','font','weight','italic'].every(k=>previous[k]===layer[k])) return;
+  try {
+    const missing=await extensions.fonts.prepareFonts({layers:[layer]});
+    if (doc()!==after || liveBase) return;
+    if (missing?.length) {toast('Missing font: '+missing.join(', '),true);return;}
+    const {width,height}=measureText(measureCtx,layer);
+    if (width!==layer.width || height!==layer.height) {
+      tab().history.replace(patchLayer(after,layer.id,{font:layer.font}));
+      positionTextEditor();
+      afterChange({structure:true});
+    } else requestDraw();
+  } catch (error) {if (doc()===after) toast(message(error),true);}
+}
+function mountFontPicker(root,layer) {
+  const current=()=>root.isConnected && selected()?.id===layer.id && !selected().locked;
+  const cancel=()=>{fontPreview=null;requestDraw();};
+  const cleanup=extensions.fonts.mountFonts(root,{
+    layer,request:fontRequest,cancel,
+    preview:patch=>{
+      if (!current()) return;
+      fontPreview={base:doc(),next:patchSelected(patch)};
+      requestDraw();
+    },
+    commit:patch=>{
+      if (!current()) return;
+      cancel();
+      commit(patchSelected(patch));
+    }
+  });
+  panelCleanup=()=>{cleanup?.();cancel();};
+}
 const pendingRequests = new Map(); let requestSeq = 0;
 function post(data, transfer) { window.parent.postMessage({photoshoot: true, ...data}, '*', transfer); }
 function request(action, payload = {}, transfer) {
@@ -127,14 +182,14 @@ function closeTab(index, {force = false} = {}) {
 function switchTab(index) { if (index === active || !tabs[index]) return; finishText(); cancelCrop(); active = index; if (tab().view.fitted) fitView(); afterChange({structure: true}); }
 
 /** Push a finished change as one undo step. */
-function commit(next) { if (!next || next === doc()) return; finishLive(); tab().history.push(next); afterChange({structure: true}); }
+function commit(next) { if (!next || next === doc()) return; finishLive(); const before=doc(); tab().history.push(next); afterChange({structure: true}); void refreshFace(before,next); }
 /** Preview a change during a drag or slider move; finishLive() turns the gesture into one undo step. */
 function live(next) { if (!next) return; liveBase ??= doc(); tab().history.replace(next); requestDraw(); syncValues(); syncHeader(); }
 function finishLive() {
   if (!liveBase || !tab()) { liveBase = null; return; }
   const final = doc(), base = liveBase; liveBase = null;
   if (final === base) return;
-  tab().history.replace(base); tab().history.push(final); afterChange({structure: true});
+  tab().history.replace(base); tab().history.push(final); afterChange({structure: true}); void refreshFace(base,final);
 }
 /** Selecting is not an edit: it changes the present without an undo step or unsaved mark. */
 function select(id) { if (!tab()) return; finishLive(); tab().history.replace({...doc(), selected: id}); afterChange({structure: true}); }
@@ -144,7 +199,7 @@ function redo() { if (!tab()) return; finishText(); finishLive(); cancelCrop(); 
 /** Patch the selected layer. Text layers keep their centre while their box follows the text. */
 function patchLayer(d, id, patch) {
   const layer = M.findLayer(d, id); if (!layer) return d;
-  if (layer.type === 'text' && ['text', 'size', 'font', 'weight', 'italic', 'lineHeight'].some(key => key in patch)) {
+  if (layer.type === 'text' && ['text', 'size', 'font', 'weight', 'italic', 'lineHeight','effects','shadow'].some(key => key in patch)) {
     const next = {...layer, ...patch}, size = measureText(measureCtx, next), cx = layer.x + layer.width / 2, cy = layer.y + layer.height / 2;
     patch = {...patch, width: size.width, height: size.height, x: cx - size.width / 2, y: cy - size.height / 2};
     if ('text' in patch) patch.name = String(patch.text).split('\n')[0].slice(0, 32) || 'Text';
@@ -217,14 +272,14 @@ function draw(overlays = true) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, hgt);
   const d = doc(); if (!d) return; const v = tab().view;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 4; ctx.fillStyle = d.background || checkerPattern();
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 4; ctx.fillStyle = checkerPattern();
   ctx.fillRect(v.x, v.y, d.width * v.zoom, d.height * v.zoom); ctx.restore();
   ctx.imageSmoothingQuality = 'high';
   ctx.setTransform(ratio * v.zoom, 0, 0, ratio * v.zoom, ratio * v.x, ratio * v.y);
-  const renderDoc = compareHeld ? {...d, background: null, layers: d.layers.map(l => (isRaster(l) ? {...l, adjust: M.DEFAULT_ADJUST, colorMap: []} : l))} : {...d, background: null};
-  drawDocument(ctx, renderDoc, sources, {scale: ratio * v.zoom, skip: editingText?.id});
+  const renderDoc = compareHeld ? {...d, layers: d.layers.map(l => (isRaster(l) ? {...l, adjust: M.DEFAULT_ADJUST, colorMap: []} : l))} : d;
+  drawDocument(ctx, !compareHeld && fontPreview?.base===d ? fontPreview.next : renderDoc, sources, {scale: ratio * v.zoom, skip: editingText?.id});
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  if (overlays) drawOverlays(d);
+  if (overlays) { drawOverlays(d); gradientHandles(d,true); }
 }
 
 const HANDLE = 5, HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
@@ -338,6 +393,20 @@ els.view.addEventListener('pointerdown', event => {
   const d = doc(); if (!d || event.button > 1) return;
   els.view.setPointerCapture(event.pointerId); finishText();
   const p = toDoc(event), screen = localPoint(event);
+  if (samplePaint) {
+    const fn=samplePaint;samplePaint=null;
+    const pixel=pickAt(tab(),p.x,p.y);
+    if (pixel.alpha) fn(pixel.color); else toast('No colour here.');
+    return;
+  }
+  const handles=gradientHandles(d,false);
+  if (handles) for (const handle of ['center','end']) {
+    const pt=handles[handle];
+    if (Math.hypot(pt.x-screen.x,pt.y-screen.y)<10) {
+      gesture={type:'gradient',handle,...handles};
+      return;
+    }
+  }
   if (event.button === 1 || spaceHeld || tool === 'hand') { gesture = {type: 'pan', start: screen, view: {...tab().view}}; els.viewport.classList.add('dragging'); return; }
   if (tool === 'zoom') { stepZoom(event.altKey ? -1 : 1, screen); return; }
   if (tool === 'eyedropper') { pickColor(event); return; }
@@ -370,6 +439,13 @@ els.view.addEventListener('pointermove', event => {
     updateCursor(event); return;
   }
   const p = toDoc(event);
+  if (gesture.type==='gradient') {
+    const {layer,target,handle,box}=gesture;
+    const pt=layer?M.toLayerLocal(layer,p):p;
+    const g=moveHandle(target.g,handle,box.flipX?box.width-pt.x:pt.x,box.flipY?box.height-pt.y:pt.y,box.width,box.height);
+    live(changePaint(liveBase||d,layer,target,target.item[target.key],g));
+    return;
+  }
   if (gesture.type === 'pan') { const v = tab().view; v.x = gesture.view.x + pointer.x - gesture.start.x; v.y = gesture.view.y + pointer.y - gesture.start.y; v.fitted = false; requestDraw(); positionTextEditor(); return; }
   if (gesture.type === 'paint') { continuePaint(p); return; }
   if (gesture.type.startsWith('crop')) { continueCropGesture(p); return; }
@@ -380,7 +456,10 @@ els.view.addEventListener('pointermove', event => {
   }
   if (gesture.type === 'resize') {
     const box = M.resizeFromHandle(start, gesture.handle, dx, dy, {free: event.shiftKey && start.type !== 'image'}), patch = {...box};
-    if (start.type === 'text') { patch.size = Math.max(4, start.size * box.width / start.width); }
+    if (start.type === 'text') { patch.size = Math.max(4, start.size * box.width / start.width);
+      const bounds=measureText(measureCtx,{...start,size:patch.size});
+      patch.x+=(box.width-bounds.width)/2; patch.y+=(box.height-bounds.height)/2;
+      Object.assign(patch,bounds); }
     live(M.updateLayer(liveBase || d, start.id, patch));
   }
   if (gesture.type === 'rotate') live(M.updateLayer(liveBase || d, start.id, {rotation: M.rotationTo(start, p, event.shiftKey)}));
@@ -535,7 +614,7 @@ function positionTextEditor() {
   if (!editingText || !tab()) return; const layer = M.findLayer(doc(), editingText.id); if (!layer) return;
   const v = tab().view, ta = els.textEdit, pad = layer.size * 0.15;
   Object.assign(ta.style, {left: (layer.x * v.zoom + v.x) + 'px', top: (layer.y * v.zoom + v.y) + 'px', width: Math.max(40, layer.width * v.zoom) + 'px', height: Math.max(20, layer.height * v.zoom) + 'px',
-    font: fontString(layer, layer.size * v.zoom), lineHeight: layer.lineHeight, color: layer.color, textAlign: layer.align, padding: (pad * v.zoom) + 'px', transform: `rotate(${layer.rotation}deg)`, transformOrigin: 'center'});
+    font: fontString(layer, layer.size * v.zoom), letterSpacing: ((layer.effects?.tracking||0)*layer.size*v.zoom/100)+'px', lineHeight: layer.lineHeight, color: layer.color, textAlign: layer.align, padding: (pad * v.zoom) + 'px', transform: `rotate(${layer.rotation}deg)`, transformOrigin: 'center'});
 }
 els.textEdit.addEventListener('input', () => { if (!editingText) return; live(patchLayer(doc(), editingText.id, {text: els.textEdit.value})); positionTextEditor(); });
 els.textEdit.addEventListener('keydown', event => { if (event.key === 'Escape' || (event.key === 'Enter' && (event.ctrlKey || event.metaKey))) { event.preventDefault(); finishText(); } event.stopPropagation(); });
@@ -568,7 +647,7 @@ function renderOptions() {
     const hardness = h('input', {type: 'range', min: 0, max: 100, value: brush.hardness ?? 100, 'aria-label': 'Brush hardness', oninput: e => { brush.hardness = Number(e.target.value); hardOut.textContent = brush.hardness + '%'; }, onchange: savePrefs});
     const hardOut = h('output', {}, (brush.hardness ?? 100) + '%');
     o.append(h('label', {}, 'Size', size, sizeOut), h('label', {}, 'Hardness', hardness, hardOut), h('label', {}, 'Opacity', opacity, opOut));
-    if (tool === 'brush') o.append(h('label', {}, 'Colour', h('input', {type: 'color', value: brush.color, 'aria-label': 'Brush colour', oninput: e => { brush.color = e.target.value; }, onchange: savePrefs})));
+    if (tool === 'brush') o.append(h('label', {}, 'Colour', solidButton('Brush colour',brush.color,value=>{brush.color=value;savePrefs();renderOptions();},true)));
     o.append(h('span', {class: 'grow'}), hint(tool === 'brush' ? 'Paints on the selected photo or drawing layer, or a new drawing layer. [ and ] change size.' : 'Erases from the selected photo or drawing layer.'));
   } else if (tool === 'crop') {
     const layer = selected(), canImage = layer?.type === 'image' && !layer.locked;
@@ -608,12 +687,17 @@ function slider(label, bind, min, max, {kind = 'num', step = 1, suffix = ''} = {
 }
 function needLayer(text = 'Select a layer on the canvas, or add something from the other tabs.') { return h('p', {class: 'hint'}, text); }
 function renderEasy(force = false) {
-  const d = doc(), layer = selected(), key = [easyTab, d?.id, layer?.id, layer?.type, layer?.asset, d?.width, d?.height, d?.background, layer?.filter, layer?.weight, layer?.italic, layer?.shadow, layer?.align, layer?.color, layer?.fill, layer?.flipX, layer && M.adjustIsDefault(layer.adjust || {}), easyTab === 'color' ? JSON.stringify([layer?.colorMap, layer?.stroke, d && M.designColors(d)]) : ''].join('|');
+  const d = doc(), layer = selected(), key = [easyTab, JSON.stringify([d?.backgroundGradient,layer?.colorGradient,layer?.fillGradient,layer?.strokeGradient,layer?.vector?.paths,layer?.effects,layer?.textureAsset]), d?.id, layer?.id, layer?.type, layer?.asset, layer?.locked,layer?.font,layer?.text,d?.width, d?.height, d?.background, layer?.filter, layer?.weight, layer?.italic, layer?.shadow, layer?.align, layer?.color, layer?.fill, layer?.flipX, layer && M.adjustIsDefault(layer.adjust || {}), easyTab === 'color' ? JSON.stringify([layer?.colorMap, layer?.stroke, d && M.designColors(d)]) : ''].join('|');
   if (!force && key === easyKey) { syncValues(); return; } easyKey = key;
-  const body = els.easyBody; body.replaceChildren();
+  panelCleanup?.();panelCleanup=null;
+  samplePaint = null;
+  const body = els.easyBody;
+  const focus = body.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
+  body.replaceChildren();
   if (!d) { body.append(h('p', {class: 'hint'}, 'Open a photo or start a blank design to begin.'), labelled('image', 'Open a photo', openPhotos, {class: 'primary'})); return; }
   const builders = {color: easyColor, edit: easyEdit, adjust: easyAdjust, filters: easyFilters, text: easyText, elements: easyElements, resize: easyResize};
   builders[easyTab]?.(body, d, layer); syncValues();
+  if (focus) body.querySelector('[aria-label="'+CSS.escape(focus)+'"]')?.focus({preventScroll:true});
 }
 function easyEdit(body, d, layer) {
   const raster = isRaster(layer), none = !layer;
@@ -678,69 +762,182 @@ function easyFilters(body, d, layer) {
 }
 const SWATCHES = ['#ffffff', '#111111', '#5e18ea', '#ff3d9a', '#ff5a1f', '#ffc800', '#20c997', '#1e90ff', '#8b5cf6', '#6b7280'];
 function swatches(bind, current) { return h('div', {class: 'ps-swatches', role: 'group', 'aria-label': 'Colours'}, SWATCHES.map(color => h('button', {type: 'button', title: color, 'aria-label': color, 'aria-pressed': String(current?.toLowerCase() === color), style: `background:${color}`, onclick: () => commit(patchSelected({[bind]: color}))}))); }
-/** Compact colour + alpha (0–100%) picker: checkerboard swatch + native RGB picker + live alpha slider. */
-function alphaColorField({label, value, fallback = '#5e18ea', ariaLabel, onLive, onCommit}) {
-  let {hex, alpha} = M.parseColor(value, fallback);
-  const fill = h('span', {class: 'alpha-swatch-fill'});
-  const out = h('output', {});
-  const picker = h('input', {type: 'color', value: hex, 'aria-label': (ariaLabel || label || 'Colour') + ' colour'});
-  const range = h('input', {type: 'range', min: 0, max: 100, value: Math.round(alpha * 100), 'aria-label': (ariaLabel || label || 'Colour') + ' alpha'});
-  const rangeWrap = h('div', {class: 'alpha-range-wrap'}, range);
-  const refresh = () => {
-    const combined = M.formatHexAlpha(hex, alpha);
-    fill.style.background = combined;
-    rangeWrap.style.setProperty('--alpha-rgb', hex);
-    out.textContent = Math.round(alpha * 100) + '%';
-    return combined;
-  };
-  refresh();
-  picker.addEventListener('input', () => {
-    hex = picker.value;
-    if (alpha === 0) { alpha = 1; range.value = '100'; }
-    onLive(refresh());
-  });
-  picker.addEventListener('change', () => onCommit(refresh()));
-  range.addEventListener('input', () => {
-    alpha = Number(range.value) / 100;
-    onLive(refresh());
-  });
-  range.addEventListener('change', () => onCommit(refresh()));
-  const swatch = h('label', {class: 'alpha-swatch', title: 'Pick colour'}, fill, picker);
-  return h('div', {class: 'alpha-color'},
-    label ? h('div', {class: 'alpha-color-head'}, h('span', {}, label), out) : null,
-    h('div', {class: 'alpha-color-row'}, swatch, rangeWrap, label ? null : out));
+let samplePaint = null;
+const ink = {key:'',field:'',stop:0,redraw:()=>{renderEasy(true);requestDraw();}};
+function openPaint(field) {
+  ink.key=selected()?.id||doc().id;
+  ink.effect=null;
+  ink.field=field;
+  ink.stop=0;
+  openColor();
+}
+function paintButton(label,item,field) {
+  const bg=swatch(item[field+'Gradient'])||M.parseColor(item[field]).hex;
+  return h('button',{type:'button',class:'ink-target',onclick:()=>openPaint(field)},
+    h('i',{style:'background:'+bg}),label);
+}
+function paintTargets(layer) {
+  if (layer?.type==='text') return [['color','Text']];
+  if (layer?.type==='shape') return [['fill','Fill'],['stroke','Outline']];
+  if (layer?.type==='vector') {
+    const colors=new Map();
+    layer.vector.paths.forEach((path,i)=>{
+      for (const key of ['fill','stroke']) if (path[key] && path[key]!=='none') {
+        const id=path.slot?.[key]||path[key];
+        if (!colors.has(id)) colors.set(id,[i+'.'+key,'Colour '+(colors.size+1)]);
+      }
+    });
+    return [...colors.values()];
+  }
+  return [['background','Background']];
+}
+function paintTarget(d,layer) {
+  if (layer?.type==='text' && ink.key===layer.id && ink.effect) {
+    const key=ink.effect;
+    return {item:{...effectDefaults,...layer.effects},field:key,key,targets:[],effect:true};
+  }
+  const targets=paintTargets(layer);
+  const field=ink.key===(layer?.id||d.id) && targets.some(([k])=>k===ink.field)?ink.field:targets[0]?.[0];
+  if (!field) return null;
+  const [i,key]=field.includes('.')?field.split('.'):[null,field];
+  const item=i!==null?layer.vector.paths[i]:layer||d;
+  return {field,targets,item,key,g:item[key+'Gradient']};
+}
+function changePaint(d,layer,target,solid,g) {
+  const {item,key}=target;
+  if (target.effect) return patchLayer(d,layer.id,{effects:{...layer.effects,[key]:solid}});
+  const patch={[key]:solid,[key+'Gradient']:g};
+  if (!layer) return {...d,...patch};
+  if (layer.type==='vector') {
+    const id=item.slot?.[key]||item[key];
+    const paths=layer.vector.paths.map(path=>{
+      const next={...path,slot:{...path.slot}};
+      for (const k of ['fill','stroke']) if ((path.slot?.[k]||path[k])===id) {
+        next.slot[k]=id;next[k]=solid;next[k+'Gradient']=g;
+      }
+      return next;
+    });
+    return patchLayer(d,layer.id,{vector:{...layer.vector,paths}});
+  }
+  if (key==='stroke' && !layer.strokeWidth) patch.strokeWidth=Math.max(2,Math.round(Math.min(d.width,d.height)*.006));
+  return patchLayer(d,layer.id,patch);
+}
+function gradientHandles(d,draw) {
+  if (easyTab!=='color'||els.easy.hidden||tool!=='move'||editingText) return;
+  const layer=M.selectedLayer(d);
+  if (isRaster(layer)||layer?.locked) return;
+  const target=paintTarget(d,layer);
+  if (!validGradient(target?.g)) return;
+  const box=layer||d, a=axis(target.g,box.width,box.height);
+  function project(x,y) {
+    if (!layer) return toScreen({x,y});
+    const angle=layer.rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+    const u=(x-box.width/2)*(layer.flipX?-1:1),v=(y-box.height/2)*(layer.flipY?-1:1);
+    return toScreen({x:layer.x+box.width/2+u*c-v*s,y:layer.y+box.height/2+u*s+v*c});
+  }
+  const center=project(a.x,a.y),end=project(a.x+a.dx,a.y+a.dy);
+  if (draw) {
+    ctx.save();ctx.beginPath();ctx.moveTo(center.x,center.y);ctx.lineTo(end.x,end.y);
+    ctx.lineWidth=3;ctx.strokeStyle='#161225';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='white';ctx.stroke();
+    for (const point of [center,end]) {
+      ctx.beginPath();ctx.arc(point.x,point.y,6,0,2*Math.PI);
+      ctx.fillStyle=point===center?'white':'#753cff';ctx.fill();ctx.strokeStyle='#161225';ctx.stroke();
+    }
+    ctx.restore();
+  }
+  return {layer,target,box,center,end};
+}
+function paintControls(body,d,layer) {
+  const target=paintTarget(d,layer);
+  if (!target) return;
+  const {field,item,key,g,targets}=target;
+  if (target.effect) body.append(h('button',{type:'button',onclick:()=>setEasyTab('text')},'Back to text effects'));
+  body.append(h('h3',{},target.effect?ink.label:layer?.type==='text'?'Text colour':layer?'Element colours':'Background'));
+  if (layer?.locked) {body.append(needLayer('Unlock this layer to change its colours.'));return;}
+  if (targets.length>1) body.append(h('div',{class:'ink-colors'},targets.map(([id,label])=>{
+    const [index,k]=id.split('.');
+    const color=k?layer.vector.paths[index][k]:layer[id];
+    return h('button',{type:'button','aria-pressed':String(id===field),onclick:()=>openPaint(id)},
+      h('i',{style:'border-radius:50%;width:14px;height:14px;background:'+M.parseColor(color).hex}),label);
+  })));
+  body.append(paintPanel({h,solidOnly:target.effect,solid:item[key],fill:g,state:ink,
+    change:(solid,gradient,preview)=>{
+      const next=changePaint(doc(),selected(),target,solid,gradient && structuredClone(gradient));
+      if (preview) live(next); else commit(next);
+    },finish:finishLive,pick:fn=>{samplePaint=fn;toast('Click a colour on the canvas');},
+    defaults:SWATCHES,photos:d.layers.filter(isRaster).slice(-3).flatMap(l=>photoPalette(l).map(p=>p.source)),
+    design:M.designColors(d).map(c=>c.color)}));
 }
 function easyText(body, d, layer) {
   body.append(h('h3', {}, 'Add text'), h('div', {class: 'text-styles'},
     h('button', {type: 'button', class: 'h', onclick: () => addText('heading')}, 'Add a heading'), h('button', {type: 'button', class: 's', onclick: () => addText('subheading')}, 'Add a subheading'), h('button', {type: 'button', class: 'b', onclick: () => addText('body')}, 'Add a little bit of body text')));
   if (layer?.type !== 'text') return;
+  const fontRoot=h('div',{});
   body.append(h('h3', {}, 'Selected text'),
     h('label', {class: 'field'}, h('span', {}, 'Text'), h('textarea', {dataset: {bind: 'text', kind: 'str'}, rows: 3})),
-    h('label', {class: 'field'}, h('span', {}, 'Font'), h('select', {dataset: {bind: 'font', kind: 'str'}}, M.FONTS.map(f => h('option', {value: f}, f.split(',')[0].replaceAll('"', ''))))),
+    fontRoot,
     h('label', {class: 'field'}, h('span', {}, 'Size'), h('input', {type: 'number', min: 4, max: 2000, dataset: {bind: 'size', kind: 'num'}})),
-    alphaColorField({label: 'Colour', value: layer.color, fallback: '#ffffff', onLive: color => live(patchSelected({color})), onCommit: () => finishLive()}),
+    paintButton('Colour and gradient',layer,'color'),
     swatches('color', M.parseColor(layer.color, '#ffffff').hex),
     h('div', {class: 'toggle-row'},
-      iconButton('bold', 'Bold', () => commit(patchSelected({weight: layer.weight >= 600 ? 400 : 800})), {'aria-pressed': String(layer.weight >= 600)}),
-      iconButton('italic', 'Italic', () => commit(patchSelected({italic: !layer.italic})), {'aria-pressed': String(layer.italic)}),
       iconButton('shadow', 'Shadow', () => commit(patchSelected({shadow: !layer.shadow})), {'aria-pressed': String(layer.shadow)}),
       ...['left', 'center', 'right'].map(a => iconButton('text-' + a, 'Align ' + a, () => commit(patchSelected({align: a})), {'aria-pressed': String(layer.align === a)}))));
+  mountFontPicker(fontRoot,layer);
+  if (layer.locked) return;
+  body.append(effectsPanel({h,layer,doc:d,
+    apply:(patch,preview)=>{
+      if (!patch) return finishLive();
+      const next=patchSelected(patch);
+      if (preview) live(next); else commit(next);
+    },
+    editColor:(key,value,label)=>{
+      Object.assign(ink,{effect:key,key:layer.id,label});
+      openColor();
+    },
+    render:(canvas,patch)=>{
+      const sample=M.textLayer({text:'Aa',font:'Georgia, serif',weight:800,size:47});
+      Object.assign(sample,patch);
+      Object.assign(sample,measureText(measureCtx,sample));
+      const scale=Math.min(canvas.width/sample.width,canvas.height/sample.height);
+      const c=canvas.getContext('2d');
+      c.translate(canvas.width/2,canvas.height/2); c.scale(scale,scale);
+      drawLayer(c,{...sample,x:-sample.width/2,y:-sample.height/2},sources,scale);
+    }
+  }));
+  body.append(h('button',{type:'button',class:'ink-target',
+    title:'Create a vector silhouette with the text fill. The original stays in Layers.',
+    onclick:()=>{
+      try {
+        const source=selected(), graphic=elementLayer(doc(),traceText(source));
+        for (const key of ['x','y','width','height','rotation','flipX','flipY','blend','opacity']) graphic[key]=source[key];
+        graphic.name=source.name+' outline';
+        Object.assign(graphic.vector.paths[0],{fill:source.color,fillGradient:source.colorGradient});
+        commit(M.addLayer(M.updateLayer(doc(),source.id,{visible:false}),graphic));
+        toast('Traced the letters. The original text is hidden in Layers.');
+      } catch (error) {toast(message(error),true);}
+    }},'Trace letters to a vector'));
+
 }
 function easyElements(body, d, layer) {
-  const base = Math.min(d.width, d.height), add = (shape, extra = {}) => { const width = extra.width || base * 0.35, height = extra.height || base * 0.35; commit(M.addLayer(d, M.shapeLayer({shape, width, height, x: (d.width - width) / 2, y: (d.height - height) / 2, ...extra}))); setTool('move'); };
-  body.append(h('h3', {}, 'Shapes'), h('div', {class: 'shape-grid'},
-    iconButton('rect', 'Square', () => add('rect')), iconButton('rounded', 'Rounded square', () => add('rect', {radius: base * 0.05})), iconButton('ellipse', 'Circle', () => add('ellipse')),
-    iconButton('triangle', 'Triangle', () => add('triangle')), iconButton('wand', 'Star', () => add('star')), iconButton('rect', 'Hexagon', () => add('polygon')),
-    iconButton('rect', 'Arrow', () => add('arrow', {width: base * 0.45, height: base * 0.25})), iconButton('rounded', 'Pill badge', () => add('pill', {width: base * 0.42, height: base * 0.16})),
-    iconButton('line', 'Line', () => add('line', {width: base * 0.5, height: Math.max(4, base * 0.012)})),
-    iconButton('rect', 'Banner', () => add('rect', {width: d.width, height: base * 0.16, fill: '#000000', name: 'Banner'}))));
-  for (const b of body.querySelectorAll('.shape-grid button')) { b.style.flexDirection = 'column'; b.querySelector('svg').setAttribute('width', 28); b.querySelector('svg').setAttribute('height', 28); }
+  const base=Math.min(d.width,d.height);
+  const root=h('div',{});
+  body.append(root);
+  panelCleanup=extensions.elements.mountElements(root,{insert:spec=>{
+    if (!root.isConnected) return;
+    try {
+      const layer=elementLayer(doc(),spec);
+      commit(M.addLayer(doc(),layer));setTool('move');
+    } catch (error) {toast(message(error),true);}
+  }});
+  if (layer?.type==='vector') {
+    body.prepend(h('button',{type:'button',class:'ink-target',onclick:openColor},'Edit graphic colours'));
+  }
   if (layer?.type !== 'shape') return;
   const fillParsed = M.parseColor(layer.fill, '#5e18ea');
   const isNoFill = fillParsed.alpha === 0;
   body.append(h('h3', {}, 'Selected shape'),
-    alphaColorField({label: 'Fill', value: layer.fill, fallback: '#5e18ea', onLive: fill => live(patchSelected({fill})), onCommit: () => finishLive()}),
-    alphaColorField({label: 'Outline', value: layer.stroke, fallback: '#ffffff', onLive: stroke => live(patchSelected({stroke})), onCommit: () => finishLive()}),
+    paintButton('Fill',layer,'fill'),
+    paintButton('Outline',layer,'stroke'),
     h('button', {type: 'button', class: 'subtle', style: 'margin-bottom:6px;', onclick: () => commit(patchSelected({fill: isNoFill ? fillParsed.hex : M.formatHexAlpha(fillParsed.hex, 0)}))}, isNoFill ? 'Restore fill' : 'No fill (transparent)'),
     swatches('fill', fillParsed.hex), slider('Outline width', 'strokeWidth', 0, Math.round(base * 0.05), {suffix: ' px'}),
     layer.shape === 'rect' ? slider('Corner rounding', 'radius', 0, Math.round(Math.min(layer.width, layer.height) / 2), {suffix: ' px'}) : null,
@@ -759,9 +956,9 @@ function easyResize(body, d) {
     h('button', {type: 'button', onclick: () => { const W = Math.round(Number(w.value)), H = Math.round(Number(hh.value)); if (!M.validCanvasSize(W, H)) { toast(M.CANVAS_SIZE_MESSAGE, true); return; } resizeTo(W, H); }}, 'Resize canvas'),
     h('p', {class: 'hint'}, 'A photo that fills the canvas is scaled to fill the new size; other layers stay centred.'),
     h('h3', {}, 'Background'), h('div', {class: 'ps-swatches'},
-      h('button', {type: 'button', title: 'Transparent', 'aria-label': 'Transparent', 'aria-pressed': String(!d.background), style: 'background:repeating-conic-gradient(#999 0 25%,#fff 0 50%) 0 0/8px 8px', onclick: () => commit({...doc(), background: null})}),
-      ...SWATCHES.map(color => h('button', {type: 'button', title: color, 'aria-label': color, 'aria-pressed': String(d.background?.toLowerCase() === color), style: `background:${color}`, onclick: () => commit({...doc(), background: color})})),
-      h('input', {type: 'color', value: d.background || '#ffffff', 'aria-label': 'Custom background colour', onchange: e => commit({...doc(), background: e.target.value})})));
+      h('button', {type: 'button', title: 'Transparent', 'aria-label': 'Transparent', 'aria-pressed': String(!d.background), style: 'background:repeating-conic-gradient(#999 0 25%,#fff 0 50%) 0 0/8px 8px', onclick: () => commit({...doc(), background: null,backgroundGradient:null})}),
+      ...SWATCHES.map(color => h('button', {type: 'button', title: color, 'aria-label': color, 'aria-pressed': String(d.background?.toLowerCase() === color), style: `background:${color}`, onclick: () => commit({...doc(), background: color,backgroundGradient:null})})),
+      ),h('button',{type:'button',class:'ink-target',onclick:()=>{select(null);openPaint('background');}},'Background colour and gradient'));
 }
 
 // ----- Smart colour (Canva's colour panel; recolour ported from AfterGlow) -----
@@ -778,15 +975,44 @@ function colorMapFor(layer) {
   const chosen = new Map((layer.colorMap || []).map(entry => [entry.source, entry.target]));
   return photoPalette(layer).map(entry => ({source: entry.source, target: chosen.get(entry.source) || entry.source, population: entry.population}));
 }
+function solidButton(label,value,onchange,opaque=false) {
+  const button=h('button',{type:'button',class:'ink-solid','aria-label':label,title:label});
+  button.style.background=value;
+  button.onclick=()=>{
+    const dialog=h('dialog',{class:'ink-dialog','aria-label':label});
+    let draft=value;
+    const sample=h('i');
+    const state={redraw:build};
+    const editor=h('div');
+    function build() {
+      sample.style.background=draft;
+      editor.replaceChildren(paintPanel({h,solid:draft,solidOnly:true,opaque,state,
+        defaults:SWATCHES,photos:[],design:M.designColors(doc()).map(c=>c.color),
+        change:color=>{
+          draft=opaque?M.parseColor(color).hex:color;
+          sample.style.background=draft;
+        },
+        finish:()=>{},
+        pick:choose=>{
+          dialog.close();
+          samplePaint=color=>{if(button.isConnected) onchange(color);};
+          toast('Click a colour on the canvas');
+        }}));
+    }
+    dialog.append(h('strong',{},sample,label),editor,h('footer',{},
+      h('button',{type:'button',onclick:()=>dialog.close()},'Cancel'),
+      h('button',{type:'button',class:'primary',onclick:()=>{dialog.close();if(button.isConnected) onchange(draft);}},'Apply')));
+    dialog.onclose=()=>dialog.remove();
+    dialog.onkeydown=e=>e.stopPropagation();
+    document.body.append(dialog);build();dialog.showModal();
+  };
+  return button;
+}
 function colorRow(from, value, onchange, note = '') {
   const fromEl = h('span', {class: 'from', title: from});
   fromEl.style.setProperty('--chip-color', from || 'transparent');
   return h('div', {class: 'color-row'}, fromEl, h('span', {}, '→'),
-    h('input', {type: 'color', value: M.parseColor(value, '#000000').hex, 'aria-label': 'New colour for ' + from, onchange: e => onchange(e.target.value)}), note ? h('span', {class: 'share'}, note) : null);
-}
-function applyColor(color) {
-  const layer = selected(), d = doc();
-  if (layer?.type === 'text') commit(patchLayer(d, layer.id, {color})); else if (layer?.type === 'shape') commit(patchLayer(d, layer.id, {fill: color})); else if (!layer) commit({...d, background: color});
+    solidButton('New colour for '+from,value,onchange,note.endsWith('%')), note ? h('span', {class: 'share'}, note) : null);
 }
 function easyColor(body, d, layer) {
   if (isRaster(layer)) {
@@ -797,17 +1023,12 @@ function easyColor(body, d, layer) {
         busy(true, 'Changing colours…'); requestAnimationFrame(() => { try { commit(patchLayer(doc(), layer.id, {colorMap: next})); } finally { busy(false); } });
       }, Math.round(entry.population * 100) + '%'))),
       labelled('reset', 'Reset colours', () => commit(patchLayer(d, layer.id, {colorMap: []})), {disabled: !changed}));
-  } else if (layer?.type === 'text') body.append(h('h3', {}, 'Text colour'), alphaColorField({label: 'Text', value: layer.color, fallback: '#ffffff', onLive: color => live(patchLayer(doc(), layer.id, {color})), onCommit: () => finishLive()}));
-  else if (layer?.type === 'shape') body.append(h('h3', {}, 'Shape colours'),
-    alphaColorField({label: 'Fill', value: layer.fill, fallback: '#5e18ea', onLive: fill => live(patchLayer(doc(), layer.id, {fill})), onCommit: () => finishLive()}),
-    alphaColorField({label: 'Outline', value: layer.stroke, fallback: '#ffffff', onLive: stroke => live(patchLayer(doc(), layer.id, {stroke, strokeWidth: layer.strokeWidth || Math.max(2, Math.round(Math.min(d.width, d.height) * 0.006))})), onCommit: () => finishLive()}));
-  else body.append(h('h3', {}, 'Background'), alphaColorField({label: 'Background', value: d.background || 'transparent', fallback: '#ffffff', onLive: color => live({...doc(), background: M.parseColor(color).alpha === 0 ? null : color}), onCommit: () => finishLive()}));
-  if (!isRaster(layer)) body.append(h('div', {class: 'ps-swatches', role: 'group', 'aria-label': 'Default colours'}, SWATCHES.map(color => h('button', {type: 'button', title: color, 'aria-label': color, style: `background:${color}`, onclick: () => applyColor(color)}))));
+  } else paintControls(body,d,layer);
   const used = M.designColors(d);
   if (used.length) body.append(h('h3', {}, 'Colours in this design'), h('p', {class: 'hint'}, 'Change a colour everywhere it is used: text, shapes and background.'),
     h('div', {class: 'color-rows'}, used.map(({color, uses}) => colorRow(color, color, to => { commit(M.replaceDesignColor(doc(), color, to)); toast(`Changed ${uses} use${uses === 1 ? '' : 's'} of ${color}`); }, uses + '×'))));
 }
-function openColor() { setEasyTab('color'); if (els.easy.hidden) togglePanel(els.easy, $('toggle-easy'), true); }
+function openColor(event) { if (tool!=='move') setTool('move'); if (event) ink.effect=null; setEasyTab('color'); if (els.easy.hidden) togglePanel(els.easy, $('toggle-easy'), true); }
 
 // ----- Floating bar above the selection -----
 let floatKey = '', floatPop = null;
@@ -815,14 +1036,18 @@ function renderFloat() {
   const bar = els.float, d = doc(), layer = selected();
   const show = !!(d && layer && tool === 'move' && !cropState && !editingText && !paint && !(gesture && gesture.type !== 'pan'));
   bar.hidden = !show; if (!show) { floatPop = null; floatKey = ''; return; }
-  const key = [layer.id, layer.type, layer.color, layer.fill, layer.locked, layer.flipX, layer.weight, layer.italic, layer.shadow, floatPop, els.easy.hidden, easyTab].join('|');
+  const key = [layer.id, layer.type, layer.color, layer.fill, swatch(layer.colorGradient||layer.fillGradient), layer.locked, layer.flipX, layer.weight, layer.italic, layer.shadow, floatPop, els.easy.hidden, easyTab].join('|');
   if (key !== floatKey) {
     floatKey = key; bar.replaceChildren();
     const btn = (icn, label, onclick, attrs = {}) => iconButton(icn, label, onclick, {class: 'icon', ...attrs}), sep = () => h('span', {class: 'sep'});
-    const chip = isRaster(layer) ? h('span', {class: 'chip rainbow'}) : h('span', {class: 'chip', style: `--chip-color:${layer.type === 'text' ? layer.color : (layer.fill === 'none' ? 'transparent' : layer.fill)}`});
+    const chip = isRaster(layer) || layer.type==='vector' ? h('span', {class: 'chip rainbow'}) : h('span', {class: 'chip', style: `--chip-color:${layer.type === 'text' ? layer.color : (layer.fill === 'none' ? 'transparent' : layer.fill)}`});
+    if (layer.colorGradient || layer.fillGradient) chip.style.background = swatch(layer.colorGradient || layer.fillGradient);
     const items = [h('button', {type: 'button', title: 'Colour', 'aria-label': 'Colour', 'aria-pressed': String(!els.easy.hidden && easyTab === 'color'), onclick: openColor}, chip)];
     if (isRaster(layer)) items.push(h('button', {type: 'button', onclick: () => { setEasyTab('filters'); if (els.easy.hidden) togglePanel(els.easy, $('toggle-easy'), true); }}, 'Effects'), h('button', {type: 'button', onclick: () => { setEasyTab('adjust'); if (els.easy.hidden) togglePanel(els.easy, $('toggle-easy'), true); }}, 'Adjust'));
-    if (layer.type === 'text') items.push(btn('bold', 'Bold', () => commit(patchSelected({weight: layer.weight >= 600 ? 400 : 800})), {'aria-pressed': String(layer.weight >= 600)}), btn('italic', 'Italic', () => commit(patchSelected({italic: !layer.italic})), {'aria-pressed': String(layer.italic)}), btn('shadow', 'Shadow', () => commit(patchSelected({shadow: !layer.shadow})), {'aria-pressed': String(layer.shadow)}));
+    if (layer.type === 'text') items.push(h('button',{type:'button',onclick:()=>{
+      setEasyTab('text'); if(els.easy.hidden) togglePanel(els.easy,$('toggle-easy'),true);
+      els.easyBody.querySelector('.ps-fx')?.scrollIntoView({block:'nearest'});
+    }},'Effects'),btn('bold', 'Bold', () => commit(patchSelected({weight: layer.weight >= 600 ? 400 : 800})), {'aria-pressed': String(layer.weight >= 600)}), btn('italic', 'Italic', () => commit(patchSelected({italic: !layer.italic})), {'aria-pressed': String(layer.italic)}), btn('shadow', 'Shadow', () => commit(patchSelected({shadow: !layer.shadow})), {'aria-pressed': String(layer.shadow)}));
     items.push(btn('checker', 'Transparency', () => { floatPop = floatPop === 'opacity' ? null : 'opacity'; renderFloat(); }, {'aria-pressed': String(floatPop === 'opacity')}), sep());
     if (layer.type !== 'text') items.push(btn('flip-h', 'Flip', () => commit(patchSelected({flipX: !layer.flipX}))));
     items.push(btn('up', 'Bring forward', () => commit(M.moveLayer(doc(), layer.id, 1))), btn('down', 'Send backward', () => commit(M.moveLayer(doc(), layer.id, -1))),
@@ -889,8 +1114,11 @@ function renderProps() {
 function layerThumb(layer) {
   const canvas = h('canvas', {width: 30, height: 30}), c = canvas.getContext('2d');
   if (isRaster(layer)) { const source = sources.get(layer.asset); if (source) { const s = Math.min(30 / layer.sourceWidth, 30 / layer.sourceHeight), w = layer.sourceWidth * s, hh = layer.sourceHeight * s; c.drawImage(source, (30 - w) / 2, (30 - hh) / 2, w, hh); } }
-  else if (layer.type === 'shape') { const s = Math.min(24 / layer.width, 24 / layer.height); drawLayer(c, {...layer, x: 15 - layer.width * s / 2, y: 15 - layer.height * s / 2, width: layer.width * s, height: layer.height * s, rotation: 0, strokeWidth: 0, radius: (layer.radius || 0) * s, opacity: 1, visible: true}, sources); }
-  else { c.fillStyle = layer.color; c.font = '700 18px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('T', 15, 16); }
+  else {
+    const scale=Math.min(26/layer.width,26/layer.height);
+    c.translate(15,15);c.scale(scale,scale);
+    drawLayer(c,{...layer,x:-layer.width/2,y:-layer.height/2,rotation:0,opacity:1,visible:true},sources,scale);
+  }
   return canvas;
 }
 function renderLayers() {
@@ -1039,6 +1267,7 @@ async function openProjectBytes({id = null, name = 'Project', bytes}) {
   busy(true, 'Opening project…');
   try {
     const unpacked = unpackProject(raw);
+    await prepareDocument(unpacked.doc);
     for (const [assetId, entry] of unpacked.assets.entries()) {
       const blob = new Blob([entry.bytes], {type: entry.type || 'image/png'});
       const bitmap = await createImageBitmap(blob, {imageOrientation: 'from-image'});
@@ -1237,6 +1466,8 @@ window.addEventListener('keydown', event => {
   if (event.target.closest?.('.ps-pan') && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) return;
   const mod = event.ctrlKey || event.metaKey, key = event.key.toLowerCase();
   if (event.key === 'Alt') els.viewport.classList.add('alt');
+  if (samplePaint && event.key==='Escape') { samplePaint=null;return; }
+  if (event.target.closest?.('button,summary') && event.code==='Space') return;
   if (typing(event.target) && !(mod && ['o', 'e', 's'].includes(key))) return;
   if (exportDialog.open || newDialog.open) return;
   if (event.code === 'Space' && !spaceHeld) { spaceHeld = true; els.viewport.classList.add('panning'); event.preventDefault(); return; }
@@ -1284,6 +1515,7 @@ async function restore() {
     const {docs, assets: blobs} = await loadSession();
     for (const record of docs) {
       try {
+        await prepareDocument(record.doc);
         const missing = [...M.usedAssets(record.doc)].filter(id => !blobs.has(id)); if (missing.length) continue;
         for (const id of M.usedAssets(record.doc)) if (!assets.has(id)) { const blob = blobs.get(id), bitmap = await createImageBitmap(blob, {imageOrientation: 'from-image'}); assets.set(id, {source: bitmap, width: bitmap.width, height: bitmap.height, blob}); }
         const history = new M.History(record.doc); if (record.dirty) history.saved = null;
@@ -1365,6 +1597,7 @@ const agent = createAgent({
   $('toggle-easy').setAttribute('aria-pressed', String(!els.easy.hidden)); $('toggle-pro').setAttribute('aria-pressed', String(!els.pro.hidden));
   easyTab = ['edit', 'adjust', 'filters', 'text', 'elements', 'resize'].includes(prefs.easyTab) ? prefs.easyTab : 'edit';
   for (const b of document.querySelectorAll('[data-easy]')) b.setAttribute('aria-selected', String(b.dataset.easy === easyTab));
+  await extensions.fonts?.configureFonts?.({request:fontRequest});
   await restore();
   setTool(prefs.tool && prefs.tool !== 'crop' ? prefs.tool : 'move');
   afterChange({structure: true}); if (tab()) fitView();

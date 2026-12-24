@@ -1,10 +1,20 @@
 import {readFile,readdir,lstat} from 'node:fs/promises';
-import {join,relative,resolve} from 'node:path';
+import {basename,join,relative,resolve} from 'node:path';
 import {homedir} from 'node:os';
 import {encodeAppBundle,appIds} from './nebula-apps.mjs';
 
 // An editor build made from the upstream release still carries its own name and links: craft-build.mjs records the branding it applied.
 async function requireBranded(root,manifest){const m=JSON.parse(await readFile(join(root,manifest),'utf8'));if(!m.branding)throw Error(manifest+' is an unbranded build. Rebuild it with craft-build.mjs.');}
+
+/** Replaces this PC's Windows user name in `Users\\<name>` paths (compiler debug text, examples) with x's. Same length, so WebAssembly stays valid. */
+export function hideUserName(bytes,name=basename(homedir())){
+  const out=Buffer.from(bytes);
+  for(const lead of ['Users\\','Users\\\\','Users/']){
+    const needle=Buffer.from(lead+name);
+    for(let at=out.indexOf(needle);at>=0;at=out.indexOf(needle,at+needle.length))if(!/[\w-]/.test(String.fromCharCode(out[at+needle.length])))out.fill('x',at+lead.length,at+needle.length);
+  }
+  return out;
+}
 
 export const pdfAppModules=['pdf-documents.mjs','pdf-worker.mjs','pdf-engine.mjs','pdf-ocr.mjs','pdf-signatures.mjs','pdf-export.mjs'];
 export const pdfAppDependencies=['mupdf','tesseract.js','pdf-lib','node-forge','fflate','@signpdf/placeholder-pdf-lib','@signpdf/signer-p12','@signpdf/signpdf'];
@@ -16,7 +26,7 @@ export async function collectAppFiles(id,{root=resolve('.'),office=process.env.A
   if(!appIds.includes(id))throw Error('Unknown Nebula app.');const files={};
   async function add(base,path){const source=join(base,path),info=await lstat(source);if(info.isSymbolicLink())throw Error('Add-on builds cannot include symlinks: '+source);
     if(info.isDirectory()){for(const name of (await readdir(source)).sort()){if(name==='.git'||name==='tests'||name==='test'||name.endsWith('.map'))continue;await add(base,join(path,name));}}
-    else if(info.isFile())files[path.replaceAll('\\','/')]=(await readFile(source)).toString('base64');
+    else if(info.isFile())files[path.replaceAll('\\','/')]=hideUserName(await readFile(source)).toString('base64');
   }
   if(id==='margin-markdown')await add(root,'native/margin');
   if(id==='margin-photoshoot')await add(root,'native/margin-photoshoot');

@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld('photoshootStandalone', {
   listProjects: () => ipcRenderer.invoke('photoshoot-list-projects'),
   openProject: id => ipcRenderer.invoke('photoshoot-open-project', id),
   removeProject: id => ipcRenderer.invoke('photoshoot-remove-project', id),
+  font: req => ipcRenderer.invoke('photoshoot-font', req),
   removeBackground: req => ipcRenderer.invoke('photoshoot-remove-background', req),
   cancelBackground: () => ipcRenderer.invoke('photoshoot-cancel-background'),
   theme: () => ipcRenderer.invoke('photoshoot-theme'),

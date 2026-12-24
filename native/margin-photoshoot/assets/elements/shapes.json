@@ -1,0 +1,834 @@
+{
+  "category": "shapes",
+  "name": "Geometric Shapes",
+  "items": [
+    {
+      "id": "shape-square",
+      "name": "Square",
+      "category": "shapes",
+      "keywords": [
+        "square",
+        "box",
+        "rect",
+        "rectangle",
+        "basic",
+        "shape"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "rect",
+        "name": "Square",
+        "width": 350,
+        "height": 350,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "shape-rounded-square",
+      "name": "Rounded square",
+      "category": "shapes",
+      "keywords": [
+        "rounded",
+        "square",
+        "card",
+        "box",
+        "rect"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "rect",
+        "name": "Rounded square",
+        "width": 350,
+        "height": 350,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 50
+      }
+    },
+    {
+      "id": "shape-circle",
+      "name": "Circle",
+      "category": "shapes",
+      "keywords": [
+        "circle",
+        "round",
+        "dot",
+        "ellipse",
+        "oval"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "ellipse",
+        "name": "Circle",
+        "width": 350,
+        "height": 350,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "shape-triangle",
+      "name": "Triangle",
+      "category": "shapes",
+      "keywords": [
+        "triangle",
+        "pyramid",
+        "delta",
+        "polygon"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "triangle",
+        "name": "Triangle",
+        "width": 350,
+        "height": 350,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "shape-star",
+      "name": "Star",
+      "category": "shapes",
+      "keywords": [
+        "star",
+        "favorite",
+        "rating",
+        "five-point"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "star",
+        "name": "Star",
+        "width": 350,
+        "height": 350,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "shape-hexagon",
+      "name": "Hexagon",
+      "category": "shapes",
+      "keywords": [
+        "hexagon",
+        "polygon",
+        "six",
+        "honeycomb"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "polygon",
+        "name": "Hexagon",
+        "width": 350,
+        "height": 350,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "shape-arrow",
+      "name": "Arrow",
+      "category": "shapes",
+      "keywords": [
+        "arrow",
+        "right",
+        "pointer",
+        "direction"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "arrow",
+        "name": "Arrow",
+        "width": 450,
+        "height": 250,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "shape-pill",
+      "name": "Pill badge",
+      "category": "shapes",
+      "keywords": [
+        "pill",
+        "capsule",
+        "button",
+        "badge",
+        "tag"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "pill",
+        "name": "Pill badge",
+        "width": 420,
+        "height": 160,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "shape-line",
+      "name": "Line",
+      "category": "shapes",
+      "keywords": [
+        "line",
+        "bar",
+        "rule",
+        "divider",
+        "stroke"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "line",
+        "name": "Line",
+        "width": 500,
+        "height": 12,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "shape-banner",
+      "name": "Banner",
+      "category": "shapes",
+      "keywords": [
+        "banner",
+        "strip",
+        "header",
+        "footer",
+        "bar"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "shape",
+        "shape": "rect",
+        "name": "Banner",
+        "width": 1000,
+        "height": 160,
+        "fill": "#000000",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      }
+    },
+    {
+      "id": "geo-pentagon",
+      "name": "Pentagon",
+      "category": "shapes",
+      "keywords": [
+        "pentagon",
+        "five",
+        "polygon",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Pentagon",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 10 L89.94 39.02 L74.69 85.98 L25.31 85.98 L10.06 39.02 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-heptagon",
+      "name": "Heptagon",
+      "category": "shapes",
+      "keywords": [
+        "heptagon",
+        "seven",
+        "polygon",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Heptagon",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 9 L82.84 24.81 L90.95 60.35 L68.22 88.84 L31.78 88.84 L9.05 60.35 L17.16 24.81 Z",
+            "fill": "#6d28d9",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-octagon",
+      "name": "Octagon",
+      "category": "shapes",
+      "keywords": [
+        "octagon",
+        "eight",
+        "stop",
+        "polygon"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Octagon",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M66.07 11.2 L88.8 33.93 L88.8 66.07 L66.07 88.8 L33.93 88.8 L11.2 66.07 L11.2 33.93 L33.93 11.2 Z",
+            "fill": "#8b5cf6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-diamond",
+      "name": "Diamond",
+      "category": "shapes",
+      "keywords": [
+        "diamond",
+        "rhombus",
+        "lozenge",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Diamond",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 6 L90 50 L50 94 L10 50 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-trapezoid",
+      "name": "Trapezoid",
+      "category": "shapes",
+      "keywords": [
+        "trapezoid",
+        "trapezium",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Trapezoid",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M24 22 L76 22 L94 78 L6 78 Z",
+            "fill": "#6366f1",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-parallelogram",
+      "name": "Parallelogram",
+      "category": "shapes",
+      "keywords": [
+        "parallelogram",
+        "slant",
+        "skew",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Parallelogram",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M24 24 L94 24 L76 76 L6 76 Z",
+            "fill": "#818cf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-arch",
+      "name": "Arch",
+      "category": "shapes",
+      "keywords": [
+        "arch",
+        "window",
+        "doorway",
+        "dome",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Arch",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M18 90 L18 44 C18 22 32 10 50 10 C68 10 82 22 82 44 L82 90 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-semicircle",
+      "name": "Semicircle",
+      "category": "shapes",
+      "keywords": [
+        "semicircle",
+        "half",
+        "circle",
+        "dome"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Semicircle",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M8 72 C8 46 27 26 50 26 C73 26 92 46 92 72 Z",
+            "fill": "#9333ea",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-quarter",
+      "name": "Quarter circle",
+      "category": "shapes",
+      "keywords": [
+        "quarter",
+        "pie",
+        "arc",
+        "wedge",
+        "corner"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Quarter circle",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M14 14 L86 14 C86 54 54 86 14 86 Z",
+            "fill": "#7e22ce",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-ring",
+      "name": "Ring",
+      "category": "shapes",
+      "keywords": [
+        "ring",
+        "donut",
+        "hollow",
+        "circle",
+        "o"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Ring",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 8 C73.2 8 92 26.8 92 50 C92 73.2 73.2 92 50 92 C26.8 92 8 73.2 8 50 C8 26.8 26.8 8 50 8 Z M50 26 C63.25 26 74 36.75 74 50 C74 63.25 63.25 74 50 74 C36.75 74 26 63.25 26 50 C26 36.75 36.75 26 50 26 Z",
+            "fill": "#8b5cf6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "evenodd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-cross",
+      "name": "Plus cross",
+      "category": "shapes",
+      "keywords": [
+        "plus",
+        "cross",
+        "add",
+        "medical"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Plus cross",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M36 10 L64 10 L64 36 L90 36 L90 64 L64 64 L64 90 L36 90 L36 64 L10 64 L10 36 L36 36 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-crescent",
+      "name": "Crescent",
+      "category": "shapes",
+      "keywords": [
+        "crescent",
+        "moon",
+        "night",
+        "curve"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Crescent",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M66 14 C44 14 26 30 26 50 C26 70 44 86 66 86 C72 86 78 84 83 81 C65 80 51 67 51 50 C51 33 65 20 83 19 C78 16 72 14 66 14 Z",
+            "fill": "#a78bfa",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-teardrop",
+      "name": "Teardrop",
+      "category": "shapes",
+      "keywords": [
+        "teardrop",
+        "drop",
+        "water",
+        "pin"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Teardrop",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 8 C50 8 82 44 82 64 C82 81 68 92 50 92 C32 92 18 81 18 64 C18 44 50 8 50 8 Z",
+            "fill": "#6366f1",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-shield",
+      "name": "Shield",
+      "category": "shapes",
+      "keywords": [
+        "shield",
+        "crest",
+        "guard",
+        "security",
+        "badge"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Shield",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 8 L86 20 L86 50 C86 72 70 86 50 93 C30 86 14 72 14 50 L14 20 Z",
+            "fill": "#5e18ea",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-chevron-block",
+      "name": "Chevron block",
+      "category": "shapes",
+      "keywords": [
+        "chevron",
+        "arrow",
+        "ribbon",
+        "step"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Chevron block",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M10 24 L68 24 L92 50 L68 76 L10 76 L32 50 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-cut-corner",
+      "name": "Bevel rectangle",
+      "category": "shapes",
+      "keywords": [
+        "bevel",
+        "cut",
+        "chamfer",
+        "tag",
+        "tech"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Bevel rectangle",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M22 14 L78 14 L90 26 L90 74 L78 86 L22 86 L10 74 L10 26 Z",
+            "fill": "#6d28d9",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-l-corner",
+      "name": "L-Bracket",
+      "category": "shapes",
+      "keywords": [
+        "bracket",
+        "corner",
+        "angle",
+        "frame"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "L-Bracket",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M14 14 L38 14 L38 62 L86 62 L86 86 L14 86 Z",
+            "fill": "#8b5cf6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geo-scallop",
+      "name": "Scalloped circle",
+      "category": "shapes",
+      "keywords": [
+        "scallop",
+        "flower",
+        "seal",
+        "wavy",
+        "circle"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Scalloped circle",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M86 50 Q94.43 61.91 81.18 68 Q82.53 82.53 68 81.18 Q61.91 94.43 50 86 Q38.09 94.43 32 81.18 Q17.47 82.53 18.82 68 Q5.57 61.91 14 50 Q5.57 38.09 18.82 32 Q17.47 17.47 32 18.82 Q38.09 5.57 50 14 Q61.91 5.57 68 18.82 Q82.53 17.47 81.18 32 Q94.43 38.09 86 50 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    }
+  ]
+}

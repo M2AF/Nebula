@@ -1,0 +1,1952 @@
+{
+  "category": "illustrations",
+  "name": "Illustrations",
+  "items": [
+    {
+      "id": "ill-monstera",
+      "name": "Potted plant",
+      "category": "illustrations",
+      "keywords": [
+        "plant",
+        "pot",
+        "botanical",
+        "indoor",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Potted plant",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M32 62 L68 62 L62 92 L38 92 Z",
+            "fill": "#d97706",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M32 56 L68 56 C70.21 56 72 57.79 72 60 L72 61 C72 63.21 70.21 65 68 65 L32 65 C29.79 65 28 63.21 28 61 L28 60 C28 57.79 29.79 56 32 56 Z",
+            "fill": "#f59e0b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 56 C44 40 24 34 18 20 C34 18 46 28 50 44 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 56 C56 38 76 32 84 18 C68 18 54 28 50 44 Z",
+            "fill": "#34d399",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 56 C46 34 46 18 50 8 C56 18 56 34 50 56 Z",
+            "fill": "#059669",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-mountain-sun",
+      "name": "Sunset mountains",
+      "category": "illustrations",
+      "keywords": [
+        "mountain",
+        "sunset",
+        "landscape",
+        "nature",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Sunset mountains",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 6 C74.3 6 94 25.7 94 50 C94 74.3 74.3 94 50 94 C25.7 94 6 74.3 6 50 C6 25.7 25.7 6 50 6 Z",
+            "fill": "#312e81",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M64 20 C71.73 20 78 26.27 78 34 C78 41.73 71.73 48 64 48 C56.27 48 50 41.73 50 34 C50 26.27 56.27 20 64 20 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M12 72 L40 32 L68 72 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M44 72 L70 42 L90 72 Z",
+            "fill": "#4c1d95",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M32 43 L40 32 L48 43 L43 41 L40 45 L37 41 Z",
+            "fill": "#f8fafc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-balloon",
+      "name": "Hot air balloon",
+      "category": "illustrations",
+      "keywords": [
+        "balloon",
+        "travel",
+        "sky",
+        "adventure",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Hot air balloon",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 10 C74 10 82 28 80 44 C78 58 64 68 58 72 L42 72 C36 68 22 58 20 44 C18 28 26 10 50 10 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 10 C60 18 62 44 54 72 L46 72 C38 44 40 18 50 10 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M44 72 L44 80 M56 72 L56 80",
+            "fill": "none",
+            "stroke": "#cbd5e1",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M43 80 L57 80 C58.66 80 60 81.34 60 83 L60 89 C60 90.66 58.66 92 57 92 L43 92 C41.34 92 40 90.66 40 89 L40 83 C40 81.34 41.34 80 43 80 Z",
+            "fill": "#92400e",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-lighthouse",
+      "name": "Coastal lighthouse",
+      "category": "illustrations",
+      "keywords": [
+        "lighthouse",
+        "sea",
+        "coast",
+        "ocean",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Coastal lighthouse",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M38 32 L62 32 L68 86 L32 86 Z",
+            "fill": "#f8fafc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M36 46 L64 46 L66 60 L34 60 Z",
+            "fill": "#ef4444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M38 22 L62 22 C63.1 22 64 22.9 64 24 L64 30 C64 31.1 63.1 32 62 32 L38 32 C36.9 32 36 31.1 36 30 L36 24 C36 22.9 36.9 22 38 22 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 22 L50 10 L66 22 Z",
+            "fill": "#dc2626",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M10 88 Q30 82 50 88 Q70 94 90 88",
+            "fill": "none",
+            "stroke": "#38bdf8",
+            "strokeWidth": 5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-sailboat",
+      "name": "Ocean sailboat",
+      "category": "illustrations",
+      "keywords": [
+        "sailboat",
+        "sea",
+        "summer",
+        "yacht",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Ocean sailboat",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M48 14 L48 62 L18 62 Z",
+            "fill": "#f8fafc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M52 22 L80 62 L52 62 Z",
+            "fill": "#f472b6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M14 68 L86 68 L76 82 L24 82 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M8 86 Q28 78 50 86 Q72 94 92 86",
+            "fill": "none",
+            "stroke": "#38bdf8",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-moon-clouds",
+      "name": "Night moon & clouds",
+      "category": "illustrations",
+      "keywords": [
+        "moon",
+        "night",
+        "clouds",
+        "dream",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Night moon & clouds",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M58 14 C38 14 24 28 24 46 C24 64 38 78 58 78 C64 78 70 76 74 73 C58 72 46 60 46 46 C46 32 58 20 74 19 C70 16 64 14 58 14 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 80 C24 80 20 72 22 65 C24 58 32 56 38 58 C42 50 52 48 60 54 C68 54 74 60 74 68 C74 75 68 80 60 80 Z",
+            "fill": "#c4b5fd",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M78 21 L80.12 25.88 L85 28 L80.12 30.12 L78 35 L75.88 30.12 L71 28 L75.88 25.88 Z",
+            "fill": "#ffffff",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M20 19 L21.41 22.59 L25 24 L21.41 25.41 L20 29 L18.59 25.41 L15 24 L18.59 22.59 Z",
+            "fill": "#fde68a",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-cactus",
+      "name": "Desert cactus",
+      "category": "illustrations",
+      "keywords": [
+        "cactus",
+        "plant",
+        "desert",
+        "succulent",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Desert cactus",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M32 66 L68 66 L62 92 L38 92 Z",
+            "fill": "#ea580c",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 16 L50 16 C54.42 16 58 19.58 58 24 L58 58 C58 62.42 54.42 66 50 66 L50 66 C45.58 66 42 62.42 42 58 L42 24 C42 19.58 45.58 16 50 16 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M42 44 L28 44 C24 44 22 42 22 38 L22 28 C22 24 28 24 28 28 L28 36 L42 36 Z",
+            "fill": "#059669",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M58 38 L72 38 C76 38 78 36 78 32 L78 24 C78 20 72 20 72 24 L72 30 L58 30 Z",
+            "fill": "#34d399",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 9 C52.76 9 55 11.24 55 14 C55 16.76 52.76 19 50 19 C47.24 19 45 16.76 45 14 C45 11.24 47.24 9 50 9 Z",
+            "fill": "#f472b6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-cassette",
+      "name": "Retro cassette",
+      "category": "illustrations",
+      "keywords": [
+        "cassette",
+        "tape",
+        "80s",
+        "retro",
+        "music",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Retro cassette",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M18 22 L82 22 C86.42 22 90 25.58 90 30 L90 70 C90 74.42 86.42 78 82 78 L18 78 C13.58 78 10 74.42 10 70 L10 30 C10 25.58 13.58 22 18 22 Z",
+            "fill": "#312e81",
+            "stroke": "#a78bfa",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M22 30 L78 30 C80.21 30 82 31.79 82 34 L82 54 C82 56.21 80.21 58 78 58 L22 58 C19.79 58 18 56.21 18 54 L18 34 C18 31.79 19.79 30 22 30 Z",
+            "fill": "#f8fafc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M20 30 L80 30 C81.1 30 82 30.9 82 32 L82 38 C82 39.1 81.1 40 80 40 L20 40 C18.9 40 18 39.1 18 38 L18 32 C18 30.9 18.9 30 20 30 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 41 C37.87 41 41 44.13 41 48 C41 51.87 37.87 55 34 55 C30.13 55 27 51.87 27 48 C27 44.13 30.13 41 34 41 Z",
+            "fill": "#1e1b4b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M66 41 C69.87 41 73 44.13 73 48 C73 51.87 69.87 55 66 55 C62.13 55 59 51.87 59 48 C59 44.13 62.13 41 66 41 Z",
+            "fill": "#1e1b4b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M28 78 L34 66 L66 66 L72 78 Z",
+            "fill": "#4c1d95",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-turntable",
+      "name": "Vinyl turntable",
+      "category": "illustrations",
+      "keywords": [
+        "turntable",
+        "vinyl",
+        "dj",
+        "music",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Vinyl turntable",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M18 18 L82 18 C86.42 18 90 21.58 90 26 L90 74 C90 78.42 86.42 82 82 82 L18 82 C13.58 82 10 78.42 10 74 L10 26 C10 21.58 13.58 18 18 18 Z",
+            "fill": "#334155",
+            "stroke": "#94a3b8",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M44 26 C57.25 26 68 36.75 68 50 C68 63.25 57.25 74 44 74 C30.75 74 20 63.25 20 50 C20 36.75 30.75 26 44 26 Z",
+            "fill": "#0f172a",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M44 41 C48.97 41 53 45.03 53 50 C53 54.97 48.97 59 44 59 C39.03 59 35 54.97 35 50 C35 45.03 39.03 41 44 41 Z",
+            "fill": "#f43f5e",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M44 47 C45.66 47 47 48.34 47 50 C47 51.66 45.66 53 44 53 C42.34 53 41 51.66 41 50 C41 48.34 42.34 47 44 47 Z",
+            "fill": "#ffffff",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M78 28 L78 52 L66 64",
+            "fill": "none",
+            "stroke": "#cbd5e1",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M78 23 C80.76 23 83 25.24 83 28 C83 30.76 80.76 33 78 33 C75.24 33 73 30.76 73 28 C73 25.24 75.24 23 78 23 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-laptop-desk",
+      "name": "Creator laptop",
+      "category": "illustrations",
+      "keywords": [
+        "laptop",
+        "workspace",
+        "design",
+        "coding",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Creator laptop",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M24 20 L76 20 C79.31 20 82 22.69 82 26 L82 58 C82 61.31 79.31 64 76 64 L24 64 C20.69 64 18 61.31 18 58 L18 26 C18 22.69 20.69 20 24 20 Z",
+            "fill": "#1e293b",
+            "stroke": "#a78bfa",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M27 26 L73 26 C74.66 26 76 27.34 76 29 L76 55 C76 56.66 74.66 58 73 58 L27 58 C25.34 58 24 56.66 24 55 L24 29 C24 27.34 25.34 26 27 26 Z",
+            "fill": "#0f172a",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M31 32 L47 32 C48.66 32 50 33.34 50 35 L50 35 C50 36.66 48.66 38 47 38 L31 38 C29.34 38 28 36.66 28 35 L28 35 C28 33.34 29.34 32 31 32 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M30 42 L62 42 C63.1 42 64 42.9 64 44 L64 44 C64 45.1 63.1 46 62 46 L30 46 C28.9 46 28 45.1 28 44 L28 44 C28 42.9 28.9 42 30 42 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M30 49 L54 49 C55.1 49 56 49.9 56 51 L56 51 C56 52.1 55.1 53 54 53 L30 53 C28.9 53 28 52.1 28 51 L28 51 C28 49.9 28.9 49 30 49 Z",
+            "fill": "#34d399",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M8 66 L92 66 L86 76 L14 76 Z",
+            "fill": "#94a3b8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-campfire",
+      "name": "Cozy campfire",
+      "category": "illustrations",
+      "keywords": [
+        "campfire",
+        "fire",
+        "camping",
+        "outdoor",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Cozy campfire",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M22 72 L78 84 L76 90 L20 78 Z",
+            "fill": "#92400e",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M78 72 L22 84 L24 90 L80 78 Z",
+            "fill": "#b45309",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 14 C68 32 76 48 72 66 C68 76 60 80 50 80 C40 80 30 76 28 64 C26 48 36 32 50 14 Z",
+            "fill": "#f97316",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 38 C60 48 62 58 60 68 C58 74 54 76 50 76 C46 76 42 74 40 68 C38 58 42 48 50 38 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-lantern",
+      "name": "Paper lantern",
+      "category": "illustrations",
+      "keywords": [
+        "lantern",
+        "festival",
+        "glow",
+        "night",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Paper lantern",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 20 C66.57 20 80 32.54 80 48 C80 63.46 66.57 76 50 76 C33.43 76 20 63.46 20 48 C20 32.54 33.43 20 50 20 Z",
+            "fill": "#ef4444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 20 C58.84 20 66 32.54 66 48 C66 63.46 58.84 76 50 76 C41.16 76 34 63.46 34 48 C34 32.54 41.16 20 50 20 Z",
+            "fill": "none",
+            "stroke": "#fca5a5",
+            "strokeWidth": 2,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M40 16 L60 16 C61.1 16 62 16.9 62 18 L62 21 C62 22.1 61.1 23 60 23 L40 23 C38.9 23 38 22.1 38 21 L38 18 C38 16.9 38.9 16 40 16 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M40 73 L60 73 C61.1 73 62 73.9 62 75 L62 78 C62 79.1 61.1 80 60 80 L40 80 C38.9 80 38 79.1 38 78 L38 75 C38 73.9 38.9 73 40 73 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 80 L50 94 M44 80 L42 91 M56 80 L58 91",
+            "fill": "none",
+            "stroke": "#f59e0b",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-citrus",
+      "name": "Citrus slice",
+      "category": "illustrations",
+      "keywords": [
+        "citrus",
+        "orange",
+        "lemon",
+        "fruit",
+        "summer",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Citrus slice",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 8 C73.2 8 92 26.8 92 50 C92 73.2 73.2 92 50 92 C26.8 92 8 73.2 8 50 C8 26.8 26.8 8 50 8 Z",
+            "fill": "#f97316",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 14 C69.88 14 86 30.12 86 50 C86 69.88 69.88 86 50 86 C30.12 86 14 69.88 14 50 C14 30.12 30.12 14 50 14 Z",
+            "fill": "#fef3c7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 50 L50 18 L72 26 Z",
+            "fill": "#fb923c",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 50 L78 38 L78 62 Z",
+            "fill": "#fb923c",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 50 L72 74 L50 82 Z",
+            "fill": "#fb923c",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 50 L28 74 L22 54 Z",
+            "fill": "#fb923c",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 50 L22 42 L38 22 Z",
+            "fill": "#fb923c",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-avocado",
+      "name": "Fresh avocado",
+      "category": "illustrations",
+      "keywords": [
+        "avocado",
+        "food",
+        "healthy",
+        "green",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Fresh avocado",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 10 C64 10 72 28 76 48 C80 70 70 90 50 90 C30 90 20 70 24 48 C28 28 36 10 50 10 Z",
+            "fill": "#15803d",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 18 C60 18 66 32 69 48 C72 66 64 82 50 82 C36 82 28 66 31 48 C34 32 40 18 50 18 Z",
+            "fill": "#bef264",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 46 C57.73 46 64 52.27 64 60 C64 67.73 57.73 74 50 74 C42.27 74 36 67.73 36 60 C36 52.27 42.27 46 50 46 Z",
+            "fill": "#92400e",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M46 52 C48.21 52 50 53.79 50 56 C50 58.21 48.21 60 46 60 C43.79 60 42 58.21 42 56 C42 53.79 43.79 52 46 52 Z",
+            "fill": "#d97706",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-crystals",
+      "name": "Crystal cluster",
+      "category": "illustrations",
+      "keywords": [
+        "crystal",
+        "gem",
+        "quartz",
+        "magic",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Crystal cluster",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M40 86 L34 30 L50 10 L66 30 L60 86 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 10 L66 30 L60 86 L50 86 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M20 86 L14 48 L26 34 L38 50 L36 86 Z",
+            "fill": "#c084fc",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M64 86 L64 48 L76 36 L88 52 L80 86 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-hourglass",
+      "name": "Sand hourglass",
+      "category": "illustrations",
+      "keywords": [
+        "hourglass",
+        "time",
+        "sand",
+        "timer",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Sand hourglass",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M25 10 L75 10 C76.66 10 78 11.34 78 13 L78 15 C78 16.66 76.66 18 75 18 L25 18 C23.34 18 22 16.66 22 15 L22 13 C22 11.34 23.34 10 25 10 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M25 82 L75 82 C76.66 82 78 83.34 78 85 L78 87 C78 88.66 76.66 90 75 90 L25 90 C23.34 90 22 88.66 22 87 L22 85 C22 83.34 23.34 82 25 82 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M28 18 L72 18 L54 50 L72 82 L28 82 L46 50 Z",
+            "fill": "#1e293b",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M36 26 L64 26 L50 46 Z",
+            "fill": "#f59e0b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 62 L66 78 L34 78 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-origami",
+      "name": "Origami crane",
+      "category": "illustrations",
+      "keywords": [
+        "origami",
+        "bird",
+        "paper",
+        "peace",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Origami crane",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M10 44 L46 46 L36 66 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M46 46 L76 20 L62 62 Z",
+            "fill": "#818cf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M36 66 L62 62 L72 82 L44 76 Z",
+            "fill": "#6366f1",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M62 62 L88 48 L78 58 Z",
+            "fill": "#a78bfa",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M10 44 L24 34 L26 45 Z",
+            "fill": "#bae6fd",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-retro-tv",
+      "name": "Retro TV set",
+      "category": "illustrations",
+      "keywords": [
+        "tv",
+        "retro",
+        "vintage",
+        "screen",
+        "media",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Retro TV set",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M34 12 L48 26 M66 12 L52 26",
+            "fill": "none",
+            "stroke": "#cbd5e1",
+            "strokeWidth": 3.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M22 26 L78 26 C83.52 26 88 30.48 88 36 L88 72 C88 77.52 83.52 82 78 82 L22 82 C16.48 82 12 77.52 12 72 L12 36 C12 30.48 16.48 26 22 26 Z",
+            "fill": "#7c3aed",
+            "stroke": "#e9d5ff",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M26 34 L60 34 C63.31 34 66 36.69 66 40 L66 68 C66 71.31 63.31 74 60 74 L26 74 C22.69 74 20 71.31 20 68 L20 40 C20 36.69 22.69 34 26 34 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M76 39 C78.76 39 81 41.24 81 44 C81 46.76 78.76 49 76 49 C73.24 49 71 46.76 71 44 C71 41.24 73.24 39 76 39 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M76 53 C78.76 53 81 55.24 81 58 C81 60.76 78.76 63 76 63 C73.24 63 71 60.76 71 58 C71 55.24 73.24 53 76 53 Z",
+            "fill": "#f472b6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M24 82 L20 90 M76 82 L80 90",
+            "fill": "none",
+            "stroke": "#94a3b8",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-books",
+      "name": "Book stack",
+      "category": "illustrations",
+      "keywords": [
+        "books",
+        "library",
+        "study",
+        "reading",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Book stack",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M20 64 L80 64 C82.21 64 84 65.79 84 68 L84 78 C84 80.21 82.21 82 80 82 L20 82 C17.79 82 16 80.21 16 78 L16 68 C16 65.79 17.79 64 20 64 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M26 44 L80 44 C82.21 44 84 45.79 84 48 L84 58 C84 60.21 82.21 62 80 62 L26 62 C23.79 62 22 60.21 22 58 L22 48 C22 45.79 23.79 44 26 44 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M18 24 L76 24 C78.21 24 80 25.79 80 28 L80 38 C80 40.21 78.21 42 76 42 L18 42 C15.79 42 14 40.21 14 38 L14 28 C14 25.79 15.79 24 18 24 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M24 33 L70 33 M30 53 L74 53 M24 73 L74 73",
+            "fill": "none",
+            "stroke": "#ffffff",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-palette-brush",
+      "name": "Artist palette",
+      "category": "illustrations",
+      "keywords": [
+        "art",
+        "paint",
+        "palette",
+        "brush",
+        "creative",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Artist palette",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 12 C74 12 88 26 88 44 C88 58 76 62 66 62 C60 62 58 68 62 74 C66 80 60 88 48 88 C26 88 12 72 12 50 C12 28 28 12 50 12 Z",
+            "fill": "#fde68a",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 27 C37.87 27 41 30.13 41 34 C41 37.87 37.87 41 34 41 C30.13 41 27 37.87 27 34 C27 30.13 30.13 27 34 27 Z",
+            "fill": "#ef4444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M54 21 C57.87 21 61 24.13 61 28 C61 31.87 57.87 35 54 35 C50.13 35 47 31.87 47 28 C47 24.13 50.13 21 54 21 Z",
+            "fill": "#3b82f6",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M70 35 C73.87 35 77 38.13 77 42 C77 45.87 73.87 49 70 49 C66.13 49 63 45.87 63 42 C63 38.13 66.13 35 70 35 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M30 49 C33.87 49 37 52.13 37 56 C37 59.87 33.87 63 30 63 C26.13 63 23 59.87 23 56 C23 52.13 26.13 49 30 49 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M46 65 C49.87 65 53 68.13 53 72 C53 75.87 49.87 79 46 79 C42.13 79 39 75.87 39 72 C39 68.13 42.13 65 46 65 Z",
+            "fill": "#1e1b4b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-compass-rose",
+      "name": "Compass rose",
+      "category": "illustrations",
+      "keywords": [
+        "compass",
+        "rose",
+        "map",
+        "navigation",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Compass rose",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 8 C73.2 8 92 26.8 92 50 C92 73.2 73.2 92 50 92 C26.8 92 8 73.2 8 50 C8 26.8 26.8 8 50 8 Z",
+            "fill": "none",
+            "stroke": "#94a3b8",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 8 L58 42 L50 50 L42 42 Z",
+            "fill": "#ef4444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 92 L58 58 L50 50 L42 58 Z",
+            "fill": "#e2e8f0",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M92 50 L58 58 L50 50 L58 42 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M8 50 L42 58 L50 50 L42 42 Z",
+            "fill": "#94a3b8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 44 C53.31 44 56 46.69 56 50 C56 53.31 53.31 56 50 56 C46.69 56 44 53.31 44 50 C44 46.69 46.69 44 50 44 Z",
+            "fill": "#1e1b4b",
+            "stroke": "#fbbf24",
+            "strokeWidth": 2.5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-bicycle",
+      "name": "City bicycle",
+      "category": "illustrations",
+      "keywords": [
+        "bicycle",
+        "bike",
+        "ride",
+        "eco",
+        "travel",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "City bicycle",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M26 52 C34.84 52 42 59.16 42 68 C42 76.84 34.84 84 26 84 C17.16 84 10 76.84 10 68 C10 59.16 17.16 52 26 52 Z",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M74 52 C82.84 52 90 59.16 90 68 C90 76.84 82.84 84 74 84 C65.16 84 58 76.84 58 68 C58 59.16 65.16 52 74 52 Z",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M26 68 L44 42 L68 42 L74 68 M44 42 L50 68 L26 68 M66 32 L72 32 L68 42 M38 36 L48 36",
+            "fill": "none",
+            "stroke": "#ec4899",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-tea-cup",
+      "name": "Steaming tea",
+      "category": "illustrations",
+      "keywords": [
+        "tea",
+        "cup",
+        "cozy",
+        "warm",
+        "cafe",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Steaming tea",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M20 44 L72 44 L66 74 C64 80 58 84 46 84 C34 84 28 80 26 74 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M70 50 C82 50 84 68 68 70",
+            "fill": "none",
+            "stroke": "#38bdf8",
+            "strokeWidth": 5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M14 86 L78 86",
+            "fill": "none",
+            "stroke": "#94a3b8",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M36 34 C34 26 40 24 38 16 M50 34 C48 26 54 24 52 16 M62 34 C60 26 66 24 64 16",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-palm-sunset",
+      "name": "Tropical palm",
+      "category": "illustrations",
+      "keywords": [
+        "palm",
+        "beach",
+        "tropical",
+        "sunset",
+        "summer",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Tropical palm",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 10 C72.09 10 90 27.91 90 50 C90 72.09 72.09 90 50 90 C27.91 90 10 72.09 10 50 C10 27.91 27.91 10 50 10 Z",
+            "fill": "#f97316",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 30 C63.25 30 74 40.75 74 54 C74 67.25 63.25 78 50 78 C36.75 78 26 67.25 26 54 C26 40.75 36.75 30 50 30 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M48 88 C50 68 54 50 58 34",
+            "fill": "none",
+            "stroke": "#1e1b4b",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M58 34 C44 26 30 30 22 40 M58 34 C48 20 36 16 26 22 M58 34 C72 26 82 32 88 42 M58 34 C70 20 80 18 86 24",
+            "fill": "none",
+            "stroke": "#1e1b4b",
+            "strokeWidth": 4.5,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-polaroid-stack",
+      "name": "Photo stack",
+      "category": "illustrations",
+      "keywords": [
+        "photos",
+        "polaroid",
+        "memories",
+        "collage",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Photo stack",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M16 16 L64 16 C66.21 16 68 17.79 68 20 L68 78 C68 80.21 66.21 82 64 82 L16 82 C13.79 82 12 80.21 12 78 L12 20 C12 17.79 13.79 16 16 16 Z",
+            "fill": "#cbd5e1",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M20 22 L60 22 C61.1 22 62 22.9 62 24 L62 62 C62 63.1 61.1 64 60 64 L20 64 C18.9 64 18 63.1 18 62 L18 24 C18 22.9 18.9 22 20 22 Z",
+            "fill": "#6366f1",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M36 22 L84 22 C86.21 22 88 23.79 88 26 L88 84 C88 86.21 86.21 88 84 88 L36 88 C33.79 88 32 86.21 32 84 L32 26 C32 23.79 33.79 22 36 22 Z",
+            "fill": "#f8fafc",
+            "stroke": "#94a3b8",
+            "strokeWidth": 1.5,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M40 28 L80 28 C81.1 28 82 28.9 82 30 L82 68 C82 69.1 81.1 70 80 70 L40 70 C38.9 70 38 69.1 38 68 L38 30 C38 28.9 38.9 28 40 28 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M68 34 C71.31 34 74 36.69 74 40 C74 43.31 71.31 46 68 46 C64.69 46 62 43.31 62 40 C62 36.69 64.69 34 68 34 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-globe-pins",
+      "name": "World travel globe",
+      "category": "illustrations",
+      "keywords": [
+        "globe",
+        "earth",
+        "travel",
+        "world",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "World travel globe",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 12 C70.99 12 88 29.01 88 50 C88 70.99 70.99 88 50 88 C29.01 88 12 70.99 12 50 C12 29.01 29.01 12 50 12 Z",
+            "fill": "#0284c7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M28 36 C36 28 48 30 50 40 C52 50 40 58 34 52 Z",
+            "fill": "#34d399",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M56 54 C64 48 76 54 74 66 C72 76 58 76 56 64 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M40 33 C42.76 33 45 35.24 45 38 C45 40.76 42.76 43 40 43 C37.24 43 35 40.76 35 38 C35 35.24 37.24 33 40 33 Z",
+            "fill": "#f43f5e",
+            "stroke": "#ffffff",
+            "strokeWidth": 2,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M66 55 C68.76 55 71 57.24 71 60 C71 62.76 68.76 65 66 65 C63.24 65 61 62.76 61 60 C61 57.24 63.24 55 66 55 Z",
+            "fill": "#fbbf24",
+            "stroke": "#ffffff",
+            "strokeWidth": 2,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-bouquet",
+      "name": "Floral bouquet",
+      "category": "illustrations",
+      "keywords": [
+        "flowers",
+        "bouquet",
+        "spring",
+        "botanical",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Floral bouquet",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 88 L36 44 M50 88 L50 34 M50 88 L64 44",
+            "fill": "none",
+            "stroke": "#10b981",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 26 C40.63 26 46 31.37 46 38 C46 44.63 40.63 50 34 50 C27.37 50 22 44.63 22 38 C22 31.37 27.37 26 34 26 Z",
+            "fill": "#ec4899",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 13 C57.18 13 63 18.82 63 26 C63 33.18 57.18 39 50 39 C42.82 39 37 33.18 37 26 C37 18.82 42.82 13 50 13 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M66 26 C72.63 26 78 31.37 78 38 C78 44.63 72.63 50 66 50 C59.37 50 54 44.63 54 38 C54 31.37 59.37 26 66 26 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 21 C52.76 21 55 23.24 55 26 C55 28.76 52.76 31 50 31 C47.24 31 45 28.76 45 26 C45 23.24 47.24 21 50 21 Z",
+            "fill": "#fef08a",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M38 72 L62 72 L56 90 L44 90 Z",
+            "fill": "#f43f5e",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-paper-plane-trail",
+      "name": "Paper plane flight",
+      "category": "illustrations",
+      "keywords": [
+        "paper",
+        "plane",
+        "flight",
+        "message",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Paper plane flight",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M10 82 C24 88 42 74 36 60 C32 50 18 54 24 64 C30 74 52 62 62 46",
+            "fill": "none",
+            "stroke": "#c4b5fd",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M46 36 L90 14 L74 58 L62 44 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M62 44 L90 14 L54 48 Z",
+            "fill": "#0284c7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-cat-moon",
+      "name": "Moonlight cat",
+      "category": "illustrations",
+      "keywords": [
+        "cat",
+        "moon",
+        "night",
+        "cute",
+        "animal",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Moonlight cat",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 10 C72.09 10 90 27.91 90 50 C90 72.09 72.09 90 50 90 C27.91 90 10 72.09 10 50 C10 27.91 27.91 10 50 10 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 28 C58.84 28 66 35.16 66 44 C66 52.84 58.84 60 50 60 C41.16 60 34 52.84 34 44 C34 35.16 41.16 28 50 28 Z",
+            "fill": "#1e1b4b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M36 36 L34 20 L46 30 Z",
+            "fill": "#1e1b4b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M64 36 L66 20 L54 30 Z",
+            "fill": "#1e1b4b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 52 C61.05 52 70 60.06 70 70 C70 79.94 61.05 88 50 88 C38.95 88 30 79.94 30 70 C30 60.06 38.95 52 50 52 Z",
+            "fill": "#1e1b4b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M44 39 C45.66 39 47 40.34 47 42 C47 43.66 45.66 45 44 45 C42.34 45 41 43.66 41 42 C41 40.34 42.34 39 44 39 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M56 39 C57.66 39 59 40.34 59 42 C59 43.66 57.66 45 56 45 C54.34 45 53 43.66 53 42 C53 40.34 54.34 39 56 39 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-telescope",
+      "name": "Stargazer telescope",
+      "category": "illustrations",
+      "keywords": [
+        "telescope",
+        "space",
+        "astronomy",
+        "stars",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Stargazer telescope",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 56 L30 88 M50 56 L70 88 M50 56 L50 88",
+            "fill": "none",
+            "stroke": "#94a3b8",
+            "strokeWidth": 4,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M20 46 L76 24 L82 40 L26 58 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M74 22 L82 20 L88 38 L80 40 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M20 13 L22.12 17.88 L27 20 L22.12 22.12 L20 27 L17.88 22.12 L13 20 L17.88 17.88 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-arcade",
+      "name": "Neon arcade",
+      "category": "illustrations",
+      "keywords": [
+        "arcade",
+        "gaming",
+        "retro",
+        "neon",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Neon arcade",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M24 14 L76 14 L76 48 L84 62 L84 90 L16 90 L16 62 L24 48 Z",
+            "fill": "#312e81",
+            "stroke": "#ec4899",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 24 L66 24 C68.21 24 70 25.79 70 28 L70 46 C70 48.21 68.21 50 66 50 L34 50 C31.79 50 30 48.21 30 46 L30 28 C30 25.79 31.79 24 34 24 Z",
+            "fill": "#38bdf8",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 59 C36.76 59 39 61.24 39 64 C39 66.76 36.76 69 34 69 C31.24 69 29 66.76 29 64 C29 61.24 31.24 59 34 59 Z",
+            "fill": "#fde047",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M60 60 C62.21 60 64 61.79 64 64 C64 66.21 62.21 68 60 68 C57.79 68 56 66.21 56 64 C56 61.79 57.79 60 60 60 Z",
+            "fill": "#ef4444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M70 60 C72.21 60 74 61.79 74 64 C74 66.21 72.21 68 70 68 C67.79 68 66 66.21 66 64 C66 61.79 67.79 60 70 60 Z",
+            "fill": "#34d399",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ill-succulent",
+      "name": "Succulent bowl",
+      "category": "illustrations",
+      "keywords": [
+        "succulent",
+        "plant",
+        "zen",
+        "botanical",
+        "illustration"
+      ],
+      "license": "CC0-1.0",
+      "source": "Margin Photoshoot Original Vector Library",
+      "spec": {
+        "kind": "vector",
+        "name": "Succulent bowl",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M18 62 L82 62 C80 82 68 90 50 90 C32 90 20 82 18 62 Z",
+            "fill": "#f59e0b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 62 C36 42 22 44 20 56 C30 62 40 62 50 62 Z",
+            "fill": "#059669",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 62 C64 42 78 44 80 56 C70 62 60 62 50 62 Z",
+            "fill": "#059669",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 62 C38 36 32 24 40 20 C48 28 50 44 50 62 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 62 C62 36 68 24 60 20 C52 28 50 44 50 62 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 62 C44 38 44 20 50 12 C56 20 56 38 50 62 Z",
+            "fill": "#34d399",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      }
+    }
+  ]
+}

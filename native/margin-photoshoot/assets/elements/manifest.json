@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "library": "Margin Photoshoot Elements",
+  "version": "1.0.0",
+  "offline": true,
+  "counts": {
+    "total": 318,
+    "nativeShapes": 10,
+    "vectorAssets": 308,
+    "shapesAndDecorations": 100,
+    "vectorGraphicsAndIcons": 218,
+    "categories": 12
+  },
+  "licenses": [
+    {
+      "spdx": "CC0-1.0",
+      "name": "Creative Commons Zero v1.0 Universal",
+      "source": "Margin Photoshoot Original Vector Library",
+      "attribution": "Original vector geometry authored for Margin Photoshoot; no third-party attribution required.",
+      "assetCount": 318
+    }
+  ],
+  "categories": [
+    {
+      "id": "shapes",
+      "name": "Geometric Shapes",
+      "group": "shapes-decorations",
+      "description": "Core editable shapes and geometric primitives",
+      "file": "shapes.json",
+      "count": 28,
+      "previewSpec": {
+        "kind": "shape",
+        "shape": "rect",
+        "name": "Square",
+        "width": 350,
+        "height": 350,
+        "fill": "#5e18ea",
+        "stroke": "#ffffff",
+        "strokeWidth": 0,
+        "radius": 0
+      },
+      "keywords": [
+        "square",
+        "box",
+        "rect",
+        "rectangle",
+        "basic",
+        "shape",
+        "rounded",
+        "card",
+        "circle",
+        "round",
+        "dot",
+        "ellipse",
+        "oval",
+        "triangle",
+        "pyramid",
+        "delta",
+        "polygon",
+        "star",
+        "favorite",
+        "rating",
+        "five-point",
+        "hexagon",
+        "six",
+        "honeycomb"
+      ]
+    },
+    {
+      "id": "blobs",
+      "name": "Organic Blobs",
+      "group": "shapes-decorations",
+      "description": "Fluid organic shapes, splashes, and soft backdrops",
+      "file": "blobs.json",
+      "count": 14,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Soft pebble",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M87.42 56.6 C86.39 67.26 74.24 86.23 64.36 89.47 C54.49 92.71 37.76 83.9 28.15 76.05 C18.53 68.19 5.14 52.5 6.67 42.36 C8.2 32.22 26.7 18.04 37.35 15.23 C48 12.42 62.22 18.59 70.57 25.49 C78.92 32.38 88.46 45.94 87.42 56.6 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "blob",
+        "pebble",
+        "organic",
+        "fluid",
+        "background",
+        "cloud",
+        "soft",
+        "bean",
+        "kidney",
+        "splash",
+        "paint",
+        "ink",
+        "puddle",
+        "liquid",
+        "water",
+        "petal",
+        "leaf",
+        "amoeba",
+        "cell",
+        "pillow",
+        "squircle",
+        "droplet",
+        "blobs",
+        "pair"
+      ]
+    },
+    {
+      "id": "stars-hearts",
+      "name": "Stars & Hearts",
+      "group": "shapes-decorations",
+      "description": "Sparkles, starbursts, multi-point stars, and hearts",
+      "file": "stars-hearts.json",
+      "count": 16,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "4-point sparkle",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M50 6 C52 34 66 48 94 50 C66 52 52 66 50 94 C48 66 34 52 6 50 C34 48 48 34 50 6 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "sparkle",
+        "star",
+        "twinkle",
+        "glitter",
+        "magic",
+        "sparkles",
+        "stars",
+        "shine",
+        "six",
+        "hexagram",
+        "spark",
+        "eight",
+        "compass",
+        "burst",
+        "sunburst",
+        "starburst",
+        "sale",
+        "badge",
+        "seal",
+        "promo",
+        "outline",
+        "line",
+        "rating",
+        "shooting"
+      ]
+    },
+    {
+      "id": "speech-bubbles",
+      "name": "Speech Bubbles",
+      "group": "shapes-decorations",
+      "description": "Callouts, comic bubbles, chat pills, and thought clouds",
+      "file": "speech-bubbles.json",
+      "count": 14,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Rounded speech",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M20 16 L80 16 C87 16 92 21 92 28 L92 60 C92 67 87 72 80 72 L40 72 L20 88 L26 72 L20 72 C13 72 8 67 8 60 L8 28 C8 21 13 16 20 16 Z",
+            "fill": "#7c3aed",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "speech",
+        "bubble",
+        "chat",
+        "talk",
+        "callout",
+        "oval",
+        "comic",
+        "thought",
+        "cloud",
+        "dream",
+        "idea",
+        "shout",
+        "burst",
+        "boom",
+        "exclamation",
+        "square",
+        "tooltip",
+        "box",
+        "message",
+        "sms",
+        "pill",
+        "outline",
+        "line",
+        "minimal"
+      ]
+    },
+    {
+      "id": "dividers",
+      "name": "Dividers",
+      "group": "shapes-decorations",
+      "description": "Horizontal rules, flourishes, waves, and section dividers",
+      "file": "dividers.json",
+      "count": 14,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Diamond divider",
+        "viewBox": [
+          0,
+          0,
+          160,
+          40
+        ],
+        "paths": [
+          {
+            "d": "M8 20 L66 20 M94 20 L152 20",
+            "fill": "none",
+            "stroke": "#c084fc",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M80 8 L92 20 L80 32 L68 20 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "divider",
+        "diamond",
+        "line",
+        "separator",
+        "elegant",
+        "dots",
+        "minimal",
+        "star",
+        "sparkle",
+        "wave",
+        "curve",
+        "wavy",
+        "zigzag",
+        "chevron",
+        "geometric",
+        "tapered",
+        "classic",
+        "double",
+        "editorial",
+        "bar",
+        "leaf",
+        "floral",
+        "nature",
+        "wedding"
+      ]
+    },
+    {
+      "id": "borders",
+      "name": "Decorative Borders",
+      "group": "shapes-decorations",
+      "description": "Frames, corner brackets, polaroids, and ornate borders",
+      "file": "borders.json",
+      "count": 14,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Double line frame",
+        "viewBox": [
+          0,
+          0,
+          120,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M8 8 L112 8 L112 92 L8 92 Z",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 3,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M15 15 L105 15 L105 85 L15 85 Z",
+            "fill": "none",
+            "stroke": "#a78bfa",
+            "strokeWidth": 1.8,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "border",
+        "frame",
+        "double",
+        "minimal",
+        "classic",
+        "corners",
+        "viewfinder",
+        "crop",
+        "deco",
+        "gold",
+        "luxury",
+        "vintage",
+        "ticket",
+        "coupon",
+        "notched",
+        "polaroid",
+        "photo",
+        "instant",
+        "stamp",
+        "postage",
+        "mail",
+        "wreath",
+        "laurel",
+        "circle"
+      ]
+    },
+    {
+      "id": "arrows-lines",
+      "name": "Arrows & Lines",
+      "group": "graphics-icons",
+      "description": "Directional arrows, curved pointers, connectors, and braces",
+      "file": "arrows-lines.json",
+      "count": 24,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Thin right arrow",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M12 50 L84 50 M62 28 L86 50 L62 72",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "arrow",
+        "right",
+        "next",
+        "line",
+        "left",
+        "back",
+        "up",
+        "top",
+        "north",
+        "down",
+        "bottom",
+        "south",
+        "double",
+        "bidirectional",
+        "width",
+        "diagonal",
+        "growth",
+        "external",
+        "link",
+        "curved",
+        "arc",
+        "callout",
+        "swoosh",
+        "point"
+      ]
+    },
+    {
+      "id": "badges-ribbons",
+      "name": "Badges & Ribbons",
+      "group": "graphics-icons",
+      "description": "Award seals, folded ribbons, price tags, crests, and stamps",
+      "file": "badges-ribbons.json",
+      "count": 22,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Award seal",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M78 42 Q83.35 48.63 75.87 52.72 Q78.27 60.89 69.8 61.8 Q68.89 70.27 60.72 67.87 Q56.63 75.35 50 70 Q43.37 75.35 39.28 67.87 Q31.11 70.27 30.2 61.8 Q21.73 60.89 24.13 52.72 Q16.65 48.63 22 42 Q16.65 35.37 24.13 31.28 Q21.73 23.11 30.2 22.2 Q31.11 13.73 39.28 16.13 Q43.37 8.65 50 14 Q56.63 8.65 60.72 16.13 Q68.89 13.73 69.8 22.2 Q78.27 23.11 75.87 31.28 Q83.35 35.37 78 42 Z",
+            "fill": "#f59e0b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 20 C62.15 20 72 29.85 72 42 C72 54.15 62.15 64 50 64 C37.85 64 28 54.15 28 42 C28 29.85 37.85 20 50 20 Z",
+            "fill": "#fbbf24",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M34 66 L46 68 L40 94 L30 84 L20 92 Z",
+            "fill": "#dc2626",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M66 66 L54 68 L60 94 L70 84 L80 92 Z",
+            "fill": "#ef4444",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 30 L52.94 37.95 L61.41 38.29 L54.76 43.55 L57.05 51.71 L50 47 L42.95 51.71 L45.24 43.55 L38.59 38.29 L47.06 37.95 Z",
+            "fill": "#ffffff",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "award",
+        "seal",
+        "badge",
+        "winner",
+        "gold",
+        "ribbon",
+        "banner",
+        "scroll",
+        "title",
+        "header",
+        "curved",
+        "arch",
+        "vintage",
+        "verified",
+        "check",
+        "trust",
+        "authentic",
+        "wax",
+        "stamp",
+        "royal",
+        "letter",
+        "price",
+        "tag",
+        "sale"
+      ]
+    },
+    {
+      "id": "stickers",
+      "name": "Stickers",
+      "group": "graphics-icons",
+      "description": "Vibrant multi-colour layered stickers with crisp outlines",
+      "file": "stickers.json",
+      "count": 26,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Lightning bolt",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M58 6 L22 54 L48 54 L40 94 L78 44 L52 44 Z",
+            "fill": "#fde047",
+            "stroke": "#ffffff",
+            "strokeWidth": 6,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M58 6 L22 54 L48 54 L40 94 L78 44 L52 44 Z",
+            "fill": "#facc15",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "lightning",
+        "bolt",
+        "energy",
+        "zap",
+        "sticker",
+        "power",
+        "fire",
+        "flame",
+        "hot",
+        "trending",
+        "crown",
+        "king",
+        "queen",
+        "royal",
+        "rocket",
+        "launch",
+        "space",
+        "startup",
+        "rainbow",
+        "pride",
+        "colorful",
+        "happy",
+        "gem",
+        "diamond"
+      ]
+    },
+    {
+      "id": "patterns",
+      "name": "Patterns",
+      "group": "graphics-icons",
+      "description": "Geometric overlays, halftones, grids, and decorative textures",
+      "file": "patterns.json",
+      "count": 18,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Polka dots",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M12.5 6.5 C15.81 6.5 18.5 9.19 18.5 12.5 C18.5 15.81 15.81 18.5 12.5 18.5 C9.19 18.5 6.5 15.81 6.5 12.5 C6.5 9.19 9.19 6.5 12.5 6.5 Z M37.5 6.5 C40.81 6.5 43.5 9.19 43.5 12.5 C43.5 15.81 40.81 18.5 37.5 18.5 C34.19 18.5 31.5 15.81 31.5 12.5 C31.5 9.19 34.19 6.5 37.5 6.5 Z M62.5 6.5 C65.81 6.5 68.5 9.19 68.5 12.5 C68.5 15.81 65.81 18.5 62.5 18.5 C59.19 18.5 56.5 15.81 56.5 12.5 C56.5 9.19 59.19 6.5 62.5 6.5 Z M87.5 6.5 C90.81 6.5 93.5 9.19 93.5 12.5 C93.5 15.81 90.81 18.5 87.5 18.5 C84.19 18.5 81.5 15.81 81.5 12.5 C81.5 9.19 84.19 6.5 87.5 6.5 Z M12.5 31.5 C15.81 31.5 18.5 34.19 18.5 37.5 C18.5 40.81 15.81 43.5 12.5 43.5 C9.19 43.5 6.5 40.81 6.5 37.5 C6.5 34.19 9.19 31.5 12.5 31.5 Z M37.5 31.5 C40.81 31.5 43.5 34.19 43.5 37.5 C43.5 40.81 40.81 43.5 37.5 43.5 C34.19 43.5 31.5 40.81 31.5 37.5 C31.5 34.19 34.19 31.5 37.5 31.5 Z M62.5 31.5 C65.81 31.5 68.5 34.19 68.5 37.5 C68.5 40.81 65.81 43.5 62.5 43.5 C59.19 43.5 56.5 40.81 56.5 37.5 C56.5 34.19 59.19 31.5 62.5 31.5 Z M87.5 31.5 C90.81 31.5 93.5 34.19 93.5 37.5 C93.5 40.81 90.81 43.5 87.5 43.5 C84.19 43.5 81.5 40.81 81.5 37.5 C81.5 34.19 84.19 31.5 87.5 31.5 Z M12.5 56.5 C15.81 56.5 18.5 59.19 18.5 62.5 C18.5 65.81 15.81 68.5 12.5 68.5 C9.19 68.5 6.5 65.81 6.5 62.5 C6.5 59.19 9.19 56.5 12.5 56.5 Z M37.5 56.5 C40.81 56.5 43.5 59.19 43.5 62.5 C43.5 65.81 40.81 68.5 37.5 68.5 C34.19 68.5 31.5 65.81 31.5 62.5 C31.5 59.19 34.19 56.5 37.5 56.5 Z M62.5 56.5 C65.81 56.5 68.5 59.19 68.5 62.5 C68.5 65.81 65.81 68.5 62.5 68.5 C59.19 68.5 56.5 65.81 56.5 62.5 C56.5 59.19 59.19 56.5 62.5 56.5 Z M87.5 56.5 C90.81 56.5 93.5 59.19 93.5 62.5 C93.5 65.81 90.81 68.5 87.5 68.5 C84.19 68.5 81.5 65.81 81.5 62.5 C81.5 59.19 84.19 56.5 87.5 56.5 Z M12.5 81.5 C15.81 81.5 18.5 84.19 18.5 87.5 C18.5 90.81 15.81 93.5 12.5 93.5 C9.19 93.5 6.5 90.81 6.5 87.5 C6.5 84.19 9.19 81.5 12.5 81.5 Z M37.5 81.5 C40.81 81.5 43.5 84.19 43.5 87.5 C43.5 90.81 40.81 93.5 37.5 93.5 C34.19 93.5 31.5 90.81 31.5 87.5 C31.5 84.19 34.19 81.5 37.5 81.5 Z M62.5 81.5 C65.81 81.5 68.5 84.19 68.5 87.5 C68.5 90.81 65.81 93.5 62.5 93.5 C59.19 93.5 56.5 90.81 56.5 87.5 C56.5 84.19 59.19 81.5 62.5 81.5 Z M87.5 81.5 C90.81 81.5 93.5 84.19 93.5 87.5 C93.5 90.81 90.81 93.5 87.5 93.5 C84.19 93.5 81.5 90.81 81.5 87.5 C81.5 84.19 84.19 81.5 87.5 81.5 Z",
+            "fill": "#a855f7",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "pattern",
+        "polka",
+        "dots",
+        "circles",
+        "texture",
+        "halftone",
+        "comic",
+        "retro",
+        "stripes",
+        "diagonal",
+        "lines",
+        "grid",
+        "graph",
+        "blueprint",
+        "chevron",
+        "zigzag",
+        "geometric",
+        "checker",
+        "chess",
+        "squares",
+        "rings",
+        "target",
+        "ripple",
+        "sunburst"
+      ]
+    },
+    {
+      "id": "symbols",
+      "name": "Symbols & Icons",
+      "group": "graphics-icons",
+      "description": "Crisp editable vector icons for UI, social, business, and travel",
+      "file": "symbols.json",
+      "count": 96,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Home",
+        "viewBox": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "paths": [
+          {
+            "d": "M3 10.5 L12 3 L21 10.5 L21 20 C21 20.552 20.552 21 20 21 L14.5 21 L14.5 15 L9.5 15 L9.5 21 L4 21 C3.448 21 3 20.552 3 20 Z",
+            "fill": "none",
+            "stroke": "#e2e8f0",
+            "strokeWidth": 2,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "home",
+        "house",
+        "main",
+        "ui",
+        "icon",
+        "search",
+        "magnifier",
+        "find",
+        "zoom",
+        "settings",
+        "gear",
+        "cog",
+        "config",
+        "check",
+        "done",
+        "success",
+        "ok",
+        "warning",
+        "alert",
+        "caution",
+        "danger",
+        "info",
+        "information",
+        "help"
+      ]
+    },
+    {
+      "id": "illustrations",
+      "name": "Illustrations",
+      "group": "graphics-icons",
+      "description": "Multi-layered flat editorial vector illustrations",
+      "file": "illustrations.json",
+      "count": 32,
+      "previewSpec": {
+        "kind": "vector",
+        "name": "Potted plant",
+        "viewBox": [
+          0,
+          0,
+          100,
+          100
+        ],
+        "paths": [
+          {
+            "d": "M32 62 L68 62 L62 92 L38 92 Z",
+            "fill": "#d97706",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M32 56 L68 56 C70.21 56 72 57.79 72 60 L72 61 C72 63.21 70.21 65 68 65 L32 65 C29.79 65 28 63.21 28 61 L28 60 C28 57.79 29.79 56 32 56 Z",
+            "fill": "#f59e0b",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 56 C44 40 24 34 18 20 C34 18 46 28 50 44 Z",
+            "fill": "#10b981",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 56 C56 38 76 32 84 18 C68 18 54 28 50 44 Z",
+            "fill": "#34d399",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          },
+          {
+            "d": "M50 56 C46 34 46 18 50 8 C56 18 56 34 50 56 Z",
+            "fill": "#059669",
+            "stroke": "none",
+            "strokeWidth": 0,
+            "fillRule": "nonzero"
+          }
+        ]
+      },
+      "keywords": [
+        "plant",
+        "pot",
+        "botanical",
+        "indoor",
+        "illustration",
+        "mountain",
+        "sunset",
+        "landscape",
+        "nature",
+        "balloon",
+        "travel",
+        "sky",
+        "adventure",
+        "lighthouse",
+        "sea",
+        "coast",
+        "ocean",
+        "sailboat",
+        "summer",
+        "yacht",
+        "moon",
+        "night",
+        "clouds",
+        "dream"
+      ]
+    }
+  ]
+}

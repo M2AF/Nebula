@@ -30,6 +30,8 @@ export function initializePhotoshoot({api, showTab}) {
     setStatus('');
   }
   const actions = {
+    ...Object.fromEntries(['font-download','font-installed','font-library','font-family','font-describe'].map(action =>
+      [action, data => api.photoshootFont({action, payload:data.payload})])),
     pick: () => api.photoshootPick(),
     export: data => api.photoshootExport({name: data.name, format: data.format, bytes: data.bytes}),
     'save-project': data => api.photoshootSaveProject({id: data.projectId, name: data.name, bytes: data.bytes, saveAs: data.saveAs}),
