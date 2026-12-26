@@ -45,3 +45,7 @@ npm run desktop
 Copyright © 2026 M2AF. Nebula is free software under the [GNU Affero General Public License, version 3 or later](LICENSE). The app SDK in `sdk/nebula-app-sdk` is under the MIT licence. Bundled components keep their own licences, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Gemma, Qwen, Ollama, ComfyUI, Blender and other names belong to their owners. Nebula is not affiliated with them.
+
+## Terms of Service
+
+By viewing, downloading, testing, or using this software or repository, you agree to the [Reciprocal Terms of Service and Content License Agreement](TERMS_OF_SERVICE.md).
